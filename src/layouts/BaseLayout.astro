@@ -59,7 +59,7 @@ const imageUrl = new URL(image, site).href;
 
     <!-- Open Graph (Facebook, WhatsApp, LinkedIn) -->
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Nafuu" />
+    <meta property="og:site_name" content="Nafuu Delivery" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -77,9 +77,9 @@ const imageUrl = new URL(image, site).href;
     <meta name="twitter:image:alt" content={imageAlt} />
     <meta name="twitter:site" content="@nafuu_cd" />
 
-    <!-- Icons -->
-    <link rel="icon" type="image/png" sizes="96x96" href="/images/favicon.png" />
-    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
+    <!-- Icons. Bump ?v= whenever a file changes: browsers cache them for a long time. -->
+    <link rel="icon" type="image/png" sizes="96x96" href="/images/favicon.png?v=2" />
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=2" />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
     {jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
