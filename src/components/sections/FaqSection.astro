@@ -1,4 +1,10 @@
 ---
+/**
+ * Questions on the left, the open answer on a colour panel to the right. Each question has its own
+ * colour, and the panel is hemmed with a strip of "pagne" flowers like the ones in ValuesSection.
+ * It is a plain exclusive <details> group: below `lg` the answers simply unfold under their question,
+ * and everything works without JS.
+ */
 import { Icon } from "astro-icon/components";
 
 interface Props {
@@ -7,26 +13,113 @@ interface Props {
   formal?: boolean;
 }
 const { faqs, formal = false } = Astro.props;
+
+const grounds = [
+  { ground: "var(--color-sun)", petal: "#e95f1a", heart: "#1d1916" },
+  { ground: "var(--color-sky)", petal: "#232b63", heart: "#ffc83d" },
+  { ground: "var(--color-clay)", petal: "#b0431d", heart: "#ffc83d" },
+  { ground: "var(--color-leaf)", petal: "#4d8a3a", heart: "#fbfaf8" },
+  { ground: "var(--color-lilac)", petal: "#232b63", heart: "#e95f1a" },
+];
+/** Keeps French punctuation (" ?", "« ») and inversions ("puis-je") from breaking across lines. */
+const nbsp = (text: string) => text.replace(/ (?=[?!:;»])|(?<=«) /g, "\u00a0").replace(/-(?=je\b)/g, "-\u2060");
+/** Short answers are set larger so they hold the panel. */
+const answerSize = (text: string) =>
+  text.length < 160
+    ? "lg:text-[clamp(1.625rem,2.4vw,2.25rem)] lg:leading-[1.25]"
+    : "lg:text-[clamp(1.25rem,1.75vw,1.625rem)] lg:leading-[1.45]";
+const petals = Array.from({ length: 8 }, (_, i) => i * 45);
 ---
 
-<section id="faq" class="scroll-mt-24 mx-auto grid max-w-7xl gap-10 px-5 pb-28 sm:px-8 lg:grid-cols-[1fr_1.5fr] lg:gap-16 lg:pb-40">
-  <div>
-    <h2 class="font-display text-[clamp(2.75rem,5.5vw,5rem)] leading-[0.98] font-bold tracking-[-0.03em]">Bon à savoir</h2>
-    <p class="mt-5 text-lg text-ink-soft">
-      Une autre question&nbsp;? <a href="/talk-to-us" class="font-semibold text-ink underline decoration-brand decoration-2 underline-offset-4">{formal ? "Écrivez-nous" : "Écris-nous"}</a>.
-    </p>
-  </div>
-  <div class="border-t-2 border-ink">
-    {
-      faqs.map((faq) => (
-        <details class="group border-b-2 border-ink">
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 font-display text-2xl font-bold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink lg:text-3xl [&::-webkit-details-marker]:hidden">
-            {faq.question}
-            <Icon name="fa6-solid:chevron-down" class="shrink-0 text-lg transition-transform duration-300 group-open:rotate-180" />
-          </summary>
-          <p class="max-w-xl pb-7 text-lg leading-relaxed text-ink-soft">{faq.answer}</p>
-        </details>
-      ))
-    }
+<section id="faq" class="mx-auto max-w-[88rem] scroll-mt-24 px-3 pb-28 sm:px-8 lg:pb-40">
+  <div class="rounded-[2rem] border-[3px] border-ink bg-white p-4 pt-8 sm:p-8 lg:p-12">
+    <div class="flex flex-col gap-5 px-2 sm:px-0 lg:flex-row lg:items-end lg:justify-between">
+      <h2 class="font-display text-[clamp(2.75rem,5.5vw,5rem)] leading-[0.98] font-bold tracking-[-0.03em]">Bon à savoir</h2>
+      <p class="text-lg text-ink-soft">
+        Une autre question&nbsp;? <a href="/talk-to-us" class="font-semibold text-ink underline decoration-brand decoration-2 underline-offset-4">{formal ? "Écrivez-nous" : "Écris-nous"}</a>.
+      </p>
+    </div>
+
+    <div class="relative mt-8 lg:mt-12" data-faq>
+      <div class="grid gap-3 lg:min-h-[30rem] lg:w-[calc(50%-1rem)] lg:auto-rows-fr">
+        {
+          faqs.map(({ question, answer }, i) => {
+            const { ground, petal, heart } = grounds[i % grounds.length];
+            return (
+              <details name="faq" open={i === 0} class="group" style={`--ground: ${ground}`}>
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-5 rounded-2xl bg-sand px-5 py-5 font-display text-xl leading-tight font-bold transition-colors duration-200 group-open:bg-ink group-open:text-paper hover:bg-line group-open:hover:bg-ink focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-brand-deep max-lg:group-open:rounded-b-none sm:px-6 lg:h-full lg:text-[1.375rem] [&::-webkit-details-marker]:hidden">
+                  <span class="text-balance">{nbsp(question)}</span>
+                  <span class="grid size-8 shrink-0 place-items-center" aria-hidden="true">
+                    <Icon name="fa6-solid:chevron-down" class="text-base group-open:hidden lg:-rotate-90" />
+                    <svg viewBox="-34 -34 68 68" class="bloom hidden size-8 group-open:block" focusable="false">
+                      {petals.map((angle) => <ellipse cy="-20" rx="8" ry="14" fill="var(--ground)" transform={`rotate(${angle})`} />)}
+                      <circle r="7" fill="var(--color-ink)" />
+                    </svg>
+                  </span>
+                </summary>
+                <div class="answer flex flex-col overflow-hidden rounded-b-2xl bg-(--ground) lg:absolute lg:inset-y-0 lg:right-0 lg:left-[calc(50%+1rem)] lg:rounded-3xl">
+                  <p class:list={["px-5 py-6 text-lg leading-relaxed text-pretty sm:px-6 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:p-10 lg:font-medium", answerSize(answer)]}>
+                    {nbsp(answer)}
+                  </p>
+                  <svg class="hidden h-[4.5rem] w-full shrink-0 lg:block" aria-hidden="true" focusable="false">
+                    <defs>
+                      <pattern id={`faq-pagne-${i}`} width="60" height="60" patternUnits="userSpaceOnUse">
+                        <g transform="translate(30 30) scale(0.72)">
+                          {petals.map((angle) => <ellipse cy="-20" rx="8" ry="14" fill={petal} transform={`rotate(${angle})`} />)}
+                          <circle r="11" fill={heart} />
+                        </g>
+                      </pattern>
+                    </defs>
+                    <rect width="100%" height="60" fill={`url(#faq-pagne-${i})`} />
+                  </svg>
+                </div>
+              </details>
+            );
+          })
+        }
+      </div>
+    </div>
   </div>
 </section>
+
+<script>
+  // Side by side, one answer always stays open so the panel is never empty.
+  const sideBySide = window.matchMedia("(min-width: 64rem)");
+
+  document.querySelectorAll<HTMLElement>("[data-faq]").forEach((faq) => {
+    const items = [...faq.querySelectorAll("details")];
+    const keepOneOpen = () => {
+      if (sideBySide.matches && !items.some((item) => item.open)) items[0].open = true;
+    };
+
+    items.forEach((item) => {
+      item.querySelector("summary")?.addEventListener("click", (event) => {
+        if (sideBySide.matches && item.open) event.preventDefault();
+      });
+      // Browsers without exclusive <details name> would stack several answers in the panel.
+      item.addEventListener("toggle", () => {
+        if (item.open) items.forEach((other) => other !== item && (other.open = false));
+      });
+    });
+
+    sideBySide.addEventListener("change", keepOneOpen);
+    keepOneOpen();
+  });
+</script>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    details[open] .bloom {
+      animation: bloom 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    details[open] .answer p {
+      animation: settle 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  }
+  @keyframes bloom {
+    from { transform: scale(0) rotate(-140deg); }
+  }
+  @keyframes settle {
+    from { opacity: 0; transform: translateY(0.75rem); }
+  }
+</style>
