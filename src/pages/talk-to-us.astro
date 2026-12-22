@@ -3,72 +3,80 @@ import { Icon } from "astro-icon/components";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Navbar from "../components/layout/Navbar.astro";
 import Footer from "../components/layout/Footer.astro";
-import Person from "../components/illustrations/Person.astro";
+import Kiosk from "../components/illustrations/Kiosk.astro";
 import CopyEmail from "../components/ui/CopyEmail.astro";
 import { CONTACT } from "../data/site";
 
 const whatsappUrl = `https://wa.me/${CONTACT.whatsapp.phone}?text=${encodeURIComponent(CONTACT.whatsapp.message)}`;
-const title = "font-display text-[clamp(2.5rem,4.6vw,4.25rem)] leading-none font-bold tracking-[-0.025em]";
+
+// Every row shares the same three columns: channel, details, action.
+const row = "grid gap-x-10 gap-y-4 px-6 py-9 sm:px-10 lg:grid-cols-[10rem_1fr_auto] xl:grid-cols-[13rem_1fr_auto] lg:items-center lg:px-14 lg:py-11";
+const label = "font-display text-3xl leading-tight font-bold tracking-[-0.02em] lg:text-4xl";
+const value = "font-display text-[clamp(1.25rem,5.6vw,1.75rem)] leading-tight font-bold tracking-[-0.01em] lg:text-3xl";
+const note = "mt-2 max-w-[46ch] text-lg leading-relaxed text-pretty text-ink-soft";
 const button =
-  "inline-flex items-center justify-center gap-3 rounded-2xl px-7 py-5 text-lg font-semibold transition-colors focus-visible:outline-3 focus-visible:outline-offset-4";
+  "inline-flex items-center justify-center gap-3 rounded-2xl px-7 py-5 text-lg font-semibold whitespace-nowrap transition-colors focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-ink";
 ---
 
 <BaseLayout
   title="Contactez Nafuu | WhatsApp et email"
   description="Une question, une suggestion ou un souci avec votre commande ? Contactez l'équipe Nafuu sur WhatsApp ou par email."
-  bodyClass="bg-leaf text-ink"
+  bodyClass="bg-paper text-ink"
   hideScrollTop
 >
   <Navbar />
-  <main class="mx-auto max-w-[90rem] px-3 pt-28 pb-4 sm:px-6 sm:pb-6 lg:pt-32">
-    <header class="px-3 text-center">
-      <h1 class="font-display text-[clamp(3.5rem,12vw,11rem)] leading-[0.95] font-bold tracking-[-0.03em]">Parlez-nous.</h1>
-      <p class="mx-auto mt-6 max-w-xl text-lg leading-snug font-medium text-balance lg:text-xl">
-        Une question, une suggestion ou un souci avec votre commande ? Choisissez le canal qui vous convient.
-      </p>
-    </header>
+  <main>
+    <!-- A little shorter than the other heroes, so the first channel shows without scrolling. -->
+    <section class="relative flex min-h-[max(84svh,44rem)] flex-col overflow-hidden bg-leaf pt-28 lg:pt-32">
+      <div class="relative z-10 mx-auto max-w-7xl px-5 text-center sm:px-8">
+        <h1 class="font-display text-[clamp(3.1rem,8.5vw,8rem)] leading-[0.95] font-bold tracking-[-0.03em]">
+          Parlez-nous,<br />on vous répond.
+        </h1>
+        <p class="mx-auto mt-6 max-w-xl text-lg leading-snug font-medium text-balance lg:text-xl">
+          Une question, une suggestion ou un souci avec votre commande&nbsp;?
+        </p>
+      </div>
+      <div class="relative mt-auto h-[40svh] min-h-72 lg:h-[36svh]">
+        <Kiosk class="absolute inset-0 h-full w-full" />
+      </div>
+    </section>
 
-    <div class="mt-12 grid gap-4 lg:mt-16 lg:grid-cols-[1.35fr_1fr] lg:gap-6">
-      <!-- WhatsApp: the main channel -->
-      <section class="flex flex-col overflow-hidden rounded-[2rem] bg-[#0f5a36] text-paper lg:row-span-2">
-        <div class="p-8 sm:p-12 lg:p-14">
-          <h2 class={title}>WhatsApp</h2>
-          <p class="mt-4 max-w-md text-lg leading-relaxed text-[#cfe8d6]">
-            Le moyen le plus rapide. Discutez directement avec notre équipe, pour une question urgente ou le suivi d'une commande.
-          </p>
-          <p class="mt-8 font-display text-[clamp(1.75rem,4vw,3.5rem)] leading-none font-bold whitespace-nowrap">{CONTACT.whatsapp.display}</p>
-          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class={`${button} mt-8 bg-paper text-ink hover:bg-white focus-visible:outline-paper`}>
+    <!-- The card overlaps the hero, like the story card on the about page. -->
+    <section class="relative z-10 mx-auto -mt-8 max-w-[90rem] px-3 pb-20 sm:px-6 lg:-mt-10 lg:pb-32">
+      <div class="divide-y-3 divide-ink overflow-hidden rounded-[2rem] border-3 border-ink bg-white">
+        <section class={row}>
+          <h2 class={label}>WhatsApp</h2>
+          <div>
+            <p class={value}>{CONTACT.whatsapp.display}</p>
+            <p class={note}>Le moyen le plus rapide, pour une question urgente ou le suivi d'une commande.</p>
+          </div>
+          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class={`${button} mt-2 bg-brand text-white hover:bg-brand-soft lg:mt-0`}>
             <Icon name="fa6-brands:whatsapp" class="text-2xl" />
             Écrire sur WhatsApp
           </a>
-        </div>
-        <svg viewBox="0 0 720 330" preserveAspectRatio="xMidYMax slice" class="mt-auto w-full" aria-hidden="true" focusable="false">
-          <path d="M0 230 C160 170 420 190 720 230 V330 H0 Z" fill="#0b4829" />
-          <g transform="translate(190 304)"><Person hair="braids" shirt="#e95f1a" prop="headset" /></g>
-          <g transform="translate(340 60)"><path d="M24 0 H312 q24 0 24 24 v32 q0 24 -24 24 H24 L-14 100 L0 60 V24 Q0 0 24 0 Z" fill="#fbfaf8" /><text x="28" y="49" font-size="23" font-weight="700" fill="#1d1916" style="font-family: var(--font-display)">Bonjour ! On vous écoute.</text></g>
-          <g transform="translate(470 178)"><path d="M24 0 H176 q24 0 24 24 v28 q0 24 -24 24 H24 q-24 0 -24 -24 V24 Q0 0 24 0 Z" fill="#c9f2d3" />{[60, 100, 140].map((x) => <circle cx={x} cy="38" r="10" fill="#0f5a36" />)}</g>
-        </svg>
-      </section>
+        </section>
 
-      <section class="@container flex flex-col rounded-[2rem] bg-paper p-8 sm:p-12">
-        <h2 class={title}>Email</h2>
-        <p class="mt-4 max-w-md text-lg leading-relaxed text-ink-soft">Pour les demandes détaillées, les réclamations ou les partenariats. Réponse sous 24&nbsp;h.</p>
-        <!-- Sized to the card so the address stays on one line -->
-        <p class="mt-6 font-display text-[clamp(1rem,6.9cqi,1.9rem)] leading-tight font-bold whitespace-nowrap">{CONTACT.email}</p>
-        <div class="mt-7 flex flex-col gap-3 @md:flex-row">
-          <a href={`mailto:${CONTACT.email}`} class={`${button} grow bg-brand text-white hover:bg-brand-soft focus-visible:outline-ink`}>Envoyer un email</a>
-          <CopyEmail email={CONTACT.email} label="Copier" class="bg-sand hover:bg-line" />
-        </div>
-      </section>
+        <section class={row}>
+          <h2 class={label}>Email</h2>
+          <div>
+            <p class={value}>{CONTACT.email}</p>
+            <p class={note}>Pour les demandes détaillées, les réclamations ou les partenariats. Réponse sous 24&nbsp;h.</p>
+          </div>
+          <div class="mt-2 flex flex-col gap-3 sm:flex-row lg:mt-0 lg:flex-col xl:flex-row">
+            <a href={`mailto:${CONTACT.email}`} class={`${button} bg-ink text-paper hover:bg-black`}>Envoyer un email</a>
+            <CopyEmail email={CONTACT.email} label="Copier" class="bg-sand hover:bg-line" />
+          </div>
+        </section>
 
-      <section class="flex flex-col rounded-[2rem] bg-night p-8 text-paper sm:p-12">
-        <h2 class={title}>Bureau</h2>
-        <address class="mt-5 text-xl leading-relaxed font-medium not-italic">
-          {CONTACT.address.company}<br />{CONTACT.address.country}
-        </address>
-        <p class="mt-5 text-lg text-night-soft">{CONTACT.hours}</p>
-      </section>
-    </div>
+        <section class={row}>
+          <h2 class={label}>Bureau</h2>
+          <div>
+            <p class={value}>{CONTACT.hours}</p>
+            <address class={`${note} not-italic`}>{CONTACT.address.company}, {CONTACT.address.country}</address>
+          </div>
+        </section>
+      </div>
+    </section>
   </main>
   <Footer />
 </BaseLayout>
