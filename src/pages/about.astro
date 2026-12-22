@@ -31,7 +31,7 @@ const values = [
 ];
 
 const h2 = "font-display text-[clamp(2.75rem,7vw,6.5rem)] leading-[0.98] font-bold tracking-[-0.03em] text-balance";
-const panel = "grid scroll-mt-24 gap-10 overflow-hidden rounded-[2rem] p-8 sm:p-12 lg:grid-cols-2 lg:gap-16 lg:p-16";
+const panel = "stack-card grid scroll-mt-24 gap-10 overflow-hidden rounded-[2rem] p-8 sm:p-12 lg:grid-cols-2 lg:gap-16 lg:px-16 lg:py-12";
 const panelTitle = "font-display text-[clamp(2.5rem,4.8vw,4.5rem)] leading-none font-bold tracking-[-0.025em] text-balance";
 const panelText = "space-y-5 self-center text-lg leading-relaxed";
 const art = "mt-auto w-full max-w-md pt-10";
@@ -66,34 +66,45 @@ const art = "mt-auto w-full max-w-md pt-10";
       </div>
     </section>
 
-    <section id="story" class="mx-auto grid max-w-[88rem] scroll-mt-10 gap-12 px-5 py-24 sm:px-8 lg:grid-cols-12 lg:gap-x-10 lg:py-36">
-      <h2 class={`lg:col-span-12 ${h2}`}>Nairobi, Kigali, Accra.<br />Puis le retour.</h2>
-      <figure class="lg:col-span-5">
-        <Image
-          src={benMk}
-          alt="Portrait de Ben Mukanirwa, co-fondateur de Nafuu"
-          width={842}
-          widths={[420, 842]}
-          sizes="(min-width: 1024px) 36vw, 100vw"
-          class="aspect-4/5 w-full rounded-[2rem] object-cover object-top"
-        />
-        <figcaption class="mt-4 text-ink-soft">Ben Mukanirwa, co-fondateur</figcaption>
-      </figure>
-      <div class="space-y-6 text-lg leading-relaxed lg:col-span-6 lg:col-start-7 lg:text-xl">
-        <p>
-          Entre novembre 2022 et septembre 2024, Ben Mukanirwa, l'un de nos co-fondateurs, a vécu entre Nairobi, Kigali et Accra. Dans chacune de ces villes, la bonne nourriture était partout, accessible, livrée, à portée de main. De retour en RDC, la réalité était tout autre. Trouver un repas correct près du bureau de l'ONG où il travaillait comme personnel IT relevait du parcours du combattant.
-        </p>
-        <p class="font-display text-3xl font-bold lg:text-4xl">Ce contraste a tout déclenché.</p>
-        <p>
-          Fondée en 2020, <strong>GSWORLD</strong> développe des logiciels sur mesure pour les organisations locales, convaincue que la technologie peut et doit répondre aux réalités africaines. Nafuu est l'un de ses projets phares : avec son équipe, ils ont décidé de s'attaquer à un problème du quotidien que tout le monde connaît mais que personne n'avait encore résolu ici.
-        </p>
-        <p>
-          Nafuu, <em>abordable</em> en swahili, est né de cette frustration simple et partagée : pourquoi la bonne nourriture resterait-elle hors de portée pour ceux qui n'ont pas le temps d'aller la chercher ?
-        </p>
-      </div>
+    <!-- The card overlaps the hero so the people above stand behind it. -->
+    <section id="story" class="relative z-10 mx-auto -mt-8 max-w-[90rem] scroll-mt-24 px-3 pb-20 sm:px-6 lg:-mt-10 lg:pb-32">
+      <article class="grid overflow-hidden rounded-[2rem] border-3 border-ink bg-white lg:grid-cols-[2fr_3fr]">
+        <div class="flex flex-col border-ink max-lg:border-b-3 lg:border-r-3">
+          <h2 class="flex items-center gap-4 bg-brand px-6 py-6 font-display text-3xl leading-none font-bold text-white sm:px-10 lg:py-8 lg:text-4xl">
+            <span class="size-5 shrink-0 rounded-full border-[5px] border-ink bg-sun" aria-hidden="true"></span>
+            Notre histoire
+          </h2>
+          <figure class="m-auto w-full max-w-md px-6 py-10 text-center sm:px-10 lg:py-14">
+            <Image
+              src={benMk}
+              alt="Portrait de Ben Mukanirwa, co-fondateur de Nafuu"
+              width={842}
+              widths={[420, 842]}
+              sizes="(min-width: 480px) 368px, 85vw"
+              class="aspect-4/5 w-full rounded-2xl border-3 border-ink object-cover object-top"
+            />
+            <figcaption class="mt-6">
+              <span class="block font-display text-3xl leading-tight font-bold">Ben Mukanirwa</span>
+              <span class="mt-1 block text-lg font-semibold text-brand-deep">Co-fondateur</span>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="space-y-6 self-center px-6 py-10 text-lg leading-relaxed sm:px-10 lg:px-14 lg:py-14 lg:text-xl lg:leading-relaxed">
+          <p>
+            Entre novembre 2022 et septembre 2024, Ben Mukanirwa, l'un de nos co-fondateurs, a vécu entre Nairobi, Kigali et Accra. Dans chacune de ces villes, la bonne nourriture était partout, accessible, livrée, à portée de main. De retour en RDC, la réalité était tout autre. Trouver un repas correct près du bureau de l'ONG où il travaillait comme personnel IT relevait du parcours du combattant.
+          </p>
+          <p class="font-display text-3xl font-bold lg:text-4xl">Ce contraste a tout déclenché.</p>
+          <p>
+            Fondée en 2020, <strong>GSWORLD</strong> développe des logiciels sur mesure pour les organisations locales, convaincue que la technologie peut et doit répondre aux réalités africaines. Nafuu est l'un de ses projets phares : avec son équipe, ils ont décidé de s'attaquer à un problème du quotidien que tout le monde connaît mais que personne n'avait encore résolu ici.
+          </p>
+          <p>
+            Nafuu, <em>abordable</em> en swahili, est né de cette frustration simple et partagée : pourquoi la bonne nourriture resterait-elle hors de portée pour ceux qui n'ont pas le temps d'aller la chercher ?
+          </p>
+        </div>
+      </article>
     </section>
 
-    <section class="mx-auto grid max-w-[90rem] gap-4 px-3 sm:px-6 lg:gap-6">
+    <section class="mx-auto flex max-w-[90rem] flex-col gap-4 px-3 sm:px-6 lg:gap-6" data-stack>
       <h2 class="sr-only">Pour qui nous travaillons</h2>
       <article id="consumers" class={`${panel} bg-sun`}>
         <div class="flex flex-col">
@@ -126,7 +137,7 @@ const art = "mt-auto w-full max-w-md pt-10";
       <article id="riders" class={`${panel} bg-sky`}>
         <div class="flex flex-col">
           <h3 class={panelTitle}>Sans vous, rien ne bouge. Littéralement.</h3>
-          <svg viewBox="-80 -190 260 230" class={art} aria-hidden="true" focusable="false"><Rider /></svg>
+          <svg viewBox="-80 -190 260 230" class={`${art} lg:max-w-84`} aria-hidden="true" focusable="false"><Rider /></svg>
         </div>
         <div class={panelText}>
           <p>Vous n'êtes pas juste des coursiers. Vous êtes des entrepreneurs, des pères et mères de famille, des jeunes qui construisent quelque chose avec leurs propres mains. Chaque course est une opportunité, chaque livraison compte.</p>
@@ -179,3 +190,61 @@ const art = "mt-auto w-full max-w-md pt-10";
   </main>
   <Footer />
 </BaseLayout>
+
+<style>
+  /* The cards pile up while scrolling. The script below sets --stack-max (tallest card) and each
+     card's own --card-h; without it they simply scroll. A card taller than the screen is pinned by
+     its bottom edge, so its text can always be read before the next one covers it. */
+  .stack-card {
+    --stack-top: 5.5rem;
+    --stack-gap: 0.75rem;
+    --stack-step: 0rem;
+    --stack-h: var(--card-h);
+    --stack-min: min(var(--stack-max), var(--stack-room));
+    --stack-room: calc(100svh - var(--stack-top) - var(--stack-gap));
+  }
+  [data-stack-ready] .stack-card {
+    position: sticky;
+    top: calc(min(var(--stack-top), 100svh - var(--stack-gap) - var(--stack-h)) + var(--i) * var(--stack-step));
+    /* Tall enough that no card sticks out below the one covering it. */
+    min-height: var(--stack-min);
+  }
+  @media (min-width: 64rem) {
+    .stack-card {
+      --stack-top: 6.5rem;
+      --stack-gap: 4rem;
+      --stack-step: 0.875rem;
+      /* Side by side the cards are close in height: make them equal so the edges step evenly. */
+      --stack-h: var(--stack-max);
+      --stack-min: var(--stack-max);
+    }
+  }
+</style>
+
+<script>
+  const stack = document.querySelector<HTMLElement>("[data-stack]");
+  if (stack) {
+    const cards = [...stack.querySelectorAll<HTMLElement>(".stack-card")];
+    const measure = () => {
+      // Natural heights only: the sticky rules would otherwise stretch the cards.
+      stack.removeAttribute("data-stack-ready");
+      const heights = cards.map((card) => card.offsetHeight);
+      cards.forEach((card, i) => {
+        card.style.setProperty("--i", String(i));
+        card.style.setProperty("--card-h", `${heights[i]}px`);
+      });
+      stack.style.setProperty("--stack-max", `${Math.max(...heights)}px`);
+      stack.setAttribute("data-stack-ready", "");
+    };
+    measure();
+    document.fonts.ready.then(measure);
+
+    // Only the width changes the text wrapping; mobile toolbars change the height all the time.
+    let width = window.innerWidth;
+    window.addEventListener("resize", () => {
+      if (window.innerWidth === width) return;
+      width = window.innerWidth;
+      measure();
+    });
+  }
+</script>
