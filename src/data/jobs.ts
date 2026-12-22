@@ -1,21 +1,21 @@
 /** Open roles. Facts come from the published offer; do not invent salary, headcount, or extra posts. */
 
-export interface JobSection {
-  id: string;
-  label: string;
-}
-
 export const operationsAssistant = {
   id: "assistant-operations",
   title: "Assistant.e aux Opérations",
+  headline: "On cherche notre tour de contrôle.",
+  description:
+    "CDD : Nafuu recrute un.e Assistant.e aux Opérations pour coordonner commandes, restaurants et livreurs. Envoyez CV et message avant le 3 janvier 2027.",
   company: "Nafuu",
   location: "Bunia, République démocratique du Congo",
   locationShort: "Bunia",
+  region: "Ituri",
   contract: "CDD",
+  workplace: "Hybride",
   department: "Opérations",
   reportsTo: "Direction Générale",
-  deadline: "2027-01-01T23:59:59+02:00",
-  deadlineLabel: "1er janvier 2027",
+  deadline: "2027-01-03T23:59:59+02:00",
+  deadlineLabel: "3 janvier 2027",
   email: "contact@nafuudelivery.com",
   subject: "Candidature – Assistant.e aux Opérations – Nafuu Delivery",
   about: [
@@ -109,6 +109,7 @@ export const operationsAssistant = {
     { title: "Esprit d’équipe", text: "Collaborer efficacement avec les différents acteurs de Nafuu." },
   ],
   offer: [
+    "Un travail hybride\u00a0: au bureau ou à la maison.",
     "L’opportunité de rejoindre une startup en pleine croissance.",
     "Un environnement de travail dynamique et entrepreneurial.",
     "La possibilité de contribuer directement au développement d’un nouveau service.",
@@ -116,11 +117,8 @@ export const operationsAssistant = {
   ],
 } as const;
 
-export const jobSections: JobSection[] = [
-  { id: "poste", label: "Le poste" },
-  { id: "responsabilites", label: "Responsabilités" },
-  { id: "profil", label: "Profil" },
-  { id: "suivi", label: "Suivi" },
-  { id: "offre", label: "Ce que nous offrons" },
-  { id: "postuler", label: "Postuler" },
-];
+/** Every open role. Each gets its own page at /careers/<id>, so never change the id of a published one.
+    Its link preview is made by brand/og-heroes.mjs: run that after adding a job or changing its headline or deadline. */
+export const jobs = [operationsAssistant];
+export type Job = (typeof jobs)[number];
+export const jobPath = (job: Job) => `/careers/${job.id}`;

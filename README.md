@@ -50,7 +50,8 @@ Vous pouvez tout redessiner. Ces pages (ou leur équivalent) doivent rester, ave
 | `/restaurant` | Inscrire un restaurant |
 | `/entreprises` | Nafuu Entreprises — pour l’instant une page « bientôt » |
 | `/about` | Histoire de Nafuu / GSWORLD, clients, restaurants, livreurs, tech, valeurs |
-| `/careers` | Carrières — pour l’instant une page « bientôt » |
+| `/careers` | Emplois : la liste des postes ouverts (contenu dans `src/data/jobs.ts`) |
+| `/careers/assistant-operations` | L’offre d’emploi et comment postuler. Chaque poste de `src/data/jobs.ts` a sa propre adresse |
 | `/talk-to-us` | Contact : WhatsApp, email, adresse |
 | `/terms` | Conditions d’utilisation |
 | `/privacy` | Politique de confidentialité |

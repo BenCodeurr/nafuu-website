@@ -1,0 +1,295 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Navbar from "../../components/layout/Navbar.astro";
+import Footer from "../../components/layout/Footer.astro";
+import ControlTower from "../../components/illustrations/ControlTower.astro";
+import CopyEmail from "../../components/ui/CopyEmail.astro";
+import CtaLink from "../../components/ui/CtaLink.astro";
+import { jobs, type Job } from "../../data/jobs";
+
+export const getStaticPaths = () => jobs.map((job) => ({ params: { slug: job.id }, props: { job } }));
+
+interface Props {
+  job: Job;
+}
+const { job } = Astro.props;
+
+const mailto = `mailto:${job.email}?subject=${encodeURIComponent(job.subject)}`;
+
+const jobJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "JobPosting",
+  title: job.title,
+  description: `${job.about.join(" ")} ${job.mission} ${job.missionNote} Candidature par email à ${job.email}, objet « ${job.subject} », avant le ${job.deadlineLabel}.`,
+  identifier: {
+    "@type": "PropertyValue",
+    name: job.company,
+    value: job.id,
+  },
+  validThrough: job.deadline,
+  employmentType: "TEMPORARY",
+  industry: "Livraison de repas",
+  directApply: false,
+  hiringOrganization: {
+    "@type": "Organization",
+    name: job.company,
+    sameAs: "https://nafuudelivery.com",
+    logo: "https://nafuudelivery.com/images/logo_nafuu_black.png",
+  },
+  jobLocation: {
+    "@type": "Place",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: job.locationShort,
+      addressRegion: job.region,
+      addressCountry: "CD",
+    },
+  },
+};
+
+const facts = [
+  ["Contrat", job.contract],
+  ["Lieu", `${job.locationShort}, ${job.region}`],
+  ["Travail", job.workplace],
+  ["Département", job.department],
+  ["Rattachement", job.reportsTo],
+];
+
+// Five tickets for the work itself, and a yellow one for how it is measured.
+const tickets = [
+  ...job.responsibilities.map((group) => ({ ...group, yellow: false })),
+  { title: "Ce que nous suivons", items: job.kpis, yellow: true },
+];
+const tilts = ["-1.1deg", "0.7deg", "-0.5deg", "0.9deg", "-0.8deg", "1.2deg"];
+
+const h2 = "font-display text-[clamp(2.75rem,7vw,6.5rem)] leading-[0.98] font-bold tracking-[-0.03em] text-balance";
+const cvTitle = "font-display text-2xl leading-tight font-bold lg:text-3xl";
+const field = "grid gap-x-4 px-6 py-4 text-lg sm:grid-cols-[7rem_1fr] sm:px-8 sm:py-5";
+const link = "rounded-sm font-semibold underline decoration-ink decoration-2 underline-offset-4 focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-ink";
+---
+
+<BaseLayout
+  title={`${job.title} | Emplois Nafuu`}
+  description={job.description}
+  jsonLd={[jobJsonLd]}
+  image={`/images/og-${job.id}.jpg?v=2`}
+  imageAlt={`${job.headline} ${job.title}, en ${job.contract} à ${job.locationShort}. Candidatures jusqu’au ${job.deadlineLabel}.`}
+  bodyClass="bg-paper text-ink"
+  hideScrollTop
+>
+  <Navbar cta={{ href: "#postuler", label: "Postuler" }} />
+  <main data-job data-deadline={job.deadline}>
+    <section class="relative flex min-h-[max(100svh,44rem)] flex-col overflow-hidden bg-sun pt-28 lg:pt-32">
+      <div class="relative z-10 mx-auto max-w-7xl px-5 text-center sm:px-8">
+        <h1 class="font-display text-[clamp(3.25rem,8.2vw,8rem)] leading-[0.95] font-bold tracking-[-0.03em] text-balance">
+          {job.headline}
+        </h1>
+        <p class="mx-auto mt-6 max-w-xl text-lg leading-snug font-medium text-balance lg:text-xl">
+          <strong class="font-bold">{job.title}</strong>, en {job.contract} à {job.locationShort}.{" "}
+          <span class="sm:block" data-open>Candidatures jusqu’au {job.deadlineLabel}.</span>
+          <span class="sm:block" data-closed hidden>Les candidatures sont closes depuis le {job.deadlineLabel}.</span>
+        </p>
+        <div data-open><CtaLink href="#postuler" class="mt-7">Postuler</CtaLink></div>
+      </div>
+      <!-- The vw floor keeps the antenna clear of the button on short, wide screens. -->
+      <div class="relative mt-auto h-[40svh] min-h-72 lg:h-[max(40svh,25.5vw)]">
+        <ControlTower class="absolute inset-0 h-full w-full" />
+      </div>
+    </section>
+
+    <section class="mx-auto grid max-w-[88rem] gap-12 px-5 pt-14 pb-20 sm:px-8 lg:grid-cols-[1.7fr_1fr] lg:gap-24 lg:py-32">
+      <!-- On phones the facts come first: they are what people scan for. -->
+      <div class="max-lg:order-last">
+        <h2 class="sr-only">La mission</h2>
+        <p class="font-display text-[clamp(1.75rem,3.3vw,3.1rem)] leading-[1.12] font-bold tracking-[-0.02em] text-pretty">{job.mission}</p>
+        <p class="mt-6 max-w-[60ch] text-lg lg:mt-8 leading-relaxed text-ink-soft lg:text-xl lg:leading-relaxed">{job.missionNote} {job.about[1]}</p>
+      </div>
+      <dl class="self-start border-t-2 border-ink text-lg">
+        {
+          facts.map(([name, value]) => (
+            <div class="flex items-baseline justify-between gap-4 border-b-2 border-ink py-3.5 lg:py-4">
+              <dt class="text-ink-soft">{name}</dt>
+              <dd class="text-right font-display text-lg font-bold sm:text-xl lg:text-2xl">{value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    <!-- The work, as order tickets on a kitchen rail. On phones the rail is swiped sideways. -->
+    <section class="overflow-hidden bg-night py-20 lg:py-32" aria-labelledby="taches">
+      <h2 id="taches" class={`mx-auto max-w-[88rem] px-5 text-paper sm:px-8 ${h2}`}>Au menu, chaque jour.</h2>
+      <p class="mt-4 px-5 text-lg text-night-soft sm:px-8 lg:hidden">Glissez pour voir les six tickets.</p>
+      <div class="rail-scroll mt-8 overflow-x-auto focus-visible:outline-3 focus-visible:-outline-offset-4 focus-visible:outline-paper lg:mt-16 lg:overflow-visible" tabindex="0" role="region" aria-labelledby="taches" data-rail>
+        <ul class="mx-auto flex w-max items-start px-3 pb-6 sm:px-6 lg:grid lg:w-auto lg:max-w-[90rem] lg:grid-cols-3 lg:gap-y-16 lg:px-4 lg:pb-0">
+          {
+            tickets.map((ticket, i) => (
+              <li class="hook relative w-[min(84vw,23rem)] shrink-0 px-2.5 lg:w-auto lg:px-4">
+                <div class:list={["ticket px-6 pt-12 pb-10 lg:px-8", ticket.yellow ? "bg-sun" : "bg-white"]} style={`--tilt:${tilts[i]}`}>
+                  <h3 class="font-display text-[1.65rem] leading-[1.1] font-bold tracking-[-0.02em] text-balance lg:text-3xl">{ticket.title}</h3>
+                  <ul class="mt-5 text-[1.0625rem] leading-snug">
+                    {ticket.items.map((entry) => <li class="border-t-2 border-dashed border-ink/25 py-3">{entry}</li>)}
+                  </ul>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <!-- What we look for, as a CV waiting for a name. -->
+    <section class="bg-sand px-3 py-20 sm:px-6 lg:py-32">
+      <h2 class={`mx-auto max-w-5xl px-2 text-center ${h2}`}>Votre CV ressemble à ça&nbsp;?</h2>
+      <div class="mx-auto mt-12 grid max-w-6xl bg-white lg:mt-16 lg:grid-cols-[21rem_1fr]">
+        <div class="order-2 bg-night p-6 text-paper sm:p-10 lg:order-1">
+          <svg viewBox="0 0 240 240" class="hidden w-full bg-sun lg:block" aria-hidden="true" focusable="false">
+            <g fill="#232b63"><circle cx="120" cy="98" r="44" /><path d="M32 240 C32 180 66 158 120 158 C174 158 208 180 208 240 Z" /></g>
+          </svg>
+          <h3 class={`${cvTitle} lg:mt-10`}>Qualités</h3>
+          <dl class="mt-4 space-y-4 text-[1.0625rem] leading-snug lg:mt-5 lg:space-y-5 lg:text-lg">
+            {
+              job.qualities.map((quality) => (
+                <div>
+                  <dt class="font-bold">{quality.title}</dt>
+                  <dd class="mt-0.5 text-night-soft">{quality.text}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+        <div class="order-1 px-6 py-7 sm:p-10 lg:order-2 lg:p-14">
+          <div class="flex items-center gap-5">
+            <svg viewBox="0 0 240 240" class="w-20 shrink-0 bg-sun sm:w-28 lg:hidden" aria-hidden="true" focusable="false">
+              <g fill="#232b63"><circle cx="120" cy="98" r="44" /><path d="M32 240 C32 180 66 158 120 158 C174 158 208 180 208 240 Z" /></g>
+            </svg>
+            <div>
+              <p class="font-display text-[clamp(1.9rem,4.6vw,4rem)] leading-none font-bold tracking-[-0.03em]">Votre nom ici</p>
+              <p class="mt-2 text-lg font-semibold text-brand-deep lg:text-xl">{job.title}</p>
+            </div>
+          </div>
+          <h3 class={`mt-8 lg:mt-12 ${cvTitle}`}>Profil recherché</h3>
+          <ul class="mt-3 text-[1.0625rem] leading-snug lg:mt-4 lg:text-lg">
+            {job.profile.map((entry) => <li class="border-t border-line py-2.5 text-pretty lg:py-3">{entry}</li>)}
+          </ul>
+          <h3 class={`mt-8 lg:mt-10 ${cvTitle}`}>Atouts</h3>
+          <ul class="mt-3 text-[1.0625rem] leading-snug lg:mt-4 lg:text-lg">
+            {job.assets.map((entry) => <li class="border-t border-line py-2.5 text-pretty lg:py-3">{entry}</li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="mx-auto grid max-w-[88rem] gap-10 px-5 py-20 sm:px-8 lg:grid-cols-[1fr_1.25fr] lg:gap-20 lg:py-32">
+      <h2 class={h2}>Ce que nous offrons.</h2>
+      <ul class="font-display text-[clamp(1.4rem,2.2vw,2rem)] leading-tight font-bold tracking-[-0.015em]">
+        {job.offer.map((entry) => <li class="border-b-2 border-ink py-6 text-pretty first:pt-2 last:border-b-0">{entry}</li>)}
+      </ul>
+    </section>
+
+    <!-- Applying is one email, so show that email. -->
+    <section id="postuler" class="bg-sun px-3 py-20 sm:px-6 lg:py-32">
+      <div class="mx-auto grid max-w-[88rem] gap-8 lg:grid-cols-[1fr_1.15fr] lg:gap-x-16 lg:gap-y-6">
+        <div class="px-2 lg:self-end">
+          <div data-open>
+            <h2 class={h2}>Un email suffit.</h2>
+            <p class="mt-4 max-w-md text-lg leading-relaxed lg:mt-6 lg:text-xl">
+              Envoyez votre CV avec un court message de motivation, avant le <strong class="whitespace-nowrap">{job.deadlineLabel}</strong>.
+            </p>
+          </div>
+          <div data-closed hidden>
+            <h2 class={h2}>C’est terminé pour ce poste.</h2>
+            <p class="mt-6 max-w-md text-lg leading-relaxed lg:text-xl">Cette offre n’accepte plus de candidatures depuis le {job.deadlineLabel}.</p>
+          </div>
+        </div>
+
+        <div class="overflow-hidden rounded-[2rem] border-3 border-ink bg-white lg:row-span-2" data-open>
+          <dl class="divide-y-2 divide-line">
+            <div class={field}><dt class="text-ink-soft">À</dt><dd class="font-semibold break-words">{job.email}</dd></div>
+            <div class={field}><dt class="text-ink-soft">Objet</dt><dd class="font-semibold text-pretty">{job.subject}</dd></div>
+            <div class={field}><dt class="text-ink-soft">Joint</dt><dd class="font-semibold">Votre CV</dd></div>
+            <!-- Hidden on phones, where the line above already says it, so the button stays in view. -->
+            <div class={`${field} max-sm:hidden sm:pb-14 lg:pb-20`}><dt class="text-ink-soft">Message</dt><dd class="text-pretty text-ink-soft">Qui vous êtes, et pourquoi ce poste. Quelques lignes suffisent.</dd></div>
+          </dl>
+          <div class="flex flex-col gap-3 border-t-3 border-ink p-4 sm:flex-row sm:p-6">
+            <a href={mailto} class="inline-flex grow items-center justify-center rounded-2xl bg-brand px-7 py-5 text-lg font-semibold text-white transition-colors hover:bg-brand-soft focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-ink">
+              Écrire l’email
+            </a>
+            <CopyEmail email={job.email} class="bg-sand hover:bg-line" />
+          </div>
+        </div>
+        <p class="px-2 text-lg lg:col-start-1 lg:row-start-2 lg:self-start">
+          <a href="/careers" class={link}>Tous les emplois</a>
+        </p>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  /* Each hook draws its stretch of the steel rail; side by side they form one bar. */
+  .hook::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0 0 auto;
+    height: 1.5rem;
+    background: linear-gradient(#dfe3e6 60%, #b9c1c8 60%);
+  }
+  .hook:first-child::before {
+    left: -1.5rem;
+  }
+  .hook:last-child::before {
+    right: -1.5rem;
+  }
+  @media (min-width: 64rem) {
+    .hook:nth-child(n)::before {
+      inset-inline: -50vw;
+    }
+    .ticket {
+      --sway: 1;
+    }
+  }
+  .ticket {
+    --tooth: 1rem;
+    /* Tucked behind the rail, so tilted corners never show above it. */
+    margin-top: 0.625rem;
+    transform: rotate(calc(var(--tilt) * var(--sway, 0.6)));
+    transform-origin: 50% 0;
+    transition: transform 0.5s cubic-bezier(0.34, 1.8, 0.5, 1);
+    /* Torn-off paper edge */
+    mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--tooth) 100%;
+  }
+  @media (hover: hover) {
+    .hook:hover .ticket {
+      transform: none;
+    }
+  }
+  .rail-scroll {
+    scrollbar-width: none;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+  }
+  .hook {
+    scroll-snap-align: center;
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-job]");
+  if (root) {
+    // The site is static: past the deadline, the page closes the offer by itself.
+    const until = new Date(root.dataset.deadline ?? "").getTime();
+    if (Date.now() > until) {
+      document.querySelectorAll<HTMLElement>('[data-open], header a[href="#postuler"]').forEach((el) => (el.style.display = "none"));
+      root.querySelectorAll<HTMLElement>("[data-closed]").forEach((el) => (el.hidden = false));
+    }
+
+    // The rail only scrolls on small screens; elsewhere it should not be a tab stop.
+    const rail = root.querySelector<HTMLElement>("[data-rail]");
+    const sync = () => rail?.setAttribute("tabindex", rail.scrollWidth > rail.clientWidth && getComputedStyle(rail).overflowX === "auto" ? "0" : "-1");
+    sync();
+    addEventListener("resize", sync);
+  }
+</script>

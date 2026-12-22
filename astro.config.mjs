@@ -44,7 +44,6 @@ export default defineConfig({
           "mobile-screen",
           "money-bill-trend-up",
           "motorcycle",
-          "paper-plane",
           "star",
           "store",
           "users",

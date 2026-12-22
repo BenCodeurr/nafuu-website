@@ -4,7 +4,7 @@ import NavScene from "../illustrations/NavScene.astro";
 import Logo from "../ui/Logo.astro";
 
 interface Props {
-  /** Sign-up button, only on the partner pages. Use the ink tone over an orange hero. */
+  /** Main action of the page: sign-up on the partner pages, apply on the jobs page. Use the ink tone over an orange hero. */
   cta?: { href: string; label: string; tone?: "brand" | "ink" };
 }
 
@@ -17,7 +17,7 @@ const links = [
   { href: "/about", label: "À propos", scene: "team", tint: "var(--color-leaf)" },
   { href: "/talk-to-us", label: "Contact", scene: "chat", tint: "var(--color-clay)" },
 ] as const;
-const mobileLinks = [...links, { href: "/careers", label: "Carrières" }];
+const mobileLinks = [...links, { href: "/careers", label: "Emplois" }];
 const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
 const isCurrent = (href: string) => (href === currentPath ? "page" : undefined);
 
