@@ -39,6 +39,7 @@ const faqs = [
 
 const h2 = "font-display text-[clamp(2.75rem,7vw,6.5rem)] leading-[0.98] font-bold tracking-[-0.03em] text-balance";
 const panelTitle = "font-display text-[clamp(2.5rem,5vw,4.75rem)] leading-none font-bold tracking-[-0.025em] text-balance";
+const heroCta = "whitespace-nowrap max-sm:px-4 max-sm:text-base max-[22.4rem]:px-3 max-[22.4rem]:text-sm";
 ---
 
 <BaseLayout
@@ -47,19 +48,24 @@ const panelTitle = "font-display text-[clamp(2.5rem,5vw,4.75rem)] leading-none f
   bodyClass="bg-paper text-ink"
   hideScrollTop
 >
-  <Navbar cta={{ href: LINKS.restaurantSignup, label: "Devenir partenaire" }} />
+  <Navbar cta={{ href: LINKS.restaurantSignup, label: "Devenir partenaire", tone: "ink" }} />
   <main>
-    <section class="relative flex min-h-[max(100svh,44rem)] flex-col overflow-hidden bg-sun pt-28 lg:pt-32">
+    <section class="relative flex min-h-[max(100svh,44rem)] flex-col overflow-hidden bg-brand pt-[max(8.5rem,18svh)] text-white lg:pt-[max(9.5rem,19svh)]">
       <div class="mx-auto max-w-7xl px-5 text-center sm:px-8">
-        <h1 class="font-display text-[clamp(3.25rem,9vw,8.5rem)] leading-[0.95] font-bold tracking-[-0.03em]">
+        <h1 class="font-display text-[clamp(3.25rem,9vw,8.5rem)] leading-[0.86] font-extrabold tracking-[-0.03em]">
           Vous vendez,<br />on livre.
         </h1>
-        <p class="mx-auto mt-6 max-w-xl text-lg leading-snug font-medium text-balance lg:text-xl">
+        <p class="mx-auto mt-6 max-w-3xl text-xl leading-snug font-medium text-balance lg:text-2xl">
           Restaurant, boucherie, alimentation ou magasin de boissons&nbsp;: vendez sur Nafuu et faites livrer vos clients partout en ville.
         </p>
-        <CtaLink href={LINKS.restaurantSignup} class="mt-7">Devenir partenaire</CtaLink>
+        <!-- Tighter on phones, so both buttons stay on one line. -->
+        <div class="mt-8 flex justify-center gap-2 sm:gap-3">
+          <CtaLink href={LINKS.restaurantSignup} variant="paper" square class={heroCta}>Devenir partenaire</CtaLink>
+          <CtaLink href={LINKS.restaurantLogin} square class={heroCta}>Se connecter</CtaLink>
+        </div>
       </div>
-      <div class="relative mt-auto h-[36svh] min-h-64 lg:h-[38svh]">
+      <!-- The vw floor keeps the cook's headscarf clear of the buttons on short, wide screens. -->
+      <div class="relative mt-auto h-[36svh] min-h-64 lg:h-[max(38svh,24.5vw)]">
         <Kitchen class="absolute inset-0 h-full w-full" />
       </div>
     </section>
@@ -142,7 +148,7 @@ const panelTitle = "font-display text-[clamp(2.5rem,5vw,4.75rem)] leading-none f
       <div class="relative z-10 mx-auto max-w-6xl px-5 text-center sm:px-8">
         <h2 class="font-display text-[clamp(3rem,8vw,7.5rem)] leading-[0.96] font-bold tracking-[-0.03em] text-balance">Vos clients vous attendent.</h2>
         <p class="mx-auto mt-6 max-w-xl text-xl font-medium text-balance lg:text-2xl">Ajoutez votre commerce à l'application Nafuu.</p>
-        <CtaLink href={LINKS.restaurantSignup} variant="paper" class="mt-7">Inscrire mon commerce</CtaLink>
+        <CtaLink href={LINKS.restaurantSignup} variant="paper" square class="mt-7">Inscrire mon commerce</CtaLink>
       </div>
       <div class="relative mt-auto h-[42svh] min-h-72 lg:h-[46svh]"><Town class="absolute inset-0 h-full w-full" still /></div>
     </section>

@@ -4,8 +4,8 @@ import NavScene from "../illustrations/NavScene.astro";
 import Logo from "../ui/Logo.astro";
 
 interface Props {
-  /** Sign-up button, only on the partner pages. */
-  cta?: { href: string; label: string };
+  /** Sign-up button, only on the partner pages. Use the ink tone over an orange hero. */
+  cta?: { href: string; label: string; tone?: "brand" | "ink" };
 }
 
 const { cta } = Astro.props;
@@ -66,7 +66,7 @@ const white = `bg-white text-ink ${shadow}`;
         cta && (
           <a
             href={cta.href}
-            class={`${piece} ${shadow} flex items-center bg-brand px-5 text-base font-bold whitespace-nowrap text-white max-[374px]:px-3 max-[374px]:text-sm transition-colors duration-300 hover:bg-sun hover:text-ink`}
+            class={`${piece} ${shadow} ${cta.tone === "ink" ? "bg-ink" : "bg-brand"} flex items-center px-5 text-base font-bold whitespace-nowrap text-white max-[374px]:px-3 max-[374px]:text-sm transition-colors duration-300 hover:bg-sun hover:text-ink`}
           >
             {cta.label}
           </a>
