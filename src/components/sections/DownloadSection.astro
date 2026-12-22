@@ -7,7 +7,7 @@ import StoreButtons from "../ui/StoreButtons.astro";
 <section id="telecharger" class="relative flex min-h-[max(92svh,42rem)] scroll-mt-0 flex-col overflow-hidden bg-night pt-28 text-paper lg:pt-36">
   <div class="relative z-10 mx-auto max-w-6xl px-5 text-center sm:px-8">
     <h2 class="font-display text-[clamp(3rem,8.5vw,8rem)] leading-[0.96] font-bold tracking-[-0.03em] text-balance">
-      Encore faim ce soir&nbsp;?
+      Encore faim <span data-daypart>ce soir</span>&nbsp;?
     </h2>
     <p class="mx-auto mt-6 max-w-lg text-lg leading-relaxed text-night-soft lg:text-xl">
       Ton prochain repas est dans l'application Nafuu, gratuite sur iPhone et Android.
@@ -18,3 +18,19 @@ import StoreButtons from "../ui/StoreButtons.astro";
     <Town night riderX={560} class="absolute inset-0 h-full w-full" />
   </div>
 </section>
+
+<script>
+  // The page is static, so the time of day comes from the visitor's own clock.
+  // "ce soir" stays in the markup for visitors without JS.
+  const daypart = (hour: number) => {
+    if (hour < 5 || hour >= 23) return "cette nuit";
+    if (hour < 11) return "ce matin";
+    if (hour < 14) return "ce midi";
+    if (hour < 18) return "cet après-midi";
+    return "ce soir";
+  };
+
+  document.querySelectorAll<HTMLElement>("[data-daypart]").forEach((el) => {
+    el.textContent = daypart(new Date().getHours());
+  });
+</script>
