@@ -1,6 +1,7 @@
 ---
 import { Icon } from "astro-icon/components";
 import { LINKS } from "../../data/site";
+import NavScene from "../illustrations/NavScene.astro";
 
 interface Props {
   /** The menu floats over an orange hero until the page is scrolled, so its orange pieces start white. */
@@ -11,12 +12,13 @@ interface Props {
 
 const { onBrand = false, cta = { href: "/#telecharger", label: "Télécharger l'app" } } = Astro.props;
 
+// On hover each word becomes the ground of a small scene, on its own colour.
 const links = [
-  { href: "/restaurant", label: "Restaurants & boutiques" },
-  { href: "/rider", label: "Livreurs" },
-  { href: "/about", label: "À propos" },
-  { href: "/talk-to-us", label: "Contact" },
-];
+  { href: "/restaurant", label: "Restaurants & boutiques", scene: "shop", tint: "var(--color-sun)" },
+  { href: "/rider", label: "Livreurs", scene: "ride", tint: "var(--color-sky)" },
+  { href: "/about", label: "À propos", scene: "team", tint: "var(--color-leaf)" },
+  { href: "/talk-to-us", label: "Contact", scene: "chat", tint: "var(--color-clay)" },
+] as const;
 const mobileLinks = [...links, { href: "/careers", label: "Carrières" }];
 const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
 const isCurrent = (href: string) => (href === currentPath ? "page" : undefined);
@@ -53,9 +55,11 @@ const mark = onBrand ? "text-brand group-data-[scrolled=true]/nav:text-white" : 
             <a
               href={item.href}
               aria-current={isCurrent(item.href)}
-              class={`flex h-full items-center rounded-[0.65rem] px-4 whitespace-nowrap text-[15px] font-semibold transition-colors duration-200 hover:bg-sun aria-[current=page]:bg-ink aria-[current=page]:text-paper xl:px-5 ${focus}`}
+              style={`--tint:${item.tint}`}
+              class={`nav-link relative flex h-full items-center rounded-[0.65rem] px-4 whitespace-nowrap text-[15px] font-semibold xl:px-5 ${focus}`}
             >
-              {item.label}
+              <span class="nav-word">{item.label}</span>
+              <NavScene name={item.scene} />
             </a>
           </li>
         ))
@@ -116,6 +120,27 @@ const mark = onBrand ? "text-brand group-data-[scrolled=true]/nav:text-white" : 
 <style>
   .logo-mark {
     mask: url("/images/logo_nafuu_white.png") center / contain no-repeat;
+  }
+
+  .nav-link {
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+  }
+  .nav-link[aria-current="page"] {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .nav-link:is(:hover, :focus-visible) {
+    background: var(--tint);
+    color: var(--color-ink);
+  }
+  /* The word steps down to make room for its scene. */
+  .nav-word {
+    transition: transform 0.35s cubic-bezier(0.34, 1.5, 0.5, 1);
+  }
+  .nav-link:is(:hover, :focus-visible) .nav-word {
+    transform: translateY(0.55rem);
   }
 </style>
 
