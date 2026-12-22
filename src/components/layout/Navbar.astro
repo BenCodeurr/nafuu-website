@@ -1,15 +1,14 @@
 ---
 import { Icon } from "astro-icon/components";
 import NavScene from "../illustrations/NavScene.astro";
+import Logo from "../ui/Logo.astro";
 
 interface Props {
-  /** The menu floats over an orange hero until the page is scrolled, so its orange pieces start white. */
-  onBrand?: boolean;
   /** Sign-up button, only on the partner pages. */
   cta?: { href: string; label: string };
 }
 
-const { onBrand = false, cta } = Astro.props;
+const { cta } = Astro.props;
 
 // On hover each word becomes the ground of a small scene, on its own colour.
 const links = [
@@ -23,18 +22,15 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
 const isCurrent = (href: string) => (href === currentPath ? "page" : undefined);
 
 // The menu is a set of separate floating pieces: logo tile, link tray, sign-up or menu button.
+// The logo tile is white like the tray, on every page: an orange one gets lost over the orange
+// sections and clashes with the clay and sun heroes.
 const focus = "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-night";
 const piece = `pointer-events-auto h-14 rounded-2xl ${focus}`;
 const shadow = "shadow-[0_6px_20px_-6px_rgb(29_25_22/0.28)]";
 const white = `bg-white text-ink ${shadow}`;
-const accent = onBrand
-  ? `bg-white text-brand-deep group-data-[scrolled=true]/nav:bg-brand group-data-[scrolled=true]/nav:text-white ${shadow}`
-  : `bg-brand text-white ${shadow}`;
-// White mark on the orange tile, orange mark on the white one.
-const mark = onBrand ? "text-brand group-data-[scrolled=true]/nav:text-white" : "text-white";
 ---
 
-<header class="group/nav pointer-events-none fixed inset-x-0 top-3 z-50 lg:top-5" data-scroll-state data-scrolled="false">
+<header class="pointer-events-none fixed inset-x-0 top-3 z-50 lg:top-5">
   <nav
     class="mx-auto flex max-w-[90rem] items-center justify-between gap-2 px-3 max-[374px]:gap-1.5 max-[374px]:px-2 sm:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr]"
     aria-label="Navigation principale"
@@ -42,9 +38,9 @@ const mark = onBrand ? "text-brand group-data-[scrolled=true]/nav:text-white" : 
     <a
       href="/"
       aria-label="Nafuu, accueil"
-      class={`${piece} ${accent} group/logo flex items-center justify-self-start px-5 transition-colors max-[374px]:px-3 duration-300`}
+      class={`${piece} ${white} group/logo flex items-center justify-self-start px-4 max-[374px]:px-3`}
     >
-      <span class={`logo-mark block h-6 w-[3.23rem] bg-current transition-transform duration-300 group-hover/logo:-rotate-6 ${mark}`} />
+      <Logo class="h-7 w-auto text-brand transition-transform duration-300 group-hover/logo:-rotate-6 max-[374px]:h-6" />
     </a>
 
     <ul class={`${piece} ${white} hidden items-center gap-1 p-1.5 lg:flex`}>
@@ -70,7 +66,7 @@ const mark = onBrand ? "text-brand group-data-[scrolled=true]/nav:text-white" : 
         cta && (
           <a
             href={cta.href}
-            class={`${piece} ${accent} flex items-center px-5 text-base font-bold whitespace-nowrap max-[374px]:px-3 max-[374px]:text-sm transition-colors duration-300 hover:bg-sun hover:text-ink group-data-[scrolled=true]/nav:hover:bg-sun`}
+            class={`${piece} ${shadow} flex items-center bg-brand px-5 text-base font-bold whitespace-nowrap text-white max-[374px]:px-3 max-[374px]:text-sm transition-colors duration-300 hover:bg-sun hover:text-ink`}
           >
             {cta.label}
           </a>
@@ -109,10 +105,6 @@ const mark = onBrand ? "text-brand group-data-[scrolled=true]/nav:text-white" : 
 </header>
 
 <style>
-  .logo-mark {
-    mask: url("/images/logo_nafuu_white.png") center / contain no-repeat;
-  }
-
   .nav-link {
     transition:
       background-color 0.2s,
