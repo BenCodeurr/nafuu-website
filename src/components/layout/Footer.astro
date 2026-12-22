@@ -1,8 +1,7 @@
 ---
-import { Icon } from "astro-icon/components";
 import BrandIcon from "../ui/BrandIcon.astro";
 import Rider from "../illustrations/Rider.astro";
-import { CONTACT, LINKS, SOCIAL, STORES } from "../../data/site";
+import { LINKS, SOCIAL, STORES } from "../../data/site";
 
 const currentYear = new Date().getFullYear();
 const columns = [
@@ -71,21 +70,7 @@ const underline = "underline-offset-[0.2em] decoration-brand decoration-[0.09em]
         }
       </nav>
 
-      <a
-        href={`https://wa.me/${CONTACT.whatsapp.phone}`}
-        class={`group mt-14 flex flex-col gap-7 rounded-[2rem] bg-leaf p-7 sm:p-10 lg:mt-20 lg:flex-row lg:items-center lg:justify-between lg:px-14 lg:py-12 ${focus}`}
-      >
-        <span>
-          <span class="block font-display text-[clamp(2.1rem,4.6vw,4.25rem)] leading-none font-bold tracking-[-0.03em] text-balance">On répond sur WhatsApp.</span>
-          <span class="mt-4 block text-lg">{CONTACT.hours}</span>
-        </span>
-        <span class="inline-flex shrink-0 items-center gap-3 self-start rounded-2xl bg-paper px-5 py-4 font-display text-xl font-bold whitespace-nowrap transition-colors duration-200 group-hover:bg-sun sm:text-2xl lg:self-auto lg:px-7 lg:py-5 lg:text-3xl">
-          <Icon name="fa6-brands:whatsapp" aria-hidden="true" />
-          {CONTACT.whatsapp.display}
-        </span>
-      </a>
-
-      <div class="mt-8 flex flex-col gap-5 px-3 text-[15px] text-ink-soft lg:mt-10 lg:flex-row lg:items-center lg:px-6">
+      <div class="mt-14 flex flex-col gap-5 px-3 text-[15px] text-ink-soft lg:mt-20 lg:flex-row lg:items-center lg:px-6">
         <div class="flex gap-2 lg:order-last lg:ml-4">
           {
             social.map((item) => (

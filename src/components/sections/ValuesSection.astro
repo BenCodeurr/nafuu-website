@@ -1,0 +1,213 @@
+---
+/**
+ * The four values, each under a strip of "pagne" whose tiny motifs act the value out:
+ * one odd motif in a crowd, clutter thinning to a dot, a crowd of faces, bags ticked off.
+ * Strips are drawn on a 60-unit lattice, 14 columns wide or 10, so motifs match in size across a row.
+ * Phones crop the wide strips to their middle 10 columns (x 120 to 720).
+ */
+import Bag from "../illustrations/Bag.astro";
+
+const CELL = 60;
+const ROWS = 5;
+const lattice = (cols: number) =>
+  Array.from({ length: cols * ROWS }, (_, i) => {
+    const col = i % cols;
+    const row = Math.floor(i / cols);
+    return { col, row, x: col * CELL + CELL / 2, y: row * CELL + CELL / 2 };
+  });
+
+const ODD = { col: 6, row: 2 };
+const petals = Array.from({ length: 8 }, (_, i) => i * 45);
+
+// Shapes left in each column: the clutter clears from left to right.
+const clutter = [5, 5, 5, 5, 4, 3, 2, 1];
+const keepRows = [2, 1, 3, 4, 0];
+const confetti = ["#b0431d", "#232b63", "#fbfaf8", "#ffc83d", "#e95f1a"];
+
+const people = [
+  { skin: "#6b3e26", shirt: "#ffc83d", hair: "crop" },
+  { skin: "#7a4a2e", shirt: "#e95f1a", hair: "puffs" },
+  { skin: "#5a331f", shirt: "#fff3dc", hair: "wrap" },
+  { skin: "#6b3e26", shirt: "#4d8a3a", hair: "helmet" },
+  { skin: "#8a5a3a", shirt: "#232b63", hair: "bun" },
+  { skin: "#5a331f", shirt: "#8fc7ee", hair: "beard" },
+] as const;
+
+const tile = "value flex flex-col overflow-hidden rounded-[2rem]";
+const wide = "lg:col-span-7";
+const narrow = "lg:col-span-5";
+const strip = "aspect-2/1 w-full shrink-0 select-none";
+const copy = "p-8 sm:p-10 lg:p-12";
+const title = "font-display text-[clamp(2.25rem,4vw,3.75rem)] leading-none font-bold tracking-[-0.025em] text-balance";
+const text = "mt-5 max-w-[56ch] text-lg leading-relaxed";
+---
+
+<section id="values" class="mx-auto max-w-[90rem] scroll-mt-10 px-3 py-24 sm:px-6 lg:py-36">
+  <h2 class="mx-auto max-w-5xl px-3 text-center font-display text-[clamp(2.75rem,7vw,6.5rem)] leading-[0.98] font-bold tracking-[-0.03em] text-balance">
+    Ce qui compte pour nous
+  </h2>
+
+  <div class="mt-12 grid gap-4 lg:mt-20 lg:grid-cols-12 lg:gap-6">
+    <article class={`${tile} ${narrow} bg-leaf`} data-reveal-group>
+      <svg viewBox="0 0 600 300" preserveAspectRatio="xMidYMid slice" class={`${strip} lg:aspect-auto lg:h-[21vw] lg:max-h-76`} aria-hidden="true" focusable="false">
+        {
+          lattice(10).filter(({ col, row }) => col !== ODD.col || row !== ODD.row).map(({ x, y }) => (
+            <><circle cx={x} cy={y} r="19" fill="#4d8a3a" /><circle cx={x} cy={y} r="11" fill="#bdd66e" /><circle cx={x} cy={y} r="5" fill="#4d8a3a" /></>
+          ))
+        }
+        <g transform={`translate(${ODD.col * CELL + CELL / 2} ${ODD.row * CELL + CELL / 2})`}>
+          <g class="odd">
+            {petals.map((angle) => <ellipse cx="0" cy="-20" rx="8" ry="14" fill="#e95f1a" transform={`rotate(${angle})`} />)}
+            <circle r="12" fill="#ffc83d" /><circle r="5" fill="#1d1916" />
+          </g>
+        </g>
+      </svg>
+      <div class={copy}>
+        <h3 class={title}>On est différents</h3>
+        <p class={text}>
+          Livrer ici, ce n'est pas livrer à Nairobi ou à Lagos. On ne copie pas, on invente. Les contraintes d'ici sont notre terrain de jeu, pas notre excuse. Nous ne sommes pas une copie importée. Chaque décision, chaque fonctionnalité est pensée pour les réalités de chez nous.
+        </p>
+      </div>
+    </article>
+
+    <article class={`${tile} ${wide} bg-clay`} data-reveal-group>
+      <svg viewBox="0 0 840 300" preserveAspectRatio="xMidYMid slice" class={`${strip} lg:aspect-auto lg:h-[21vw] lg:max-h-76`} aria-hidden="true" focusable="false">
+        {
+          lattice(14)
+            .filter(({ col, row }) => col < clutter.length && keepRows.indexOf(row) < clutter[col])
+            .map(({ col, row, x, y }) => {
+              const fill = confetti[(col * 2 + row * 3) % confetti.length];
+              const kind = (col * 3 + row * 2 + (row % 2)) % 5;
+              return (
+                <g transform={`translate(${x} ${y}) rotate(${(col * 47 + row * 71) % 90})`}>
+                  {kind === 0 && <rect x="-13" y="-13" width="26" height="26" rx="3" fill={fill} />}
+                  {kind === 1 && <path d="M0 -17 L17 13 H-17 Z" fill={fill} />}
+                  {kind === 2 && <path d="M-15 0 H15 M0 -15 V15" stroke={fill} stroke-width="9" stroke-linecap="round" />}
+                  {kind === 3 && <path d="M-17 7 a17 17 0 0 1 34 0 Z" fill={fill} />}
+                  {kind === 4 && <circle r="12" fill="none" stroke={fill} stroke-width="8" />}
+                </g>
+              );
+            })
+        }
+        <circle cx="630" cy="150" r="46" fill="#e95f1a" class="dot" />
+      </svg>
+      <div class={copy}>
+        <h3 class={title}>Simple avant tout</h3>
+        <p class={text}>
+          Que ce soit l'app, le tableau de bord ou l'expérience livreur, si ce n'est pas simple, ce n'est pas Nafuu. Pour nous la simplicité est la meilleure sophistication.
+        </p>
+      </div>
+    </article>
+
+    <article class={`${tile} ${wide} bg-lilac`} data-reveal-group>
+      <svg viewBox="0 0 840 300" preserveAspectRatio="xMidYMid slice" class={`${strip} lg:aspect-auto lg:h-[21vw] lg:max-h-76`} aria-hidden="true" focusable="false">
+        <defs>
+          {
+            people.map(({ skin, shirt, hair }, i) => (
+              <g id={`tiny-person-${i}`}>
+                {hair === "puffs" && <><circle cx="-13" cy="-15" r="8" fill="#1d1916" /><circle cx="13" cy="-15" r="8" fill="#1d1916" /></>}
+                {hair === "bun" && <circle cx="0" cy="-23" r="7" fill="#1d1916" />}
+                {hair === "wrap" && <circle cx="12" cy="-20" r="7" fill="#e95f1a" />}
+                <path d="M-21 27 V22 C-21 11 -12 8 0 8 C12 8 21 11 21 22 V27 Z" fill={shirt} />
+                <path d="M-5 4 H5 V9 C3 13 -3 13 -5 9 Z" fill={skin} />
+                <circle cx="0" cy="-5" r="13" fill={skin} />
+                {hair === "beard" && <path d="M-13 -5 C-13 13 13 13 13 -5 C9 0 -9 0 -13 -5 Z" fill="#1d1916" />}
+                {hair === "helmet" ? (
+                  <path d="M-16 -3 C-19 -27 19 -27 16 -3 L12 -4 C10 -12 -10 -12 -12 -4 Z" fill="#e95f1a" />
+                ) : (
+                  <path d="M-14 -5 C-17 -25 17 -25 14 -5 C11 -13 -11 -13 -14 -5 Z" fill={hair === "wrap" ? "#e95f1a" : "#1d1916"} />
+                )}
+                <circle cx="-5" cy="-5" r="1.7" fill="#1d1916" /><circle cx="5" cy="-5" r="1.7" fill="#1d1916" />
+                <path d="M-5 0 C-3 5 3 5 5 0 Z" fill="#fff" />
+              </g>
+            ))
+          }
+        </defs>
+        {
+          lattice(14).map(({ col, row, x, y }) => (
+            <g transform={`translate(${x} ${y})`}>
+              <g class="person" style={`--delay: ${col * 45 + row * 60}ms`}>
+                <rect x="-30" y="-30" width="60" height="60" fill="transparent" />
+                <use href={`#tiny-person-${(col * 5 + row * 2) % people.length}`} />
+              </g>
+            </g>
+          ))
+        }
+      </svg>
+      <div class={copy}>
+        <h3 class={title}>Les gens d'abord</h3>
+        <p class={text}>
+          Consommateurs, restaurateurs, livreurs. On ne construit pas pour des chiffres, on construit pour des personnes qui ont des vrais problèmes à résoudre.
+        </p>
+      </div>
+    </article>
+
+    <article class={`${tile} ${narrow} bg-sun`} data-reveal-group>
+      <svg viewBox="0 0 600 300" preserveAspectRatio="xMidYMid slice" class={`${strip} lg:aspect-auto lg:h-[21vw] lg:max-h-76`} aria-hidden="true" focusable="false">
+        {
+          lattice(10).map(({ col, row, x, y }) =>
+            (col + row) % 2 ? (
+              <g transform={`translate(${x} ${y})`}>
+                <circle r="18" fill="none" stroke="#1d1916" stroke-width="3" />
+                <g class="tick" style={`--delay: ${200 + row * 250 + col * 45}ms`}>
+                  <circle r="19.5" fill="#1d1916" /><path d="M-8 1 L-2 7 L9 -6" stroke="#ffc83d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                </g>
+              </g>
+            ) : (
+              <g transform={`translate(${x} ${y + 21}) scale(0.38)`}><Bag /></g>
+            ),
+          )
+        }
+      </svg>
+      <div class={copy}>
+        <h3 class={title}>On fait ce qu'on dit</h3>
+        <p class={text}>
+          Pas de promesses creuses. Une commande passée, c'est un repas livré. Un partenaire signé, c'est un engagement tenu.
+        </p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+  /* Each strip plays once when it scrolls into view (.is-visible comes from scripts/ui.ts).
+     Without JS, or with reduced motion, everything is simply drawn in its final state. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .value:not(.is-visible) :is(.odd, .dot, .tick) {
+      transform: scale(0);
+    }
+    .value.is-visible .odd {
+      animation: bloom 1.1s 0.25s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    }
+    .value.is-visible .tick {
+      animation: pop 0.4s var(--delay) cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    }
+    .value.is-visible .person {
+      animation: hop 0.5s var(--delay) ease-in-out;
+    }
+    .dot {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .value.is-visible .dot {
+      animation: pop 0.8s 0.25s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    }
+    /* Faces jump as the pointer passes over the crowd. */
+    .person use {
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .person:hover use {
+      transform: translateY(-9px);
+      transition-duration: 0.12s;
+    }
+  }
+  @keyframes bloom {
+    from { transform: scale(0) rotate(-200deg); }
+  }
+  @keyframes pop {
+    from { transform: scale(0); }
+  }
+  @keyframes hop {
+    50% { transform: translateY(-10px); }
+  }
+</style>

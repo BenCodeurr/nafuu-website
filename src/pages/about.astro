@@ -8,29 +8,10 @@ import Plate from "../components/illustrations/Plate.astro";
 import Rider from "../components/illustrations/Rider.astro";
 import Bag from "../components/illustrations/Bag.astro";
 import Town from "../components/illustrations/Town.astro";
+import ValuesSection from "../components/sections/ValuesSection.astro";
 import StoreButtons from "../components/ui/StoreButtons.astro";
 import benMk from "../assets/images/ben_mk.jpg";
 
-const values = [
-  {
-    title: "On est différents",
-    text: "Livrer ici, ce n'est pas livrer à Nairobi ou à Lagos. On ne copie pas, on invente. Les contraintes d'ici sont notre terrain de jeu, pas notre excuse. Nous ne sommes pas une copie importée. Chaque décision, chaque fonctionnalité est pensée pour les réalités de chez nous.",
-  },
-  {
-    title: "Simple avant tout",
-    text: "Que ce soit l'app, le tableau de bord ou l'expérience livreur, si ce n'est pas simple, ce n'est pas Nafuu. Pour nous la simplicité est la meilleure sophistication.",
-  },
-  {
-    title: "Les gens d'abord",
-    text: "Consommateurs, restaurateurs, livreurs. On ne construit pas pour des chiffres, on construit pour des personnes qui ont des vrais problèmes à résoudre.",
-  },
-  {
-    title: "On fait ce qu'on dit",
-    text: "Pas de promesses creuses. Une commande passée, c'est un repas livré. Un partenaire signé, c'est un engagement tenu.",
-  },
-];
-
-const h2 = "font-display text-[clamp(2.75rem,7vw,6.5rem)] leading-[0.98] font-bold tracking-[-0.03em] text-balance";
 const panel = "stack-card grid scroll-mt-24 gap-10 overflow-hidden rounded-[2rem] p-8 sm:p-12 lg:grid-cols-2 lg:gap-16 lg:px-16 lg:py-12";
 const panelTitle = "font-display text-[clamp(2.5rem,4.8vw,4.5rem)] leading-none font-bold tracking-[-0.025em] text-balance";
 const panelText = "space-y-5 self-center text-lg leading-relaxed";
@@ -77,7 +58,7 @@ const art = "mt-auto w-full max-w-md pt-10";
           <figure class="m-auto w-full max-w-md px-6 py-10 text-center sm:px-10 lg:py-14">
             <Image
               src={benMk}
-              alt="Portrait de Ben Mukanirwa, co-fondateur de Nafuu"
+              alt="Portrait de Ben Mukanirwa, fondateur de Nafuu"
               width={842}
               widths={[420, 842]}
               sizes="(min-width: 480px) 368px, 85vw"
@@ -85,15 +66,14 @@ const art = "mt-auto w-full max-w-md pt-10";
             />
             <figcaption class="mt-6">
               <span class="block font-display text-3xl leading-tight font-bold">Ben Mukanirwa</span>
-              <span class="mt-1 block text-lg font-semibold text-brand-deep">Co-fondateur</span>
+              <span class="mt-1 block text-lg font-semibold text-brand-deep">Fondateur</span>
             </figcaption>
           </figure>
         </div>
         <div class="space-y-6 self-center px-6 py-10 text-lg leading-relaxed sm:px-10 lg:px-14 lg:py-14 lg:text-xl lg:leading-relaxed">
           <p>
-            Entre novembre 2022 et septembre 2024, Ben Mukanirwa, l'un de nos co-fondateurs, a vécu entre Nairobi, Kigali et Accra. Dans chacune de ces villes, la bonne nourriture était partout, accessible, livrée, à portée de main. De retour en RDC, la réalité était tout autre. Trouver un repas correct près du bureau de l'ONG où il travaillait comme personnel IT relevait du parcours du combattant.
+            Entre novembre 2022 et septembre 2024, Ben Mukanirwa, fondateur de Nafuu, a vécu entre Nairobi, Kigali et Accra. Dans chacune de ces villes, la bonne nourriture était partout, accessible, livrée, à portée de main. De retour en RDC, la réalité était tout autre. Trouver un repas correct près du bureau de l'ONG où il travaillait comme personnel IT relevait du parcours du combattant.
           </p>
-          <p class="font-display text-3xl font-bold lg:text-4xl">Ce contraste a tout déclenché.</p>
           <p>
             Fondée en 2020, <strong>GSWORLD</strong> développe des logiciels sur mesure pour les organisations locales, convaincue que la technologie peut et doit répondre aux réalités africaines. Nafuu est l'un de ses projets phares : avec son équipe, ils ont décidé de s'attaquer à un problème du quotidien que tout le monde connaît mais que personne n'avait encore résolu ici.
           </p>
@@ -165,19 +145,7 @@ const art = "mt-auto w-full max-w-md pt-10";
       </article>
     </section>
 
-    <section id="values" class="mx-auto max-w-[88rem] scroll-mt-10 px-5 py-24 sm:px-8 lg:py-36">
-      <h2 class={h2}>Ce qui compte pour nous</h2>
-      <dl class="mt-12 border-t-2 border-ink lg:mt-16">
-        {
-          values.map((value) => (
-            <div class="grid gap-3 border-b-2 border-ink py-8 lg:grid-cols-2 lg:gap-16 lg:py-10">
-              <dt class="font-display text-3xl leading-none font-bold lg:text-5xl">{value.title}</dt>
-              <dd class="max-w-[62ch] text-lg leading-relaxed text-ink-soft">{value.text}</dd>
-            </div>
-          ))
-        }
-      </dl>
-    </section>
+    <ValuesSection />
 
     <section class="relative flex min-h-[max(92svh,42rem)] flex-col overflow-hidden bg-brand pt-24 text-white lg:pt-32">
       <div class="relative z-10 mx-auto max-w-6xl px-5 text-center sm:px-8">
