@@ -22,7 +22,7 @@ export const SOCIAL = {
 } as const;
 
 export const CONTACT = {
-  email: "contact@gsworld.cd",
+  email: "contact@nafuudelivery.com",
   whatsapp: {
     phone: "243817713939",
     display: "+243 817 713 939",
@@ -30,7 +30,6 @@ export const CONTACT = {
   },
   address: {
     company: "GSWORLD Africa",
-    city: "Bunia, Ituri",
     country: "République Démocratique du Congo",
   },
   hours: "Lun – Sam : 08h00 – 17h00",

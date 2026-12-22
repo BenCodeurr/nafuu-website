@@ -91,7 +91,7 @@ export const operationsAssistant = {
   assets: [
     "Une expérience dans la livraison, la logistique, le service client ou la gestion des opérations.",
     "Une expérience dans une startup ou une entreprise de services.",
-    "Une bonne connaissance de la ville de Bunia.",
+    "Une bonne connaissance de la ville.",
   ],
   kpis: [
     "Taux de commandes livrées avec succès.",
@@ -111,7 +111,7 @@ export const operationsAssistant = {
   offer: [
     "L’opportunité de rejoindre une startup en pleine croissance.",
     "Un environnement de travail dynamique et entrepreneurial.",
-    "La possibilité de contribuer directement au développement d’un nouveau service dans la ville de Bunia.",
+    "La possibilité de contribuer directement au développement d’un nouveau service.",
     "Des opportunités d’apprentissage et d’évolution professionnelle.",
   ],
 } as const;

@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Marketing website for Nafuu, food delivery in Bunia (DRC).",
+  "description": "Marketing website for Nafuu, food delivery.",
   "license": "MIT",
   "scripts": {
     "dev": "astro dev",

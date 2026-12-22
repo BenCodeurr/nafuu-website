@@ -26,8 +26,8 @@ const {
   description,
   path = Astro.url.pathname,
   // Bump ?v= whenever the file changes: WhatsApp and Facebook cache previews by URL.
-  image = "/images/og-image.jpg?v=3",
-  imageAlt = "Tu as faim ? Un livreur Nafuu à moto dans les rues d'une ville illustrée. Tes repas livrés à Bunia.",
+  image = "/images/og-image.jpg?v=4",
+  imageAlt = "Tu as faim ? Un livreur Nafuu à moto dans les rues d'une ville illustrée. Tes repas livrés chez toi.",
   jsonLd = [],
   hideScrollTop = false,
   noindex = false,
@@ -81,12 +81,6 @@ const imageUrl = new URL(image, site).href;
     <link rel="icon" type="image/png" sizes="96x96" href="/images/favicon.png" />
     <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-
-    <!-- Local SEO: Bunia, Ituri (RDC) -->
-    <meta name="geo.region" content="CD-IT" />
-    <meta name="geo.placename" content="Bunia, Ituri, République Démocratique du Congo" />
-    <meta name="geo.position" content="1.5583;30.2497" />
-    <meta name="ICBM" content="1.5583, 30.2497" />
 
     {jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
   </head>

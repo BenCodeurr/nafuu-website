@@ -8,15 +8,14 @@ import CopyEmail from "../components/ui/CopyEmail.astro";
 import { CONTACT } from "../data/site";
 
 const whatsappUrl = `https://wa.me/${CONTACT.whatsapp.phone}?text=${encodeURIComponent(CONTACT.whatsapp.message)}`;
-const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${CONTACT.address.city}, ${CONTACT.address.country}`)}`;
 const title = "font-display text-[clamp(2.5rem,4.6vw,4.25rem)] leading-none font-bold tracking-[-0.025em]";
 const button =
   "inline-flex items-center justify-center gap-3 rounded-2xl px-7 py-5 text-lg font-semibold transition-colors focus-visible:outline-3 focus-visible:outline-offset-4";
 ---
 
 <BaseLayout
-  title="Contactez Nafuu | WhatsApp, email et adresse à Bunia"
-  description="Une question, une suggestion ou un souci avec votre commande ? Contactez l'équipe Nafuu sur WhatsApp, par email ou à notre bureau de Bunia, Ituri."
+  title="Contactez Nafuu | WhatsApp et email"
+  description="Une question, une suggestion ou un souci avec votre commande ? Contactez l'équipe Nafuu sur WhatsApp ou par email."
   bodyClass="bg-leaf text-ink"
   hideScrollTop
 >
@@ -46,16 +45,17 @@ const button =
         <svg viewBox="0 0 720 330" preserveAspectRatio="xMidYMax slice" class="mt-auto w-full" aria-hidden="true" focusable="false">
           <path d="M0 230 C160 170 420 190 720 230 V330 H0 Z" fill="#0b4829" />
           <g transform="translate(190 304)"><Person hair="braids" shirt="#e95f1a" prop="headset" /></g>
-          <g transform="translate(340 60)"><path d="M24 0 H312 q24 0 24 24 v32 q0 24 -24 24 H24 L-14 100 L0 60 V24 Q0 0 24 0 Z" fill="#fbfaf8" /><text x="28" y="49" font-size="25" font-weight="700" fill="#1d1916" style="font-family: var(--font-display)">Bonjour ! On vous écoute.</text></g>
+          <g transform="translate(340 60)"><path d="M24 0 H312 q24 0 24 24 v32 q0 24 -24 24 H24 L-14 100 L0 60 V24 Q0 0 24 0 Z" fill="#fbfaf8" /><text x="28" y="49" font-size="23" font-weight="700" fill="#1d1916" style="font-family: var(--font-display)">Bonjour ! On vous écoute.</text></g>
           <g transform="translate(470 178)"><path d="M24 0 H176 q24 0 24 24 v28 q0 24 -24 24 H24 q-24 0 -24 -24 V24 Q0 0 24 0 Z" fill="#c9f2d3" />{[60, 100, 140].map((x) => <circle cx={x} cy="38" r="10" fill="#0f5a36" />)}</g>
         </svg>
       </section>
 
-      <section class="flex flex-col rounded-[2rem] bg-paper p-8 sm:p-12">
+      <section class="@container flex flex-col rounded-[2rem] bg-paper p-8 sm:p-12">
         <h2 class={title}>Email</h2>
         <p class="mt-4 max-w-md text-lg leading-relaxed text-ink-soft">Pour les demandes détaillées, les réclamations ou les partenariats. Réponse sous 24&nbsp;h.</p>
-        <p class="mt-6 font-display text-2xl leading-tight font-bold break-all sm:text-3xl">{CONTACT.email}</p>
-        <div class="mt-7 flex flex-col gap-3 sm:flex-row">
+        <!-- Sized to the card so the address stays on one line -->
+        <p class="mt-6 font-display text-[clamp(1rem,6.9cqi,1.9rem)] leading-tight font-bold whitespace-nowrap">{CONTACT.email}</p>
+        <div class="mt-7 flex flex-col gap-3 @md:flex-row">
           <a href={`mailto:${CONTACT.email}`} class={`${button} grow bg-brand text-white hover:bg-brand-soft focus-visible:outline-ink`}>Envoyer un email</a>
           <CopyEmail email={CONTACT.email} label="Copier" class="bg-sand hover:bg-line" />
         </div>
@@ -64,13 +64,9 @@ const button =
       <section class="flex flex-col rounded-[2rem] bg-night p-8 text-paper sm:p-12">
         <h2 class={title}>Bureau</h2>
         <address class="mt-5 text-xl leading-relaxed font-medium not-italic">
-          {CONTACT.address.company}<br />{CONTACT.address.city}<br />{CONTACT.address.country}
+          {CONTACT.address.company}<br />{CONTACT.address.country}
         </address>
         <p class="mt-5 text-lg text-night-soft">{CONTACT.hours}</p>
-        <a href={mapsUrl} target="_blank" rel="noopener noreferrer" class={`${button} mt-7 self-start bg-sun text-ink hover:bg-[#ffd566] focus-visible:outline-paper`}>
-          <Icon name="fa6-solid:location-dot" class="text-base" />
-          Voir sur la carte
-        </a>
       </section>
     </div>
   </main>

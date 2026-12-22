@@ -41,7 +41,6 @@ export default defineConfig({
           "heart-pulse",
           "id-card",
           "laptop-code",
-          "location-dot",
           "mobile-screen",
           "money-bill-trend-up",
           "motorcycle",
