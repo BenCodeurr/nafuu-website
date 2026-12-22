@@ -22,10 +22,10 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
 const isCurrent = (href: string) => (href === currentPath ? "page" : undefined);
 
 // The menu is a set of separate floating pieces: logo tile, link tray, sign-up or menu button.
-// The logo tile is white like the tray, on every page: an orange one gets lost over the orange
-// sections and clashes with the clay and sun heroes.
+// Buttons have square corners, like every button of the site.
+// The logo is the black brand tile on every page: it stands out over every hero colour.
 const focus = "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-night";
-const piece = `pointer-events-auto h-14 rounded-2xl ${focus}`;
+const piece = `pointer-events-auto h-14 ${focus}`;
 const shadow = "shadow-[0_6px_20px_-6px_rgb(29_25_22/0.28)]";
 const white = `bg-white text-ink ${shadow}`;
 ---
@@ -38,12 +38,12 @@ const white = `bg-white text-ink ${shadow}`;
     <a
       href="/"
       aria-label="Nafuu, accueil"
-      class={`${piece} ${white} group/logo flex items-center justify-self-start px-4 max-[374px]:px-3`}
+      class={`${piece} ${shadow} w-14 shrink-0 rounded-2xl justify-self-start transition-transform duration-300 hover:-rotate-6`}
     >
-      <Logo class="h-7 w-auto text-brand transition-transform duration-300 group-hover/logo:-rotate-6 max-[374px]:h-6" />
+      <Logo class="size-full rounded-2xl" />
     </a>
 
-    <ul class={`${piece} ${white} hidden items-center gap-1 p-1.5 lg:flex`}>
+    <ul class={`${piece} ${white} hidden items-center gap-1 rounded-2xl p-1.5 lg:flex`}>
       {
         links.map((item) => (
           <li class="h-full">

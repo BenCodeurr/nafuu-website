@@ -34,7 +34,7 @@ const jobJsonLd = {
     "@type": "Organization",
     name: job.company,
     sameAs: "https://nafuudelivery.com",
-    logo: "https://nafuudelivery.com/images/logo_nafuu_black.png",
+    logo: "https://nafuudelivery.com/images/logo-nafuu.png",
   },
   jobLocation: {
     "@type": "Place",
@@ -69,10 +69,10 @@ const link = "rounded-sm font-semibold underline decoration-ink decoration-2 und
 ---
 
 <BaseLayout
-  title={`${job.title} | Emplois Nafuu`}
+  title={`${job.title} | Emplois Nafuu Delivery`}
   description={job.description}
   jsonLd={[jobJsonLd]}
-  image={`/images/og-${job.id}.jpg?v=2`}
+  image={`/images/og-${job.id}.jpg?v=3`}
   imageAlt={`${job.headline} ${job.title}, en ${job.contract} à ${job.locationShort}. Candidatures jusqu’au ${job.deadlineLabel}.`}
   bodyClass="bg-paper text-ink"
   hideScrollTop
@@ -212,7 +212,7 @@ const link = "rounded-sm font-semibold underline decoration-ink decoration-2 und
             <div class={`${field} max-sm:hidden sm:pb-14 lg:pb-20`}><dt class="text-ink-soft">Message</dt><dd class="text-pretty text-ink-soft">Qui vous êtes, et pourquoi ce poste. Quelques lignes suffisent.</dd></div>
           </dl>
           <div class="flex flex-col gap-3 border-t-3 border-ink p-4 sm:flex-row sm:p-6">
-            <a href={mailto} class="inline-flex grow items-center justify-center rounded-2xl bg-brand px-7 py-5 text-lg font-semibold text-white transition-colors hover:bg-brand-soft focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-ink">
+            <a href={mailto} class="inline-flex grow items-center justify-center bg-brand px-7 py-5 text-lg font-semibold text-white transition-colors hover:bg-brand-soft focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-ink">
               Écrire l’email
             </a>
             <CopyEmail email={job.email} class="bg-sand hover:bg-line" />
