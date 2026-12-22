@@ -1,0 +1,20 @@
+---
+import Town from "../illustrations/Town.astro";
+import StoreButtons from "../ui/StoreButtons.astro";
+---
+
+<!-- The hero's town again, after dark. -->
+<section id="telecharger" class="relative flex min-h-[max(92svh,42rem)] scroll-mt-0 flex-col overflow-hidden bg-night pt-28 text-paper lg:pt-36">
+  <div class="relative z-10 mx-auto max-w-6xl px-5 text-center sm:px-8">
+    <h2 class="font-display text-[clamp(3rem,8.5vw,8rem)] leading-[0.96] font-bold tracking-[-0.03em] text-balance">
+      Encore faim ce soir&nbsp;?
+    </h2>
+    <p class="mx-auto mt-6 max-w-lg text-lg leading-relaxed text-night-soft lg:text-xl">
+      Ton prochain repas est dans l'application Nafuu, gratuite sur iPhone et Android.
+    </p>
+    <StoreButtons variant="paper" class="mt-8 justify-center" />
+  </div>
+  <div class="relative mt-auto h-[42svh] min-h-72 lg:h-[50svh]">
+    <Town night riderX={560} class="absolute inset-0 h-full w-full" />
+  </div>
+</section>

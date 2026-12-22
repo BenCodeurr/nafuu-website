@@ -1,20 +1,268 @@
 ---
+import { Icon } from "astro-icon/components";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Navbar from "../components/layout/Navbar.astro";
 import Footer from "../components/layout/Footer.astro";
-import ComingSoon from "../components/ui/ComingSoon.astro";
+import Person from "../components/illustrations/Person.astro";
+import CopyEmail from "../components/ui/CopyEmail.astro";
+import { jobSections, operationsAssistant as job } from "../data/jobs";
+
+const mailto = `mailto:${job.email}?subject=${encodeURIComponent(job.subject)}`;
+
+const description =
+  "CDD à Bunia : Nafuu recrute un.e Assistant.e aux Opérations pour coordonner commandes, restaurants et livreurs. Envoyez CV et message avant le 1er janvier 2027.";
+
+const jobJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "JobPosting",
+  title: job.title,
+  description: `${job.about.join(" ")} ${job.mission} ${job.missionNote} Candidature par email à ${job.email}, objet « ${job.subject} », avant le ${job.deadlineLabel}.`,
+  identifier: {
+    "@type": "PropertyValue",
+    name: job.company,
+    value: job.id,
+  },
+  validThrough: job.deadline,
+  employmentType: "TEMPORARY",
+  industry: "Livraison de repas",
+  directApply: false,
+  hiringOrganization: {
+    "@type": "Organization",
+    name: job.company,
+    sameAs: "https://nafuudelivery.com",
+    logo: "https://nafuudelivery.com/images/logo_nafuu_black.png",
+  },
+  jobLocation: {
+    "@type": "Place",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Bunia",
+      addressRegion: "Ituri",
+      addressCountry: "CD",
+    },
+  },
+};
+
+const h2 = "font-display text-[clamp(2.5rem,5vw,4.5rem)] leading-none font-bold tracking-[-0.025em] text-balance";
+const h3 = "font-display text-2xl leading-tight font-bold lg:text-3xl";
+const list = "space-y-3.5 text-lg leading-relaxed text-ink-soft";
+const item = "relative max-w-[65ch] pl-6 before:absolute before:top-[0.62em] before:left-0 before:h-2 before:w-2 before:rounded-full before:bg-brand";
+const button =
+  "inline-flex items-center justify-center gap-3 rounded-2xl px-7 py-5 text-lg font-semibold transition-colors focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-paper";
 ---
 
 <BaseLayout
-  title="Carrières chez Nafuu | Rejoindre l'équipe"
-  description="Les offres d'emploi chez Nafuu, l'application de livraison de repas à Bunia. Nous ne recrutons pas pour l'instant, mais peut-être bientôt."
+  title="Assistant.e aux Opérations à Bunia | Carrières Nafuu"
+  description={description}
+  jsonLd={[jobJsonLd]}
+  bodyClass="bg-paper text-ink"
+  hideScrollTop
 >
-  <div class="min-h-screen flex flex-col">
-    <main class="grow">
-      <ComingSoon class="min-h-[80vh]">
-        <Fragment slot="title">Les jobs</Fragment>
-        Nous ne recrutons pas pour l'instant. <br /> Mais peut-être bientôt.
-      </ComingSoon>
+  <div class="pb-24 md:pb-0" data-career data-deadline={job.deadline}>
+    <Navbar />
+    <main>
+      <header class="relative overflow-hidden bg-night pt-32 text-paper lg:min-h-[44rem] lg:pt-40">
+        <!-- Dispatcher in front of the city map -->
+        <svg
+          viewBox="0 0 760 640"
+          preserveAspectRatio="xMidYMax slice"
+          class="absolute inset-y-0 right-0 hidden h-full w-[52%] lg:block"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <g fill="none" stroke="#323c7b" stroke-width="20" stroke-linecap="round"><path d="M60 180 C260 150 480 210 800 150 M20 400 C240 440 480 350 800 400" /><path d="M200 -20 C180 200 250 400 210 660 M590 -20 C640 200 560 420 610 660" /></g>
+          <path d="M205 416 C216 340 208 250 200 170 C330 160 460 190 606 176" stroke="#e95f1a" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M606 176 C614 260 590 330 590 382" stroke="#ffc83d" stroke-width="11" fill="none" stroke-linecap="round" stroke-dasharray="2 24" />
+          <circle cx="205" cy="416" r="24" fill="#ffc83d" /><circle cx="205" cy="416" r="9" fill="#1d1916" />
+          <path d="M606 200 C570 160 572 112 606 110 C640 112 642 160 606 200 Z" fill="#fbfaf8" /><circle cx="606" cy="148" r="12" fill="#232b63" />
+          <circle cx="590" cy="386" r="24" fill="#8fc7ee" /><circle cx="590" cy="386" r="9" fill="#1d1916" />
+          <g transform="translate(400 566) scale(1.55)"><Person hair="puffs" shirt="#ffc83d" prop="headset" /></g>
+        </svg>
+
+        <div class="relative z-10 mx-auto max-w-[88rem] px-5 pb-16 sm:px-8 lg:pb-24">
+          <h1 class="max-w-[9ch] font-display text-[clamp(3.25rem,8vw,7.5rem)] leading-[0.96] font-bold tracking-[-0.03em]">
+            Assistant.e aux Opérations
+          </h1>
+          <p class="mt-7 max-w-lg text-lg leading-relaxed text-night-soft lg:max-w-[25rem] xl:max-w-lg lg:text-xl">{job.missionNote}</p>
+          <p class="mt-4 max-w-md font-semibold text-pretty lg:max-w-[25rem] xl:max-w-md">
+            {job.locationShort}, Ituri · {job.contract} · {job.department} · candidatures jusqu’au {job.deadlineLabel}.
+          </p>
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row" data-open>
+            <a href={mailto} class={`${button} bg-brand text-white hover:bg-brand-soft`}>
+              <Icon name="fa6-solid:paper-plane" class="text-base" />
+              Envoyer ma candidature
+            </a>
+            <a href="#poste" class={`${button} bg-paper text-ink hover:bg-white`}>Lire le poste</a>
+          </div>
+          <p class="mt-8 max-w-lg rounded-2xl bg-sun px-6 py-5 text-lg font-semibold text-ink" data-closed hidden>
+            Cette offre n’accepte plus de candidatures. La date limite était le {job.deadlineLabel}.
+          </p>
+        </div>
+      </header>
+
+      <div class="mx-auto max-w-[88rem] px-5 py-14 sm:px-8 lg:py-20">
+        <div class="grid items-start gap-16 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-20">
+          <article>
+            <nav class="mb-16 flex flex-wrap gap-2" aria-label="Dans cette offre">
+              {
+                jobSections.map((section) => (
+                  <a
+                    href={`#${section.id}`}
+                    data-jump
+                    class="rounded-xl bg-sand px-4 py-2.5 text-[15px] font-semibold transition-colors hover:bg-sun aria-[current=true]:bg-ink aria-[current=true]:text-paper focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-night"
+                  >
+                    {section.label}
+                  </a>
+                ))
+              }
+            </nav>
+
+            <div class="space-y-24 lg:space-y-32">
+              <section id="poste" class="scroll-mt-28">
+                <h2 class={h2}>Le poste</h2>
+                <div class="mt-8 max-w-[65ch] space-y-5 text-lg leading-relaxed text-ink-soft">
+                  {job.about.map((paragraph) => <p>{paragraph}</p>)}
+                </div>
+                <p class="mt-10 rounded-[2rem] bg-sun p-8 font-display text-2xl leading-snug font-bold text-pretty sm:p-10 lg:text-[2rem]">{job.mission}</p>
+                <dl class="mt-8 flex flex-wrap gap-x-14 gap-y-5 text-lg">
+                  <div><dt class="text-ink-soft">Département</dt><dd class="font-semibold">{job.department}</dd></div>
+                  <div><dt class="text-ink-soft">Rattachement</dt><dd class="font-semibold">{job.reportsTo}</dd></div>
+                </dl>
+              </section>
+
+              <section id="responsabilites" class="scroll-mt-28">
+                <h2 class={h2}>Responsabilités</h2>
+                <div class="mt-10 border-t-2 border-ink">
+                  {
+                    job.responsibilities.map((group) => (
+                      <section class="grid gap-5 border-b-2 border-ink py-8 xl:grid-cols-[15rem_1fr] xl:gap-10">
+                        <h3 class={h3}>{group.title}</h3>
+                        <ul class={list}>{group.items.map((entry) => <li class={item}>{entry}</li>)}</ul>
+                      </section>
+                    ))
+                  }
+                </div>
+              </section>
+
+              <section id="profil" class="scroll-mt-28">
+                <h2 class={h2}>Profil recherché</h2>
+                <ul class={`mt-8 ${list}`}>{job.profile.map((entry) => <li class={item}>{entry}</li>)}</ul>
+                <div class="mt-12 rounded-[2rem] bg-sky p-8 sm:p-10">
+                  <h3 class={h3}>Atouts</h3>
+                  <ul class="mt-5 space-y-3.5 text-lg leading-relaxed">
+                    {job.assets.map((entry) => <li class={`${item} before:bg-ink`}>{entry}</li>)}
+                  </ul>
+                </div>
+              </section>
+
+              <section id="suivi" class="scroll-mt-28">
+                <h2 class={h2}>Ce que nous suivons</h2>
+                <p class="mt-6 text-lg text-ink-soft">La performance est évaluée sur ces indicateurs.</p>
+                <ul class={`mt-6 ${list}`}>{job.kpis.map((entry) => <li class={item}>{entry}</li>)}</ul>
+                <h3 class={`mt-14 ${h3}`}>Qualités attendues</h3>
+                <dl class="mt-6 grid gap-x-12 gap-y-8 sm:grid-cols-2">
+                  {
+                    job.qualities.map((quality) => (
+                      <div>
+                        <dt class="font-display text-xl font-bold">{quality.title}</dt>
+                        <dd class="mt-1.5 text-lg leading-relaxed text-ink-soft">{quality.text}</dd>
+                      </div>
+                    ))
+                  }
+                </dl>
+              </section>
+
+              <section id="offre" class="scroll-mt-28 rounded-[2rem] bg-clay p-8 sm:p-12">
+                <h2 class={h2}>Ce que nous offrons</h2>
+                <ul class="mt-8 space-y-3.5 text-lg leading-relaxed">{job.offer.map((entry) => <li class={`${item} before:bg-ink`}>{entry}</li>)}</ul>
+              </section>
+            </div>
+          </article>
+
+          <aside id="postuler" class="scroll-mt-28 lg:sticky lg:top-28 lg:max-h-[calc(100dvh-8rem)] lg:overflow-auto">
+            <div class="rounded-[2rem] bg-night p-8 text-paper">
+              <h2 class="font-display text-4xl font-bold tracking-[-0.02em]">Postuler</h2>
+              <p class="mt-3 text-lg leading-relaxed text-night-soft" data-open>Envoyez votre CV avec un court message de motivation.</p>
+              <p class="mt-6 text-night-soft">Date limite</p>
+              <p class="font-display text-3xl leading-tight font-bold text-sun">{job.deadlineLabel}</p>
+
+              <div class="mt-6" data-open>
+                <a href={mailto} class="rounded-sm font-semibold break-all underline decoration-brand decoration-2 underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paper">{job.email}</a>
+                <p class="mt-3 leading-relaxed text-night-soft"><span class="font-semibold text-paper">Objet :</span> {job.subject}</p>
+                <a href={mailto} class={`${button} mt-6 w-full bg-brand text-white hover:bg-brand-soft`}>
+                  <Icon name="fa6-solid:paper-plane" class="text-base" />
+                  Postuler par email
+                </a>
+                <CopyEmail email={job.email} class="mt-3 w-full bg-white/12 hover:bg-white/20" />
+              </div>
+
+              <p class="mt-6 text-lg leading-relaxed" data-closed hidden>
+                Cette offre n’accepte plus de candidatures depuis le {job.deadlineLabel}.
+              </p>
+            </div>
+
+            <p class="mt-6 px-2 leading-relaxed text-ink-soft">
+              Livrer pour Nafuu ou inscrire un commerce se fait sur{" "}
+              <a href="/rider" class="font-semibold text-ink underline decoration-brand decoration-2 underline-offset-4">la page livreurs</a> et{" "}
+              <a href="/restaurant" class="font-semibold text-ink underline decoration-brand decoration-2 underline-offset-4">la page partenaires</a>.
+            </p>
+          </aside>
+        </div>
+      </div>
     </main>
     <Footer />
+
+    <div
+      class="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden"
+      data-apply-bar
+      data-open
+    >
+      <a href={mailto} class={`${button} w-full bg-brand py-4 text-white focus-visible:outline-ink`}>Postuler avant le {job.deadlineLabel}</a>
+    </div>
   </div>
 </BaseLayout>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-career]");
+  if (root) {
+    const until = new Date(root.dataset.deadline ?? "");
+    if (Number.isFinite(until.getTime()) && Date.now() > until.getTime()) {
+      root.querySelectorAll<HTMLElement>("[data-open]").forEach((el) => el.setAttribute("hidden", ""));
+      root.querySelectorAll<HTMLElement>("[data-closed]").forEach((el) => el.removeAttribute("hidden"));
+    }
+
+    const bar = root.querySelector<HTMLElement>("[data-apply-bar]");
+    const apply = document.getElementById("postuler");
+    if (bar && apply && !bar.hidden) {
+      const sync = (hide: boolean) => {
+        bar.hidden = hide;
+        root.classList.toggle("pb-24", !hide);
+      };
+      const observer = new IntersectionObserver(([entry]) => sync(entry.isIntersecting), { threshold: 0.35 });
+      observer.observe(apply);
+    }
+
+    const links = Array.from(root.querySelectorAll<HTMLAnchorElement>("[data-jump]"));
+    const sections = links
+      .map((link) => document.getElementById(link.getAttribute("href")?.slice(1) ?? ""))
+      .filter((section): section is HTMLElement => section !== null);
+    if (sections.length) {
+      const mark = (id: string) => {
+        links.forEach((link) => {
+          if (link.getAttribute("href") === `#${id}`) link.setAttribute("aria-current", "true");
+          else link.removeAttribute("aria-current");
+        });
+      };
+      const spy = new IntersectionObserver(
+        (entries) => {
+          const visible = entries
+            .filter((entry) => entry.isIntersecting)
+            .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+          if (visible?.target.id) mark(visible.target.id);
+        },
+        { rootMargin: "-20% 0px -60% 0px", threshold: [0.1, 0.4] },
+      );
+      sections.forEach((section) => spy.observe(section));
+    }
+  }
+</script>

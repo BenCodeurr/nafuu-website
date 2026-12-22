@@ -1,0 +1,18 @@
+---
+import { Image } from "astro:assets";
+import handover from "../../assets/images/consommateur.png";
+---
+
+<section class="mx-auto max-w-[90rem] px-3 sm:px-6">
+  <h2 class="mx-auto max-w-5xl px-3 text-center font-display text-[clamp(2.75rem,7.5vw,7rem)] leading-[0.98] font-bold tracking-[-0.03em] text-balance">
+    Au bureau ou à la maison.
+  </h2>
+  <Image
+    src={handover}
+    alt="Un livreur Nafuu remet une commande à une cliente dans son bureau"
+    width={1402}
+    widths={[480, 800, 1402]}
+    sizes="(min-width: 1440px) 1392px, 100vw"
+    class="mt-12 aspect-4/3 w-full rounded-[2rem] object-cover object-[64%_50%] sm:aspect-[2.05] lg:mt-16"
+  />
+</section>

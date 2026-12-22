@@ -10,31 +10,24 @@ const currentDate = new Date().toLocaleDateString("fr-FR", {
 ---
 
 <LegalLayout
+  heading="Conditions d'utilisation"
   title="Conditions d'utilisation | Nafuu"
   description="Conditions générales d'utilisation de Nafuu, la plateforme de livraison de repas éditée par GSWORLD à Bunia (RDC) : commandes, paiements, livraisons et responsabilités."
 >
-  <h1 class="text-5xl sm:text-6xl md:text-8xl font-black hyphens-auto text-slate-900 mb-12 leading-[0.9] tracking-tighter">
-    Conditions <br />
-    <span class="text-orange-600">d'utilisation</span>
-  </h1>
-  <p class="text-slate-700 leading-relaxed text-md mb-12">
-    <i>
-      En utilisant l'application Nafuu, vous acceptez les présentes
+
+  <p class="lead">
+    En utilisant l'application Nafuu, vous acceptez les présentes
       Conditions Générales d'Utilisation (CGU). Si vous n'êtes pas
       d'accord, veuillez ne pas utiliser le service. Pour toute question,
-      contactez-nous à : 
+      contactez-nous à :{" "}
       <a
         href="mailto:legal@nafuudelivery.com"
-        class="text-orange-600 font-bold"
       >
         legal@nafuudelivery.com
       </a>
-    </i>
   </p>
-
-  <div class="space-y-12 text-slate-700 leading-relaxed text-md">
     <section>
-      <h2 class="text-2xl font-black text-slate-900 mb-4 uppercase tracking-tight">
+      <h2>
         1. Qui sommes-nous ?
       </h2>
       <p>
@@ -47,7 +40,7 @@ const currentDate = new Date().toLocaleDateString("fr-FR", {
     </section>
 
     <section>
-      <h2 class="text-2xl font-black text-slate-900 mb-4 uppercase tracking-tight">
+      <h2>
         2. Acceptation des CGU
       </h2>
       <p>
@@ -61,25 +54,24 @@ const currentDate = new Date().toLocaleDateString("fr-FR", {
     </section>
 
     <section>
-      <h2 class="text-2xl font-black text-slate-900 mb-4 uppercase tracking-tight">
+      <h2>
         3. Création de compte
       </h2>
-      <p class="mb-4">
+      <p>
         Pour passer commande, l'utilisateur doit créer un compte en
         fournissant des informations exactes, complètes et à jour : nom,
         numéro de téléphone et adresse de livraison, etc.
       </p>
-      <p class="mb-4">
+      <p>
         L'utilisateur est seul responsable de la confidentialité de ses
         identifiants de connexion. Toute commande passée depuis son compte
         est réputée avoir été effectuée par lui.
       </p>
-      <p class="mb-4">
+      <p>
         En cas de perte, de vol ou d'utilisation non autorisée de son
-        compte, l'utilisateur doit nous contacter immédiatement à : 
+        compte, l'utilisateur doit nous contacter immédiatement à :{" "}
         <a
-          href="mailto:support@nafuudeliveru.com"
-          class="text-orange-600 font-bold"
+          href="mailto:support@nafuudelivery.com"
         >
           support@nafuudelivery.com
         </a>
@@ -92,7 +84,7 @@ const currentDate = new Date().toLocaleDateString("fr-FR", {
     </section>
 
     <section>
-      <h2 class="text-2xl font-black text-slate-900 mb-4 uppercase tracking-tight">
+      <h2>
         4. Accès au service
       </h2>
       <p>
@@ -103,27 +95,27 @@ const currentDate = new Date().toLocaleDateString("fr-FR", {
     </section>
 
     <section>
-      <h2 class="text-2xl font-black text-slate-900 mb-4 uppercase tracking-tight">
+      <h2>
         5. Commandes
       </h2>
-      <h3 class="text-xl font-black text-slate-900 mb-4 uppercase tracking-tight">
+      <h3>
         5.1. Passation de commande
       </h3>
-      <p class="mb-4">
+      <p>
         En validant une commande, l'utilisateur confirme avoir pris
         connaissance du contenu, des prix et des délais estimés affichés.
         La commande est définitive dès validation du paiement.
       </p>
-      <h3 class="text-xl font-black text-slate-900 mb-4 uppercase tracking-tight">
+      <h3>
         5.2. Annulation
       </h3>
-      <p class="mb-4">
+      <p>
         Une commande peut être annulée uniquement dans les 5 minutes
         suivant sa validation, tant qu'elle n'a pas encore été acceptée
         par le restaurant. Passé ce délai, l'annulation n'est plus
         possible.
       </p>
-      <h3 class="text-xl font-black text-slate-900 mb-4 uppercase tracking-tight">
+      <h3>
         5.3. Contenu de la commande
       </h3>
       <p>
@@ -136,67 +128,65 @@ const currentDate = new Date().toLocaleDateString("fr-FR", {
     </section>
 
     <section>
-      <h2 class="text-2xl font-black text-slate-900 mb-4 uppercase tracking-tight">
+      <h2>
         6. Prix et Paiement
       </h2>
-      <h3 class="text-xl font-black text-slate-900 mb-4 uppercase tracking-tight">
+      <h3>
         6.1. Prix
       </h3>
-      <p class="mb-4">
+      <p>
         Les prix affichés sont en francs congolais (CDF) ou en dollars
         américains (USD) selon le restaurant. Ils incluent les taxes
         applicables. Des frais de livraison s'ajouteront et sont indiqués
         clairement avant la validation de la commande.
       </p>
-      <p class="mb-4">
+      <p>
         Nafuu se réserve le droit de modifier les prix à tout moment. Le
         prix applicable est celui affiché au moment de la validation de la
         commande.
       </p>
-      <h3 class="text-xl font-black text-slate-900 mb-4 uppercase tracking-tight">
+      <h3>
         6.2. Moyens de paiement
       </h3>
-      <p class="mb-4">
-        Le paiement s'effectue via :
-        <ul class="list-disc list-inside">
+      <p>Le paiement s'effectue via :</p>
+      <ul>
           <li>Mobile Money (M-Pesa, Orange Money, Airtel Money)</li>
           <li>Carte bancaire</li>
           <li>Paiement en espèces à la livraison</li>
         </ul>
-      </p>
-      <p class="mb-4">
+      <p>
         En cas de paiement en espèces, l'utilisateur s'engage à avoir le montant exact disponible au moment de la livraison.
       </p>
 
 
-      <h3 class="text-xl font-black text-slate-900 mb-4 uppercase tracking-tight">
+      <h3>
         6.3. Échec de paiement
       </h3>
-      <p class="mb-4">
+      <p>
         En cas d'échec du paiement électronique, la commande est automatiquement annulée. Nafuu n'est pas responsable des frais prélevés par les opérateurs de Mobile Money ou les établissements bancaires.
       </p>
     </section>
 
     <section>
-      <h2 class="text-2xl font-black text-slate-900 mb-4 uppercase tracking-tight">
+      <h2>
         7. Livraison
       </h2>
-      <h3 class="text-xl font-black text-slate-900 mb-4 uppercase tracking-tight">
+      <h3>
         7.1 Délais
       </h3>
-      <p class="mb-4">
+      <p>
         Les délais de livraison affichés sont des estimations. Ils peuvent varier en raison du trafic, des conditions météorologiques, du volume de commandes ou de toute autre circonstance indépendante de la volonté de Nafuu.
       </p>
-      <p class="mb-4">
+      <p>
         Un retard de livraison ne constitue pas un motif de remboursement automatique.
       </p>
-      <h3 class="text-xl font-black text-slate-900 mb-4 uppercase tracking-tight">
+      <h3>
         7.2 Adresse de livraison
       </h3>
-      <p class="mb-4">
+      <p>
         L'utilisateur est responsable de l'exactitude de l'adresse de livraison renseignée. En cas d'adresse incorrecte ou incomplète, Nafuu ne peut être tenue responsable de la non-livraison. Des frais supplémentaires peuvent s'appliquer en cas de modification d'adresse après validation.
       </p>
-      <h3 class="text-xl font-black text-slate-900 mb-4 uppercase tracking-tight">
+      <h3>
         7.3 Réception de la commande
       </h3>
       <p>
@@ -205,63 +195,57 @@ const currentDate = new Date().toLocaleDateString("fr-FR", {
     </section>
 
     <section>
-      <h2 class="text-2xl font-black text-slate-900 mb-4 uppercase tracking-tight">
+      <h2>
         8. Remboursements et réclamations
       </h2>
-      <h3 class="text-xl font-black text-slate-900 mb-4 uppercase tracking-tight">
+      <h3>
         8.1 Conditions de remboursement
       </h3>
-      <p class="mb-4">
-        Un remboursement ou un avoir peut être accordé dans les cas suivants :
-        <ul class="list-disc list-inside mt-2">
+      <p>Un remboursement ou un avoir peut être accordé dans les cas suivants :</p>
+      <ul>
           <li>Commande non livrée par la faute de Nafuu ou du livreur</li>
           <li>Plat manquant dans la commande, confirmé après vérification</li>
           <li>Erreur manifeste de commande imputable au restaurant</li>
         </ul>
-      </p>
-      <h3 class="text-xl font-black text-slate-900 mb-4 uppercase tracking-tight">
+      <h3>
         8.2 Exclusions
       </h3>
-      <p class="mb-4">
-        Aucun remboursement ne sera accordé pour :
-        <ul class="list-disc list-inside mt-2">
+      <p>Aucun remboursement ne sera accordé pour :</p>
+      <ul>
           <li>Un retard de livraison dû au trafic, à la météo ou à la force majeure</li>
           <li>Une insatisfaction sur la qualité ou le goût des plats</li>
           <li>Une adresse de livraison incorrecte fournie par l'utilisateur</li>
           <li>Une commande annulée hors délai</li>
         </ul>
-      </p>
-      <h3 class="text-xl font-black text-slate-900 mb-4 uppercase tracking-tight">
+      <h3>
         8.3 Procédure
       </h3>
       <p>
-        Toute réclamation doit être soumise dans les <strong>24 heures suivant la livraison</strong> via l'application ou par email à <a href="mailto:support@nafuudelivery.com" class="text-orange-600 font-bold">support@nafuudelivery.com</a>. Au-delà de ce délai, aucune réclamation ne sera traitée.
+        Toute réclamation doit être soumise dans les <strong>24 heures suivant la livraison</strong> via l'application ou par email à <a href="mailto:support@nafuudelivery.com">support@nafuudelivery.com</a>. Au-delà de ce délai, aucune réclamation ne sera traitée.
       </p>
     </section>
 
     <section>
-      <h2 class="text-2xl font-black text-slate-900 mb-4 uppercase tracking-tight">
+      <h2>
         9. Responsabilité de Nafuu
       </h2>
-      <p class="mb-4">
+      <p>
         Nafuu est une plateforme d'intermédiation. Elle n'est pas partie au contrat entre l'utilisateur et le restaurant partenaire.
       </p>
-      <p class="mb-4">
-        Nafuu ne saurait être tenue responsable de :
-        <ul class="list-disc list-inside mt-2">
+      <p>Nafuu ne saurait être tenue responsable de :</p>
+      <ul>
           <li>La qualité, la fraîcheur ou la conformité des plats préparés par les restaurants</li>
           <li>Les dommages directs ou indirects liés à la consommation des repas</li>
           <li>Les retards ou échecs de livraison liés à des causes extérieures</li>
           <li>L'indisponibilité temporaire de l'application</li>
         </ul>
-      </p>
       <p>
         La responsabilité de Nafuu, lorsqu'elle est engagée, est strictement limitée au montant de la commande concernée.
       </p>
     </section>
 
     <section>
-      <h2 class="text-2xl font-black text-slate-900 mb-4 uppercase tracking-tight">
+      <h2>
         10. Responsabilité des restaurants partenaires
       </h2>
       <p>
@@ -270,25 +254,23 @@ const currentDate = new Date().toLocaleDateString("fr-FR", {
     </section>
 
     <section>
-      <h2 class="text-2xl font-black text-slate-900 mb-4 uppercase tracking-tight">
+      <h2>
         11. Comportement de l'utilisateur
       </h2>
-      <p class="mb-4">
-        L'utilisateur s'engage à utiliser l'application de bonne foi et à ne pas :
-        <ul class="list-disc list-inside mt-2">
+      <p>L'utilisateur s'engage à utiliser l'application de bonne foi et à ne pas :</p>
+      <ul>
           <li>Fournir de fausses informations</li>
           <li>Passer des commandes frauduleuses ou sans intention de paiement</li>
           <li>Harceler ou menacer les livreurs ou le service client</li>
           <li>Tenter de contourner les systèmes de paiement de la plateforme</li>
         </ul>
-      </p>
       <p>
         Tout manquement à ces obligations peut entraîner la suspension immédiate du compte, sans remboursement des commandes en cours.
       </p>
     </section>
 
     <section>
-      <h2 class="text-2xl font-black text-slate-900 mb-4 uppercase tracking-tight">
+      <h2>
         12. Propriété intellectuelle
       </h2>
       <p>
@@ -297,14 +279,14 @@ const currentDate = new Date().toLocaleDateString("fr-FR", {
     </section>
 
     <section>
-      <h2 class="text-2xl font-black text-slate-900 mb-4 uppercase tracking-tight">
+      <h2>
         13. Droit applicable et litiges
       </h2>
-      <p class="mb-4">
+      <p>
         Les présentes CGU sont régies par le droit de la <strong>République Démocratique du Congo</strong>.
       </p>
-      <p class="mb-4">
-        En cas de litige, l'utilisateur est invité à contacter Nafuu en priorité pour une résolution à l'amiable via : <a href="mailto:legal@nafuudelivery.com" class="text-orange-600 font-bold">legal@nafuudelivery.com</a>
+      <p>
+        En cas de litige, l'utilisateur est invité à contacter Nafuu en priorité pour une résolution à l'amiable via : <a href="mailto:legal@nafuudelivery.com">legal@nafuudelivery.com</a>
       </p>
       <p>
         À défaut de résolution amiable dans un délai de <strong>30 jours</strong>, le litige sera soumis aux juridictions compétentes de <strong>Bunia, Ituri, RDC</strong>.
@@ -312,22 +294,19 @@ const currentDate = new Date().toLocaleDateString("fr-FR", {
     </section>
 
     <section>
-      <h2 class="text-2xl font-black text-slate-900 mb-4 uppercase tracking-tight">
+      <h2>
         14. Contact
       </h2>
       <p>
         <strong>GSWORLD — Nafuu</strong><br />
-        Email : <a href="mailto:support@nafuudelivery.com" class="text-orange-600 font-bold">support@nafuudelivery.com</a><br />
+        Email : <a href="mailto:support@nafuudelivery.com">support@nafuudelivery.com</a><br />
         Application mobile : Nafuu (disponible sur Android et iOS)
       </p>
     </section>
 
-    <p class="italic text-center text-slate-500 my-10">
+    <p>
       Ces CGU ont été rédigées pour être comprises, pas seulement signées.
     </p>
 
-    <section class="pt-10 border-t border-slate-100 italic text-slate-500 text-sm">
-      Dernière mise à jour : {currentDate}
-    </section>
-  </div>
+    <p class="updated">Dernière mise à jour : {currentDate}</p>
 </LegalLayout>

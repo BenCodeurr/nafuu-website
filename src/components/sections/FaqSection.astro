@@ -1,0 +1,32 @@
+---
+import { Icon } from "astro-icon/components";
+
+interface Props {
+  faqs: { question: string; answer: string }[];
+  /** Partner pages address the reader as "vous". */
+  formal?: boolean;
+}
+const { faqs, formal = false } = Astro.props;
+---
+
+<section id="faq" class="scroll-mt-24 mx-auto grid max-w-7xl gap-10 px-5 pb-28 sm:px-8 lg:grid-cols-[1fr_1.5fr] lg:gap-16 lg:pb-40">
+  <div>
+    <h2 class="font-display text-[clamp(2.75rem,5.5vw,5rem)] leading-[0.98] font-bold tracking-[-0.03em]">Bon à savoir</h2>
+    <p class="mt-5 text-lg text-ink-soft">
+      Une autre question&nbsp;? <a href="/talk-to-us" class="font-semibold text-ink underline decoration-brand decoration-2 underline-offset-4">{formal ? "Écrivez-nous" : "Écris-nous"}</a>.
+    </p>
+  </div>
+  <div class="border-t-2 border-ink">
+    {
+      faqs.map((faq) => (
+        <details class="group border-b-2 border-ink">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 font-display text-2xl font-bold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink lg:text-3xl [&::-webkit-details-marker]:hidden">
+            {faq.question}
+            <Icon name="fa6-solid:chevron-down" class="shrink-0 text-lg transition-transform duration-300 group-open:rotate-180" />
+          </summary>
+          <p class="max-w-xl pb-7 text-lg leading-relaxed text-ink-soft">{faq.answer}</p>
+        </details>
+      ))
+    }
+  </div>
+</section>

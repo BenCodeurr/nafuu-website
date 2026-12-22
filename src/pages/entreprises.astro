@@ -1,17 +1,63 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import ComingSoon from "../components/ui/ComingSoon.astro";
+import Navbar from "../components/layout/Navbar.astro";
+import Footer from "../components/layout/Footer.astro";
+import Bag from "../components/illustrations/Bag.astro";
+import Person from "../components/illustrations/Person.astro";
+import CtaLink from "../components/ui/CtaLink.astro";
+
+// Bowls on the table: x position and colour of the food.
+const bowls = [
+  { x: 180, food: "#4d8a3a" },
+  { x: 430, food: "#a8431f" },
+  { x: 672, food: "#ffc83d" },
+  { x: 930, food: "#a8431f" },
+  { x: 1170, food: "#4d8a3a" },
+  { x: 1420, food: "#ffc83d" },
+];
+const dots = Array.from({ length: 27 }, (_, i) => i * 62);
 ---
 
 <BaseLayout
   title="Nafuu Entreprises | Repas d'équipe livrés à Bunia (bientôt)"
   description="Nafuu Entreprises : la solution de repas d'équipe et de livraison B2B pour les entreprises et organisations de Bunia. Bientôt disponible."
+  bodyClass="bg-paper text-ink"
   hideScrollTop
 >
+  <Navbar />
   <main>
-    <ComingSoon>
-      <Fragment slot="title">Ça arrive <span class="text-orange-600">bientôt</span></Fragment>
-      Les repas d'équipe, on s'en occupe. Bientôt.
-    </ComingSoon>
+    <section class="relative flex min-h-[max(100svh,44rem)] flex-col overflow-hidden bg-lilac pt-28 lg:pt-32">
+      <div class="relative z-10 mx-auto max-w-7xl px-5 text-center sm:px-8">
+        <h1 class="font-display text-[clamp(3.1rem,8.5vw,8rem)] leading-[0.95] font-bold tracking-[-0.03em]">
+          Le repas d'équipe<br />arrive bientôt.
+        </h1>
+        <p class="mx-auto mt-6 max-w-xl text-lg leading-snug font-medium text-balance lg:text-xl">
+          Nafuu Entreprises, pour les entreprises et les organisations de Bunia. Le déjeuner, on s'en occupe.
+        </p>
+        <CtaLink href="/talk-to-us" class="mt-7">Nous contacter</CtaLink>
+      </div>
+      <div class="relative mt-auto h-[40svh] min-h-64 lg:h-[40svh]">
+        <svg viewBox="0 0 1600 400" preserveAspectRatio="xMidYMax slice" class="absolute inset-0 h-full w-full overflow-visible" aria-hidden="true" focusable="false">
+          <g transform="translate(300 300)"><Person hair="crop" shirt="#4d8a3a" skin="#5a331f" /></g>
+          <g transform="translate(550 300)"><Person hair="braids" shirt="#e95f1a" /></g>
+          <g transform="translate(800 300)"><Person hair="crop" beard shirt="#fff3dc" skin="#7a4a2e" /></g>
+          <g transform="translate(1050 300)"><Person hair="wrap" shirt="#ffc83d" accent="#d63a1e" /></g>
+          <g transform="translate(1300 300)"><Person hair="puffs" shirt="#8fc7ee" skin="#7a4a2e" /></g>
+          <!-- Table -->
+          <rect x="0" y="300" width="1600" height="22" fill="#fbfaf8" /><rect x="0" y="318" width="1600" height="90" fill="#232b63" />
+          {dots.map((x) => <g><circle cx={x} cy="362" r="17" fill="#e95f1a" /><circle cx={x} cy="362" r="8" fill="#232b63" /></g>)}
+          {
+            bowls.map((bowl) => (
+              <g transform={`translate(${bowl.x} 300)`}>
+                <ellipse cx="0" cy="-34" rx="50" ry="17" fill={bowl.food} />
+                <path d="M-56 -36 H56 C54 -8 32 0 0 0 C-32 0 -54 -8 -56 -36 Z" fill="#fbfaf8" /><path d="M-56 -36 H56 C55 -29 54 -25 52 -22 H-52 C-54 -25 -55 -29 -56 -36 Z" fill="#ddd6cd" />
+              </g>
+            ))
+          }
+          <g transform="translate(560 302) scale(1.05)"><Bag /></g><g transform="translate(1056 302) scale(1.05)"><Bag /></g>
+        </svg>
+      </div>
+    </section>
   </main>
+  <Footer />
 </BaseLayout>

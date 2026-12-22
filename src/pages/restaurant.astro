@@ -1,314 +1,151 @@
 ---
 import { Image } from "astro:assets";
-import { Icon } from "astro-icon/components";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Navbar from "../components/layout/Navbar.astro";
 import Footer from "../components/layout/Footer.astro";
-import { LINKS } from "../data/site";
-import restaurantImg from "../assets/images/restaurant_img.avif";
-import wideCustomer from "../assets/images/wide-customer.png";
-import deliveryDash from "../assets/images/delivery-dash.png";
+import Kitchen from "../components/illustrations/Kitchen.astro";
+import Bag from "../components/illustrations/Bag.astro";
+import Rider from "../components/illustrations/Rider.astro";
+import Town from "../components/illustrations/Town.astro";
+import FaqSection from "../components/sections/FaqSection.astro";
+import CtaLink from "../components/ui/CtaLink.astro";
+import PhoneFrame from "../components/ui/PhoneFrame.astro";
+import { CONTACT, LINKS } from "../data/site";
+import appMenu from "../assets/images/app-menu.png";
 import dashboard from "../assets/images/dashboard.png";
-import newOrder from "../assets/images/new-order.avif";
 
-const tabs = [
+const faqs = [
   {
-    id: "customers",
-    title: "Touchez des clients exclusifs",
-    desc: "Accédez à une nouvelle base de clients qui commandent régulièrement. Plats, courses ou boissons : ils vous trouvent dans l'application, ce qui signifie plus de commandes pour votre commerce.",
-    image: wideCustomer,
-    icon: "fa6-solid:users",
+    question: "Quels commerces peuvent s'inscrire ?",
+    answer: "Les restaurants, les boucheries, les magasins d'alimentation et les magasins de boissons de Bunia.",
   },
   {
-    id: "operations",
-    title: "Gérez facilement vos livraisons",
-    desc: "Utilisez notre technologie intuitive pour suivre chaque commande en temps réel. De la préparation à l'affectation du livreur, gardez un contrôle total sur le flux de travail de votre commerce.",
-    image: deliveryDash,
-    icon: "fa6-solid:laptop-code",
+    question: "Comment inscrire mon commerce ?",
+    answer: "Remplissez le formulaire d'inscription en ligne avec le bouton « Devenir partenaire ». Vous accédez ensuite à l'Espace Partenaire pour gérer votre activité.",
   },
   {
-    id: "growth",
-    title: "Accélérez la croissance de votre entreprise",
-    desc: "Exploitez les données pour comprendre les préférences de vos clients. Nos outils marketing et nos rapports de performance vous aident à optimiser votre offre et à augmenter vos revenus.",
-    image: dashboard,
-    icon: "fa6-solid:chart-line",
+    question: "Comment vais-je recevoir les commandes ?",
+    answer: "Vous recevez les commandes sur WhatsApp et vous les retrouvez toutes dans votre Espace Partenaire.",
+  },
+  {
+    question: "Qui s'occupe de la livraison ?",
+    answer: "Un livreur partenaire de Nafuu récupère la commande dans votre commerce et l'apporte au client.",
+  },
+  {
+    question: "Comment joindre l'équipe Nafuu ?",
+    answer: `Sur WhatsApp au ${CONTACT.whatsapp.display}. Nos horaires : ${CONTACT.hours}.`,
   },
 ];
 
-const perks = ["Plus de clients", "Analyses en temps réel", "Commandes reçues sur WhatsApp", "Support 24/7"];
-
-// Tab button styles: [data-selected] is toggled by the script below.
-const tabButton =
-  "w-full p-8 rounded-md text-left transition-all duration-500 flex items-center gap-6 border-2 group/tab bg-transparent border-transparent hover:bg-white/50 text-slate-400 opacity-40 hover:opacity-100 aria-selected:bg-white aria-selected:border-orange-500 aria-selected:shadow-xl aria-selected:scale-105 aria-selected:opacity-100";
+const h2 = "font-display text-[clamp(2.75rem,7vw,6.5rem)] leading-[0.98] font-bold tracking-[-0.03em] text-balance";
+const panelTitle = "font-display text-[clamp(2.5rem,5vw,4.75rem)] leading-none font-bold tracking-[-0.025em] text-balance";
 ---
 
 <BaseLayout
   title="Inscrire votre restaurant ou boutique sur Nafuu | Livraison à Bunia"
   description="Restaurant, boutique ou magasin de boissons : faites grandir votre commerce avec Nafuu. De nouveaux clients, la livraison prise en charge, les commandes sur WhatsApp et un tableau de bord pour suivre vos ventes."
-  bodyClass="bg-white text-slate-900"
+  bodyClass="bg-paper text-ink"
+  hideScrollTop
 >
-  <div class="min-h-screen flex flex-col">
-    <div class="bg-white">
-      <!-- Restaurant navbar -->
-      <nav
-        data-scroll-state
-        class="fixed top-4 left-4 right-4 z-50 flex items-center px-4 sm:px-6 md:px-12 transition-all duration-500 rounded-2xl bg-transparent py-6 md:py-8 data-[scrolled=true]:bg-white/80 data-[scrolled=true]:backdrop-blur-lg data-[scrolled=true]:shadow-lg data-[scrolled=true]:border data-[scrolled=true]:border-slate-200/50 data-[scrolled=true]:py-3"
-        aria-label="Navigation partenaires"
-      >
-        <div class="flex-1 flex items-center justify-start h-full">
-          <a
-            href={LINKS.restaurantSignup}
-            class="hidden lg:block px-6 py-3 rounded-md font-bold shadow-lg transition-all active:scale-95 bg-orange-600 text-white hover:bg-orange-700 text-sm whitespace-nowrap"
-          >
-            Devenir partenaire
-          </a>
-          <a href="/" class="lg:hidden p-2 text-orange-600" aria-label="Retour à l'accueil">
-            <Icon name="fa6-solid:arrow-left" class="text-xl" />
-          </a>
+  <Navbar cta={{ href: LINKS.restaurantSignup, label: "Devenir partenaire" }} />
+  <main>
+    <section class="relative flex min-h-[max(100svh,44rem)] flex-col overflow-hidden bg-sun pt-28 lg:pt-32">
+      <div class="mx-auto max-w-7xl px-5 text-center sm:px-8">
+        <h1 class="font-display text-[clamp(3.25rem,9vw,8.5rem)] leading-[0.95] font-bold tracking-[-0.03em]">
+          Vous vendez,<br />on livre.
+        </h1>
+        <p class="mx-auto mt-6 max-w-xl text-lg leading-snug font-medium text-balance lg:text-xl">
+          Restaurant, boucherie, alimentation ou magasin de boissons&nbsp;: vendez sur Nafuu et faites livrer vos clients partout en ville.
+        </p>
+        <CtaLink href={LINKS.restaurantSignup} class="mt-7">Devenir partenaire</CtaLink>
+      </div>
+      <div class="relative mt-auto h-[36svh] min-h-64 lg:h-[38svh]">
+        <Kitchen class="absolute inset-0 h-full w-full" />
+      </div>
+    </section>
+
+    <section class="px-3 pt-24 sm:px-6 lg:pt-36">
+      <h2 class={`mx-auto max-w-5xl px-3 text-center ${h2}`}>Votre commerce, dans toutes les poches.</h2>
+      <div class="mx-auto mt-14 grid max-w-[88rem] gap-4 lg:mt-20 lg:gap-6">
+        <div class="stack-panel grid overflow-hidden rounded-[2rem] bg-clay lg:grid-cols-2">
+          <div class="flex flex-col justify-center p-8 sm:p-12 lg:p-16">
+            <h3 class={panelTitle}>Une vitrine qui donne envie.</h3>
+            <p class="mt-5 max-w-sm text-lg leading-relaxed lg:text-xl">
+              Vos plats et vos produits s'affichent dans l'application avec leur photo et leur prix.
+            </p>
+          </div>
+          <div class="flex items-start justify-center overflow-hidden px-8 lg:pt-14">
+            <PhoneFrame src={appMenu} statusBar alt="Menu d'un restaurant dans l'application Nafuu : riz au haricot rouge, fufu au dongodongo, poulet braisé et pizza" />
+          </div>
         </div>
 
-        <a href="/" class="flex-shrink-0 flex items-center justify-center group" aria-label="Nafuu, accueil">
-          <img src="/images/logo_nafuu_black.png" alt="Nafuu Logo" width="813" height="378" class="h-5 sm:h-6 w-auto group-hover:scale-105 transition-transform" />
-          <span class="text-orange-600 font-medium text-base sm:text-lg ml-2 sm:ml-3 transition-colors duration-500 hidden sm:inline-block">Partenaires</span>
-        </a>
-
-        <div class="flex-1 flex justify-end h-full">
-          <a
-            href={LINKS.restaurantLogin}
-            class="px-4 sm:px-6 py-2.5 sm:py-3 rounded-md font-bold transition-all text-xs sm:text-sm active:scale-95 border-2 whitespace-nowrap text-orange-600 border-orange-600 hover:bg-white"
-          >
-            Espace Partenaire
-          </a>
+        <div class="stack-panel grid overflow-hidden rounded-[2rem] bg-night text-paper lg:grid-cols-[1fr_1.35fr]">
+          <div class="flex flex-col justify-center p-8 sm:p-12 lg:p-16 lg:pr-6">
+            <h3 class={panelTitle}>Vos ventes en un coup d'œil.</h3>
+            <p class="mt-5 max-w-sm text-lg leading-relaxed text-night-soft lg:text-xl">
+              Commandes, revenus, meilleures ventes : tout est dans votre Espace Partenaire.
+            </p>
+          </div>
+          <div class="flex items-center overflow-hidden pl-8 pb-8 sm:pl-12 lg:py-12 lg:pl-6">
+            <Image
+              src={dashboard}
+              alt="Tableau de bord de l'Espace Partenaire : commandes, revenus, plat vedette et graphique des ventes"
+              width={1600}
+              widths={[700, 1100, 1600]}
+              sizes="(min-width: 1024px) 60vw, 120vw"
+              class="w-[150%] max-w-none rounded-l-2xl lg:h-full lg:w-auto lg:object-cover lg:object-left"
+            />
+          </div>
         </div>
-      </nav>
+      </div>
+    </section>
 
-      <main>
-        <!-- Hero -->
-        <section class="relative min-h-[90vh] flex items-center pt-32 overflow-hidden" data-reveal-group>
-          <div class="absolute top-0 right-0 w-1/3 h-full bg-orange-50 -z-10 rounded-bl-[200px] hidden lg:block"></div>
-          <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
-            <div data-reveal="up">
-              <h1 class="text-5xl md:text-7xl font-black text-slate-900 leading-[0.95] mb-8">
-                Faites grandir votre <span class="text-orange-600">commerce</span> avec nous
-              </h1>
-              <p class="text-[16px] text-slate-600 mb-10 leading-relaxed max-w-xl">
-                Restaurant, boucherie, alimentation ou magasin de boissons&nbsp;: vendez sur Nafuu et faites livrer vos clients partout en ville.
-              </p>
-              <div class="flex flex-col sm:flex-row gap-4">
-                <a href={LINKS.restaurantSignup} class="bg-orange-600 text-white px-8 py-4 rounded-md text-base font-normal shadow-xl hover:bg-orange-700 hover:scale-105 transition-all text-center">
-                  Devenir partenaire
-                </a>
-              </div>
-            </div>
-            <div class="relative delay-300" data-reveal="zoom">
-              <div class="relative z-10 rounded-[40px] overflow-hidden shadow-2xl border-[12px] border-white rotate-3 group hover:rotate-0 transition-transform duration-700">
-                <Image
-                  src={restaurantImg}
-                  alt="Chef préparant un plat"
-                  width={1200}
-                  widths={[600, 1200]}
-                  sizes="(min-width: 1024px) 600px, 100vw"
-                  loading="eager"
-                  fetchpriority="high"
-                  class="w-full h-full object-cover aspect-[4/5]"
-                />
-              </div>
-              <div class="absolute -bottom-10 -left-2 sm:-left-10 bg-white p-6 rounded-md shadow-2xl border border-slate-100 z-20 animate-bounce">
-                <div class="flex items-center gap-4">
-                  <div class="w-12 h-12 bg-green-100 rounded-md flex items-center justify-center text-green-600">
-                    <Icon name="fa6-solid:chart-line" />
-                  </div>
-                  <div>
-                    <p class="text-xs text-slate-500 font-bold uppercase tracking-tighter">Croissance</p>
-                    <p class="text-lg font-black text-slate-900">Suivi de performance</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+    <section class="mx-auto max-w-[88rem] px-5 py-24 sm:px-8 lg:py-36">
+      <h2 class={h2}>Une commande,<br />trois gestes.</h2>
+      <ol class="mt-14 grid gap-14 md:grid-cols-3 md:gap-8 lg:mt-20">
+        <li>
+          <svg viewBox="0 0 400 260" class="w-full" aria-hidden="true" focusable="false">
+            <rect width="400" height="260" rx="32" fill="#25a55a" />
+            <path d="M70 62 H286 q22 0 22 22 v52 q0 22 -22 22 H118 l-34 28 v-28 h-14 q-22 0 -22 -22 V84 q0 -22 22 -22 Z" fill="#fff" />
+            <text x="78" y="105" font-size="21" font-weight="700" fill="#1d1916" style="font-family: var(--font-display)">Nouvelle commande</text>
+            <text x="78" y="136" font-size="20" fill="#5c534c">Poulet braisé × 2</text>
+            <rect x="196" y="182" width="156" height="50" rx="20" fill="#c9f2d3" />
+            <text x="274" y="214" text-anchor="middle" font-size="22" font-weight="700" fill="#1d1916" style="font-family: var(--font-display)">C'est parti !</text>
+          </svg>
+          <h3 class="mt-6 font-display text-3xl font-bold lg:text-4xl">Vous recevez</h3>
+          <p class="mt-2 max-w-xs text-lg leading-relaxed text-ink-soft">La commande arrive sur WhatsApp et dans votre Espace Partenaire.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 400 260" class="w-full" aria-hidden="true" focusable="false">
+            <rect width="400" height="260" rx="32" fill="#ffb59a" />
+            <path d="M0 212 H400 V228 a32 32 0 0 1 -32 32 H32 a32 32 0 0 1 -32 -32 Z" fill="#b0431d" />
+            <g transform="translate(130 212) scale(1.35)"><Bag /></g><g transform="translate(268 212) scale(1.15)"><Bag /></g>
+          </svg>
+          <h3 class="mt-6 font-display text-3xl font-bold lg:text-4xl">Vous préparez</h3>
+          <p class="mt-2 max-w-xs text-lg leading-relaxed text-ink-soft">Vous cuisinez ou vous rassemblez les produits, puis vous emballez.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 400 260" class="w-full" aria-hidden="true" focusable="false">
+            <rect width="400" height="260" rx="32" fill="#8fc7ee" />
+            <path d="M0 214 H400 V228 a32 32 0 0 1 -32 32 H32 a32 32 0 0 1 -32 -32 Z" fill="#b0431d" />
+            <g transform="translate(144 198)"><Rider /></g>
+          </svg>
+          <h3 class="mt-6 font-display text-3xl font-bold lg:text-4xl">On livre</h3>
+          <p class="mt-2 max-w-xs text-lg leading-relaxed text-ink-soft">Un livreur récupère la commande et l'apporte à votre client.</p>
+        </li>
+      </ol>
+    </section>
 
-        <!-- Why choose Nafuu (tabs) -->
-        <section class="py-32 bg-slate-50 overflow-hidden">
-          <div class="max-w-7xl mx-auto px-6">
-            <div class="text-center mb-20">
-              <h2 class="text-4xl md:text-6xl font-black text-slate-900 mb-6">Pourquoi choisir Nafuu ?</h2>
-              <p class="text-md text-slate-600 max-w-2xl mx-auto">
-                Nous fournissons les outils et l'audience dont vous avez besoin pour passer au niveau supérieur.
-              </p>
-            </div>
+    <FaqSection faqs={faqs} formal />
 
-            <div class="grid lg:grid-cols-12 gap-12" data-tabs>
-              <div class="lg:col-span-4 space-y-4" role="tablist" aria-label="Avantages Nafuu">
-                {
-                  tabs.map((tab, i) => (
-                    <button
-                      type="button"
-                      role="tab"
-                      id={`tab-${tab.id}`}
-                      aria-controls={`panel-${tab.id}`}
-                      aria-selected={i === 0 ? "true" : "false"}
-                      tabindex={i === 0 ? 0 : -1}
-                      class={tabButton}
-                    >
-                      <div class="w-14 h-14 shrink-0 rounded-md flex items-center justify-center text-2xl transition-all duration-500 bg-slate-200 text-slate-400 group-hover/tab:scale-105 group-aria-selected/tab:bg-orange-600 group-aria-selected/tab:text-white group-aria-selected/tab:scale-110 group-aria-selected/tab:shadow-lg">
-                        <Icon name={tab.icon} />
-                      </div>
-                      <div>
-                        <h3 class="font-black text-lg transition-colors duration-300 text-slate-400 group-hover/tab:text-slate-600 group-aria-selected/tab:text-slate-900">
-                          {tab.title}
-                        </h3>
-                      </div>
-                    </button>
-                  ))
-                }
-              </div>
-
-              {
-                tabs.map((tab, i) => (
-                  <div
-                    role="tabpanel"
-                    id={`panel-${tab.id}`}
-                    aria-labelledby={`tab-${tab.id}`}
-                    hidden={i !== 0}
-                    class="lg:col-span-8 bg-white rounded-[40px] overflow-hidden shadow-2xl border border-slate-100 flex flex-col md:flex-row min-h-[500px] animate-tab-switch"
-                  >
-                    <div class="md:w-1/2 p-12 flex flex-col justify-center">
-                      <h3 class="text-3xl font-black text-slate-900 mb-6">{tab.title}</h3>
-                      <p class="text-md text-slate-600 leading-relaxed mb-8">{tab.desc}</p>
-                    </div>
-                    <div class="md:w-1/2 relative overflow-hidden">
-                      <Image
-                        src={tab.image}
-                        alt={tab.title}
-                        width={960}
-                        widths={[480, 960]}
-                        sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
-                        class="w-full h-full object-cover"
-                      />
-                      <div class="absolute inset-0 bg-orange-600/10" />
-                    </div>
-                  </div>
-                ))
-              }
-            </div>
-          </div>
-        </section>
-
-        <!-- Service -->
-        <section class="py-32 bg-white overflow-hidden">
-          <div class="max-w-7xl mx-auto px-6">
-            <div class="bg-slate-900 rounded-[60px] p-8 md:p-20 relative">
-              <div class="absolute top-0 right-0 w-64 h-64 bg-orange-600/10 rounded-full blur-[100px]"></div>
-              <div class="absolute bottom-0 left-0 w-64 h-64 bg-teal-600/10 rounded-full blur-[100px]"></div>
-
-              <div class="grid lg:grid-cols-2 gap-16 items-center relative z-10">
-                <div class="space-y-8">
-                  <h2 class="text-4xl md:text-5xl font-black text-white leading-tight">
-                    Nous sommes là, de la préparation de la commande à la livraison à domicile
-                  </h2>
-                  <p class="text-md text-slate-400 leading-relaxed">
-                    En vous inscrivant, votre entreprise apparaîtra devant des milliers de clients sur notre application. Nous vous fournirons la technologie en magasin pour gérer facilement vos commandes, et l'accès à notre Espace Partenaire pour suivre vos performances, ajuster vos offres et booster votre chiffre d'affaires.
-                  </p>
-                  <div class="flex flex-wrap gap-8 py-6">
-                    {
-                      perks.map((perk) => (
-                        <div class="flex items-center gap-3 text-white">
-                          <Icon name="fa6-solid:circle-check" class="text-teal-400 text-xl" />
-                          <span class="font-bold">{perk}</span>
-                        </div>
-                      ))
-                    }
-                  </div>
-                  <a
-                    href={LINKS.restaurantSignup}
-                    class="inline-block bg-orange-600 text-white px-10 py-5 rounded-md text-md shadow-xl hover:bg-orange-700 transition-all hover:scale-105 active:scale-95"
-                  >
-                    Devenir partenaire
-                  </a>
-                </div>
-
-                <div class="relative">
-                  <div class="relative rounded-[40px] overflow-hidden border-8 border-slate-800 shadow-2xl">
-                    <Image src={newOrder} alt="Processus de préparation" width={1200} widths={[600, 1200]} sizes="(min-width: 1024px) 560px, 100vw" class="w-full h-full object-cover aspect-video" />
-                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/60 to-transparent"></div>
-                  </div>
-                  <div class="absolute -top-6 -right-2 sm:-right-6 bg-white p-4 rounded-md shadow-2xl flex items-center gap-3">
-                    <div class="w-10 h-10 bg-orange-100 rounded-md flex items-center justify-center text-orange-600">
-                      <Icon name="fa6-solid:bell" />
-                    </div>
-                    <p class="text-sm font-black text-slate-900">Nouvelle commande !</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Footer CTA -->
-        <section class="py-24 bg-orange-600 relative overflow-hidden">
-          <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
-            <h2 class="text-4xl md:text-6xl font-black text-white mb-10 leading-tight">
-              Prêt à booster vos <br /> revenus dès maintenant ?
-            </h2>
-            <a
-              href={LINKS.restaurantSignup}
-              class="inline-block animate-subtle-pulse bg-white text-orange-600 px-12 py-6 rounded-md text-2xl font-black shadow-2xl hover:bg-slate-50 transition-all active:scale-95 ring-4 ring-white/20"
-            >
-              Inscrivez votre commerce
-            </a>
-            <p class="mt-8 text-white/80 font-medium">Rejoignez Nafuu aujourd'hui.</p>
-          </div>
-        </section>
-      </main>
-    </div>
-    <Footer />
-  </div>
+    <section class="relative flex min-h-[max(88svh,40rem)] flex-col overflow-hidden bg-brand pt-24 text-white lg:pt-32">
+      <div class="relative z-10 mx-auto max-w-6xl px-5 text-center sm:px-8">
+        <h2 class="font-display text-[clamp(3rem,8vw,7.5rem)] leading-[0.96] font-bold tracking-[-0.03em] text-balance">Bunia vous attend.</h2>
+        <p class="mx-auto mt-6 max-w-xl text-xl font-medium text-balance lg:text-2xl">Ajoutez votre commerce à l'application Nafuu.</p>
+        <CtaLink href={LINKS.restaurantSignup} variant="paper" class="mt-7">Inscrire mon commerce</CtaLink>
+      </div>
+      <div class="relative mt-auto h-[42svh] min-h-72 lg:h-[46svh]"><Town class="absolute inset-0 h-full w-full" still /></div>
+    </section>
+  </main>
+  <Footer />
 </BaseLayout>
-
-<style>
-  @keyframes tab-switch {
-    from { opacity: 0; transform: translateX(40px); }
-    to { opacity: 1; transform: translateX(0); }
-  }
-  .animate-tab-switch {
-    animation: tab-switch 0.6s cubic-bezier(0.23, 1, 0.32, 1) forwards;
-  }
-  .animate-tab-switch[hidden] {
-    display: none;
-  }
-  @keyframes subtle-pulse {
-    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4); }
-    70% { transform: scale(1.03); box-shadow: 0 0 0 20px rgba(255, 255, 255, 0); }
-    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
-  }
-  .animate-subtle-pulse {
-    animation: subtle-pulse 2.5s infinite;
-  }
-</style>
-
-<script>
-  // Accessible tabs: click or arrow keys switch the visible panel.
-  document.querySelectorAll<HTMLElement>("[data-tabs]").forEach((root) => {
-    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
-    const select = (tab: HTMLButtonElement) => {
-      for (const t of tabs) {
-        const selected = t === tab;
-        t.setAttribute("aria-selected", String(selected));
-        t.tabIndex = selected ? 0 : -1;
-        const panel = document.getElementById(t.getAttribute("aria-controls") ?? "");
-        if (panel) panel.hidden = !selected;
-      }
-    };
-    tabs.forEach((tab, i) => {
-      tab.addEventListener("click", () => select(tab));
-      tab.addEventListener("keydown", (event) => {
-        const delta = event.key === "ArrowDown" || event.key === "ArrowRight" ? 1 : event.key === "ArrowUp" || event.key === "ArrowLeft" ? -1 : 0;
-        if (!delta) return;
-        event.preventDefault();
-        const next = tabs[(i + delta + tabs.length) % tabs.length];
-        select(next);
-        next.focus();
-      });
-    });
-  });
-</script>

@@ -1,0 +1,47 @@
+---
+import { Icon } from "astro-icon/components";
+
+interface Props {
+  email: string;
+  label?: string;
+  class?: string;
+}
+const { email, label = "Copier l’adresse", class: className } = Astro.props;
+---
+
+<button
+  type="button"
+  data-copy-email={email}
+  class:list={[
+    "inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-2xl px-6 py-5 text-lg font-semibold transition-colors focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-current",
+    className,
+  ]}
+>
+  <Icon name="fa6-solid:copy" class="text-base" data-copy-icon="idle" />
+  <Icon name="fa6-solid:check" class="hidden text-base" data-copy-icon="done" />
+  <span data-copy-label aria-live="polite">{label}</span>
+</button>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>("[data-copy-email]").forEach((button) => {
+    const email = button.dataset.copyEmail ?? "";
+    const label = button.querySelector("[data-copy-label]");
+    const initial = label?.textContent ?? "";
+    const icons = button.querySelectorAll("[data-copy-icon]");
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(email);
+      } catch {
+        window.location.href = `mailto:${email}`;
+        return;
+      }
+      if (label?.textContent !== initial) return;
+      icons.forEach((icon) => icon.classList.toggle("hidden"));
+      if (label) label.textContent = "Adresse copiée";
+      setTimeout(() => {
+        icons.forEach((icon) => icon.classList.toggle("hidden"));
+        if (label) label.textContent = initial;
+      }, 2000);
+    });
+  });
+</script>

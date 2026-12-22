@@ -3,157 +3,76 @@ import { Icon } from "astro-icon/components";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Navbar from "../components/layout/Navbar.astro";
 import Footer from "../components/layout/Footer.astro";
+import Person from "../components/illustrations/Person.astro";
+import CopyEmail from "../components/ui/CopyEmail.astro";
 import { CONTACT } from "../data/site";
 
 const whatsappUrl = `https://wa.me/${CONTACT.whatsapp.phone}?text=${encodeURIComponent(CONTACT.whatsapp.message)}`;
 const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${CONTACT.address.city}, ${CONTACT.address.country}`)}`;
-const card =
-  "group bg-white rounded-3xl border border-slate-100 shadow-xl shadow-slate-200/50 p-8 md:p-10 flex flex-col hover:-translate-y-1 transition-all duration-500 hover:shadow-2xl";
+const title = "font-display text-[clamp(2.5rem,4.6vw,4.25rem)] leading-none font-bold tracking-[-0.025em]";
+const button =
+  "inline-flex items-center justify-center gap-3 rounded-2xl px-7 py-5 text-lg font-semibold transition-colors focus-visible:outline-3 focus-visible:outline-offset-4";
 ---
 
 <BaseLayout
   title="Contactez Nafuu | WhatsApp, email et adresse à Bunia"
   description="Une question, une suggestion ou un souci avec votre commande ? Contactez l'équipe Nafuu sur WhatsApp, par email ou à notre bureau de Bunia, Ituri."
+  bodyClass="bg-leaf text-ink"
+  hideScrollTop
 >
-  <div class="min-h-screen flex flex-col">
-    <Navbar isDark />
-    <div class="grow">
-      <div class="min-h-screen bg-white">
-        <header class="bg-slate-900 pt-32 pb-24 px-6 md:px-12 relative overflow-hidden">
-          <div class="absolute top-0 right-0 w-96 h-96 bg-orange-600/10 rounded-full -translate-y-1/2 translate-x-1/3 blur-3xl"></div>
-          <div class="absolute bottom-0 left-0 w-64 h-64 bg-green-500/5 rounded-full translate-y-1/2 -translate-x-1/4 blur-3xl"></div>
-          <div class="max-w-7xl mx-auto relative z-10">
-            <p class="text-orange-500 font-bold uppercase tracking-[0.2em] text-xs mb-6">Nous sommes à votre écoute</p>
-            <h1 class="text-5xl md:text-[100px] font-black text-white tracking-tighter leading-none mb-6">
-              Parlez-<span class="text-orange-600">nous</span>
-            </h1>
-            <p class="text-slate-400 text-base md:text-lg max-w-xl font-medium leading-relaxed">
-              Une question, une suggestion ou un souci avec votre commande ? Choisissez le canal qui vous convient. Nous vous répondons rapidement.
-            </p>
-          </div>
-        </header>
+  <Navbar />
+  <main class="mx-auto max-w-[90rem] px-3 pt-28 pb-4 sm:px-6 sm:pb-6 lg:pt-32">
+    <header class="px-3 text-center">
+      <h1 class="font-display text-[clamp(3.5rem,12vw,11rem)] leading-[0.95] font-bold tracking-[-0.03em]">Parlez-nous.</h1>
+      <p class="mx-auto mt-6 max-w-xl text-lg leading-snug font-medium text-balance lg:text-xl">
+        Une question, une suggestion ou un souci avec votre commande ? Choisissez le canal qui vous convient.
+      </p>
+    </header>
 
-        <section class="max-w-7xl mx-auto px-6 md:px-12 -mt-12 relative z-20 pb-24">
-          <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
-            <article class={`${card} hover:shadow-green-100/50`}>
-              <div class="w-16 h-16 rounded-2xl bg-green-50 flex items-center justify-center mb-8 group-hover:scale-110 transition-transform duration-500">
-                <Icon name="fa6-brands:whatsapp" class="text-green-500 text-3xl" />
-              </div>
-              <span class="text-xs font-bold uppercase tracking-widest text-green-600 mb-2">Réponse rapide</span>
-              <h2 class="text-2xl font-black text-slate-900 mb-3">WhatsApp</h2>
-              <p class="text-slate-500 text-sm leading-relaxed mb-8 grow">
-                Discutez directement avec un agent de notre équipe support. Idéal pour les questions urgentes ou le suivi d'une commande.
-              </p>
-              <p class="text-slate-900 font-bold text-lg mb-6">{CONTACT.whatsapp.display}</p>
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center justify-center gap-3 w-full py-4 px-6 bg-green-500 hover:bg-green-600 text-white font-bold rounded-xl transition-all duration-300 active:scale-95 shadow-lg shadow-green-500/25 hover:shadow-green-500/40"
-              >
-                <Icon name="fa6-brands:whatsapp" class="text-xl" />
-                Écrire sur WhatsApp
-              </a>
-            </article>
+    <div class="mt-12 grid gap-4 lg:mt-16 lg:grid-cols-[1.35fr_1fr] lg:gap-6">
+      <!-- WhatsApp: the main channel -->
+      <section class="flex flex-col overflow-hidden rounded-[2rem] bg-[#0f5a36] text-paper lg:row-span-2">
+        <div class="p-8 sm:p-12 lg:p-14">
+          <h2 class={title}>WhatsApp</h2>
+          <p class="mt-4 max-w-md text-lg leading-relaxed text-[#cfe8d6]">
+            Le moyen le plus rapide. Discutez directement avec notre équipe, pour une question urgente ou le suivi d'une commande.
+          </p>
+          <p class="mt-8 font-display text-[clamp(1.75rem,4vw,3.5rem)] leading-none font-bold whitespace-nowrap">{CONTACT.whatsapp.display}</p>
+          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class={`${button} mt-8 bg-paper text-ink hover:bg-white focus-visible:outline-paper`}>
+            <Icon name="fa6-brands:whatsapp" class="text-2xl" />
+            Écrire sur WhatsApp
+          </a>
+        </div>
+        <svg viewBox="0 0 720 330" preserveAspectRatio="xMidYMax slice" class="mt-auto w-full" aria-hidden="true" focusable="false">
+          <path d="M0 230 C160 170 420 190 720 230 V330 H0 Z" fill="#0b4829" />
+          <g transform="translate(190 304)"><Person hair="braids" shirt="#e95f1a" prop="headset" /></g>
+          <g transform="translate(340 60)"><path d="M24 0 H312 q24 0 24 24 v32 q0 24 -24 24 H24 L-14 100 L0 60 V24 Q0 0 24 0 Z" fill="#fbfaf8" /><text x="28" y="49" font-size="25" font-weight="700" fill="#1d1916" style="font-family: var(--font-display)">Bonjour ! On vous écoute.</text></g>
+          <g transform="translate(470 178)"><path d="M24 0 H176 q24 0 24 24 v28 q0 24 -24 24 H24 q-24 0 -24 -24 V24 Q0 0 24 0 Z" fill="#c9f2d3" />{[60, 100, 140].map((x) => <circle cx={x} cy="38" r="10" fill="#0f5a36" />)}</g>
+        </svg>
+      </section>
 
-            <article class={`${card} hover:shadow-orange-100/50`}>
-              <div class="w-16 h-16 rounded-2xl bg-orange-50 flex items-center justify-center mb-8 group-hover:scale-110 transition-transform duration-500">
-                <Icon name="fa6-solid:envelope" class="text-orange-600 text-2xl" />
-              </div>
-              <span class="text-xs font-bold uppercase tracking-widest text-orange-600 mb-2">Réponse sous 24h</span>
-              <h2 class="text-2xl font-black text-slate-900 mb-3">Email</h2>
-              <p class="text-slate-500 text-sm leading-relaxed mb-8 grow">
-                Pour les demandes détaillées, les réclamations ou les partenariats, envoyez-nous un message par email.
-              </p>
-              <p class="text-slate-900 font-bold text-lg mb-6 break-all">{CONTACT.email}</p>
-              <div class="flex flex-col sm:flex-row gap-3">
-                <a
-                  href={`mailto:${CONTACT.email}`}
-                  class="inline-flex items-center justify-center gap-2 flex-1 py-4 px-6 gradient-primary text-white font-bold rounded-xl transition-all duration-300 active:scale-95 shadow-lg shadow-orange-500/25 hover:shadow-orange-500/40"
-                >
-                  <Icon name="fa6-solid:paper-plane" class="text-sm" />
-                  Envoyer un email
-                </a>
-                <button
-                  type="button"
-                  id="copy-email"
-                  data-email={CONTACT.email}
-                  aria-label="Copier l'adresse email"
-                  class="inline-flex items-center justify-center gap-2 py-4 px-6 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl transition-all duration-300 active:scale-95"
-                >
-                  <Icon name="fa6-solid:copy" data-copy-icon="idle" />
-                  <Icon name="fa6-solid:check" class="text-green-600 hidden" data-copy-icon="done" />
-                  <span data-copy-label>Copier</span>
-                </button>
-              </div>
-            </article>
+      <section class="flex flex-col rounded-[2rem] bg-paper p-8 sm:p-12">
+        <h2 class={title}>Email</h2>
+        <p class="mt-4 max-w-md text-lg leading-relaxed text-ink-soft">Pour les demandes détaillées, les réclamations ou les partenariats. Réponse sous 24&nbsp;h.</p>
+        <p class="mt-6 font-display text-2xl leading-tight font-bold break-all sm:text-3xl">{CONTACT.email}</p>
+        <div class="mt-7 flex flex-col gap-3 sm:flex-row">
+          <a href={`mailto:${CONTACT.email}`} class={`${button} grow bg-brand text-white hover:bg-brand-soft focus-visible:outline-ink`}>Envoyer un email</a>
+          <CopyEmail email={CONTACT.email} label="Copier" class="bg-sand hover:bg-line" />
+        </div>
+      </section>
 
-            <article class={`${card} hover:shadow-slate-200/80`}>
-              <div class="w-16 h-16 rounded-2xl bg-slate-100 flex items-center justify-center mb-8 group-hover:scale-110 transition-transform duration-500">
-                <Icon name="fa6-solid:location-dot" class="text-slate-700 text-2xl" />
-              </div>
-              <span class="text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Notre bureau</span>
-              <h2 class="text-2xl font-black text-slate-900 mb-3">Adresse</h2>
-              <p class="text-slate-500 text-sm leading-relaxed mb-8 grow">Nafuu est né et opère à Bunia.</p>
-              <address class="not-italic text-slate-900 font-bold leading-relaxed mb-6">
-                {CONTACT.address.company}<br />
-                {CONTACT.address.city}<br />
-                {CONTACT.address.country}
-              </address>
-              <a
-                href={mapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center justify-center gap-3 w-full py-4 px-6 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl transition-all duration-300 active:scale-95"
-              >
-                <Icon name="fa6-solid:diamond-turn-right" class="text-sm" />
-                Voir sur la carte
-              </a>
-            </article>
-          </div>
-
-          <div class="mt-12 bg-slate-50 border border-slate-100 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-4">
-            <div class="flex items-center gap-4 text-center md:text-left">
-              <div class="w-12 h-12 rounded-xl bg-orange-100 flex items-center justify-center shrink-0">
-                <Icon name="fa6-solid:clock" class="text-orange-600" />
-              </div>
-              <div>
-                <p class="font-black text-slate-900">Horaires de disponibilité</p>
-                <p class="text-slate-500 text-sm">{CONTACT.hours}</p>
-              </div>
-            </div>
-            <p class="text-slate-400 text-sm text-center md:text-right max-w-sm">
-              WhatsApp reste le moyen le plus rapide pour obtenir une réponse en dehors des heures de bureau.
-            </p>
-          </div>
-        </section>
-      </div>
+      <section class="flex flex-col rounded-[2rem] bg-night p-8 text-paper sm:p-12">
+        <h2 class={title}>Bureau</h2>
+        <address class="mt-5 text-xl leading-relaxed font-medium not-italic">
+          {CONTACT.address.company}<br />{CONTACT.address.city}<br />{CONTACT.address.country}
+        </address>
+        <p class="mt-5 text-lg text-night-soft">{CONTACT.hours}</p>
+        <a href={mapsUrl} target="_blank" rel="noopener noreferrer" class={`${button} mt-7 self-start bg-sun text-ink hover:bg-[#ffd566] focus-visible:outline-paper`}>
+          <Icon name="fa6-solid:location-dot" class="text-base" />
+          Voir sur la carte
+        </a>
+      </section>
     </div>
-    <Footer />
-  </div>
+  </main>
+  <Footer />
 </BaseLayout>
-
-<script>
-  const button = document.getElementById("copy-email");
-  if (button) {
-    const email = button.dataset.email ?? "";
-    const label = button.querySelector("[data-copy-label]");
-    const idle = button.querySelector('[data-copy-icon="idle"]');
-    const done = button.querySelector('[data-copy-icon="done"]');
-    button.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(email);
-        idle?.classList.add("hidden");
-        done?.classList.remove("hidden");
-        if (label) label.textContent = "Copié !";
-        setTimeout(() => {
-          idle?.classList.remove("hidden");
-          done?.classList.add("hidden");
-          if (label) label.textContent = "Copier";
-        }, 2000);
-      } catch {
-        window.location.href = `mailto:${email}`;
-      }
-    });
-  }
-</script>

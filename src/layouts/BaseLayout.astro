@@ -1,5 +1,5 @@
 ---
-import "@fontsource-variable/inter";
+import "@fontsource-variable/dm-sans/opsz.css";
 import "../styles/global.css";
 import ScrollTopButton from "../components/ui/ScrollTopButton.astro";
 
@@ -25,12 +25,13 @@ const {
   title,
   description,
   path = Astro.url.pathname,
-  image = "/images/og-image.jpg",
-  imageAlt = "Nafuu — Livraison de repas à Bunia, RDC",
+  // Bump ?v= whenever the file changes: WhatsApp and Facebook cache previews by URL.
+  image = "/images/og-image.jpg?v=3",
+  imageAlt = "Tu as faim ? Un livreur Nafuu à moto dans les rues d'une ville illustrée. Tes repas livrés à Bunia.",
   jsonLd = [],
   hideScrollTop = false,
   noindex = false,
-  bodyClass = "bg-slate-50 text-slate-900",
+  bodyClass = "bg-paper text-ink",
 } = Astro.props;
 
 const site = Astro.site ?? new URL("https://nafuudelivery.com");
@@ -53,7 +54,7 @@ const imageUrl = new URL(image, site).href;
       name="robots"
       content={noindex ? "noindex, follow" : "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"}
     />
-    <meta name="theme-color" content="#ff6b00" />
+    <meta name="theme-color" content="#e95f1a" />
     {!noindex && <link rel="canonical" href={canonical} />}
 
     <!-- Open Graph (Facebook, WhatsApp, LinkedIn) -->
@@ -77,8 +78,8 @@ const imageUrl = new URL(image, site).href;
     <meta name="twitter:site" content="@nafuu_cd" />
 
     <!-- Icons -->
-    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon.png" />
-    <link rel="apple-touch-icon" href="/images/favicon.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/images/favicon.png" />
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
     <!-- Local SEO: Bunia, Ituri (RDC) -->
@@ -89,7 +90,7 @@ const imageUrl = new URL(image, site).href;
 
     {jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
   </head>
-  <body class={`${bodyClass} selection:bg-orange-100 selection:text-orange-900`}>
+  <body class={`${bodyClass} selection:bg-sun selection:text-ink`}>
     <slot />
     {!hideScrollTop && <ScrollTopButton />}
     <script>

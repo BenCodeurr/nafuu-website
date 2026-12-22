@@ -1,0 +1,58 @@
+---
+import Rider from "./Rider.astro";
+
+/** Open hills outside town, with the rider large in the foreground. */
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+const houses = [[250, 276, 1], [330, 262, 0.8], [1210, 262, 1], [1300, 272, 0.75], [1130, 278, 0.7]];
+const trees = [[90, 372, 1.3], [470, 330, 0.6], [1050, 322, 0.6], [1430, 366, 1.4], [1560, 380, 1.1]];
+---
+
+<svg viewBox="0 0 1600 520" preserveAspectRatio="xMidYMax slice" class:list={["overflow-visible", className]} aria-hidden="true" focusable="false">
+  <circle cx="1130" cy="150" r="96" fill="#ffc83d" />
+  <path d="M0 230 C200 110 420 150 620 220 S960 260 1140 180 S1460 130 1600 210 V520 H0 Z" fill="#6fa8b0" />
+  <path d="M0 290 C220 210 420 250 680 296 S1180 230 1600 292 V520 H0 Z" fill="#a5b545" />
+  {
+    houses.map(([x, y, s]) => (
+      <g transform={`translate(${x} ${y}) scale(${s})`}>
+        <rect x="-22" y="-26" width="44" height="28" fill="#fff3dc" /><path d="M-30 -24 L0 -46 L30 -24 Z" fill="#b0431d" /><rect x="-6" y="-16" width="12" height="18" fill="#232b63" />
+      </g>
+    ))
+  }
+  <path d="M0 350 C340 290 700 330 960 344 S1380 300 1600 340 V520 H0 Z" fill="#6d9a3c" />
+  {
+    trees.map(([x, y, s]) => (
+      <g transform={`translate(${x} ${y}) scale(${s})`}>
+        <path d="M-6 0 L-4 -60 H4 L7 0 Z" fill="#6b3e26" />
+        <path d="M-50 -74 C-64 -108 -28 -130 -12 -120 C-2 -146 40 -140 42 -114 C70 -110 68 -68 40 -64 C20 -50 -32 -50 -50 -74 Z" fill="#2f6b34" />
+        <path d="M-12 -120 C-2 -146 40 -140 42 -114 C26 -100 2 -100 -12 -120 Z" fill="#4d8a3a" />
+      </g>
+    ))
+  }
+  <path d="M0 420 C500 400 1100 400 1600 420 V520 H0 Z" fill="#b0431d" />
+  <path d="M0 452 C500 432 1100 432 1600 452 M0 500 C500 484 1100 484 1600 500" fill="none" stroke="#96361a" stroke-width="6" stroke-linecap="round" stroke-dasharray="110 40 50 80" />
+  <g transform="translate(716 430) scale(1.62)"><g class="arrive"><Rider /></g></g>
+</svg>
+
+<style>
+  svg :global(.wheel) {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .arrive {
+      animation: arrive 2.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    svg :global(.wheel) {
+      animation: roll 2.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+  }
+  @keyframes arrive {
+    from { transform: translateX(-560px); }
+  }
+  @keyframes roll {
+    from { transform: rotate(-1000deg); }
+  }
+</style>

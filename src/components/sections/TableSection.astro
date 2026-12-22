@@ -1,0 +1,57 @@
+---
+import Plate from "../illustrations/Plate.astro";
+
+const dishes = ["plantain", "poulet", "fufu", "pizza", "riz"] as const;
+---
+
+<section class="overflow-hidden pt-24 lg:pt-36">
+  <div class="mx-auto max-w-7xl px-5 text-center sm:px-8">
+    <h2 class="font-display text-[clamp(2.75rem,7.5vw,7rem)] leading-[0.98] font-bold tracking-[-0.03em] text-balance">
+      À table, Bunia&nbsp;!
+    </h2>
+    <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-balance text-ink-soft lg:text-xl">
+      Du fufu au dongodongo à la pizza grand format, la cuisine d'ici et celle d'ailleurs, préparée par les restaurants de la ville.
+    </p>
+  </div>
+
+  <!-- Wax-print tablecloth laid with dishes; slides sideways with the scroll where supported. -->
+  <div class="cloth relative mt-14 py-10 lg:mt-20 lg:py-16" role="img" aria-label="Une table dressée : bananes plantains et haricots, poulet braisé, fufu au dongodongo, pizza et riz au haricot rouge">
+    <div class="dishes flex w-max gap-6 lg:gap-12">
+      {dishes.map((dish, i) => <Plate dish={dish} class:list={["w-52 shrink-0 sm:w-64 lg:w-[21rem]", i % 2 ? "mt-10" : "mb-10"]} />)}
+    </div>
+  </div>
+</section>
+
+<style>
+  .cloth {
+    --dot: var(--color-sun);
+    background-color: var(--color-night);
+    background-image:
+      radial-gradient(circle at 50% 50%, var(--color-night) 0 9px, var(--color-brand) 9.5px 17px, transparent 17.5px 25px, #3a448c 25.5px 29px, transparent 29.5px),
+      radial-gradient(circle at 50% 50%, var(--dot) 0 5px, transparent 5.5px);
+    background-size: 96px 96px;
+    background-position: 0 0, 48px 48px;
+  }
+  .dishes {
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .dishes {
+        animation: slide linear both;
+      }
+    }
+    /* Separate block on purpose, see Town.astro. */
+    @supports (animation-range: 0 1px) {
+      .dishes {
+        animation-timeline: view(block);
+      }
+    }
+  }
+  @keyframes slide {
+    from { transform: translateX(-38%); }
+    to { transform: translateX(-62%); }
+  }
+</style>

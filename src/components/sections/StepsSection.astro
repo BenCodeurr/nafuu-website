@@ -1,0 +1,78 @@
+---
+import PhoneFrame from "../ui/PhoneFrame.astro";
+import appHome from "../../assets/images/app-accueil.png";
+
+const payments = ["M-Pesa", "Orange Money", "Airtel Money", "Carte bancaire"];
+const panel = "stack-panel panel grid overflow-hidden rounded-[2rem] lg:grid-cols-2";
+const copy = "flex flex-col justify-center p-8 sm:p-12 lg:p-16";
+const title = "font-display text-[clamp(2.75rem,6vw,5.5rem)] leading-[0.98] font-bold tracking-[-0.025em]";
+const body = "mt-5 max-w-sm text-lg leading-relaxed lg:text-xl";
+---
+
+<section class="px-3 py-24 sm:px-6 lg:py-36">
+  <h2 class="sr-only">Comment commander</h2>
+  <ol class="mx-auto grid max-w-[88rem] gap-4 lg:gap-6">
+    <li class={`${panel} bg-sun`}>
+      <div class={copy}>
+        <h3 class={title}>Tu choisis.</h3>
+        <p class={body}>Parcours les menus des restaurants et compose ta commande dans l'application.</p>
+      </div>
+      <div class="flex items-end justify-center overflow-hidden px-8 lg:items-start lg:pt-16">
+        <PhoneFrame src={appHome} alt="Accueil de l'application Nafuu : plats populaires et restaurants disponibles à Bunia" class="max-lg:aspect-4/5" />
+      </div>
+    </li>
+
+    <li class={`${panel} bg-clay`}>
+      <div class={copy}>
+        <h3 class={title}>Tu paies.</h3>
+        <p class={body}>Pas d'espèces&nbsp;? Pas de problème. Mobile Money ou carte bancaire, directement depuis ton téléphone.</p>
+      </div>
+      <ul class="flex flex-col justify-center gap-3 p-8 pt-0 sm:p-12 sm:pt-0 lg:p-16">
+        {
+          payments.map((payment, i) => (
+            <li class:list={["pay rounded-2xl bg-paper px-6 py-4 font-display text-2xl font-bold sm:text-3xl lg:py-5 lg:text-4xl", i % 2 ? "lg:ml-14" : "lg:mr-14"]}>
+              {payment}
+            </li>
+          ))
+        }
+      </ul>
+    </li>
+
+    <li class={`${panel} bg-night text-paper`} data-reveal-group>
+      <div class={copy}>
+        <h3 class={title}>Tu suis ton livreur.</h3>
+        <p class={`${body} text-night-soft`}>Une notification t'avertit quand il est en route. Tu vois ensuite sa position sur la carte.</p>
+      </div>
+      <svg viewBox="0 0 640 560" preserveAspectRatio="xMidYMid slice" class="map h-full min-h-80 w-full" aria-hidden="true" focusable="false">
+        <g fill="none" stroke="#39437f" stroke-width="22" stroke-linecap="round">
+          <path d="M-20 150 C160 120 300 190 660 110" /><path d="M-20 400 C200 440 380 340 660 390" />
+          <path d="M150 -20 C120 200 220 340 170 580" /><path d="M430 -20 C470 160 400 320 470 580" />
+        </g>
+        <g fill="none" stroke="#2f3872" stroke-width="10" stroke-linecap="round">
+          <path d="M-20 270 C120 250 240 290 420 250 S600 270 660 240" /><path d="M290 150 C280 260 320 340 300 580" /><path d="M560 110 C540 240 590 300 560 580" />
+        </g>
+        <rect x="482" y="424" width="130" height="96" rx="18" fill="#2f6b34" /><rect x="26" y="184" width="88" height="56" rx="14" fill="#2f6b34" />
+        <path class="route" pathLength="1" d="M166 420 C176 390 180 250 160 146 C250 140 340 150 434 136 C450 220 436 250 428 330" fill="none" stroke="#e95f1a" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+        <g transform="translate(166 420)"><circle r="30" fill="#ffc83d" /><path d="M-9 -13 V13 M-14 -13 V-4 q5 6 10 0 V-13 M10 13 V-13 q-9 6 -8 15 h8" stroke="#1d1916" stroke-width="4" stroke-linecap="round" fill="none" /></g>
+        <g transform="translate(428 340)"><path d="M0 34 C-34 -4 -36 -50 0 -52 C36 -50 34 -4 0 34 Z" fill="#fbfaf8" /><path d="M-15 -18 L0 -32 L15 -18 V-3 H-15 Z" fill="#232b63" /></g>
+        <g class="marker"><circle r="34" fill="#fbfaf8" /><circle r="27" fill="#e95f1a" /><path d="M-7 -11 L13 0 L-7 11 L-3 0 Z" fill="#1d1916" /></g>
+      </svg>
+    </li>
+  </ol>
+</section>
+
+<style>
+  .marker {
+    offset-path: path("M166 420 C176 390 180 250 160 146 C250 140 340 150 434 136 C450 220 436 250 428 330");
+    offset-distance: 66%;
+    transition: offset-distance 2.8s cubic-bezier(0.16, 1, 0.3, 1) 0.4s;
+  }
+  .route {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+  :global(.js) .panel:not(:global(.is-visible)) .marker {
+    offset-distance: 8%;
+  }
+
+</style>

@@ -3,10 +3,31 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Navbar from "../components/layout/Navbar.astro";
 import Footer from "../components/layout/Footer.astro";
 import Hero from "../components/sections/Hero.astro";
-import CravingsSection from "../components/sections/CravingsSection.astro";
-import EasyDelivery from "../components/sections/EasyDelivery.astro";
-import PartnerSections from "../components/sections/PartnerSections.astro";
+import TableSection from "../components/sections/TableSection.astro";
+import StepsSection from "../components/sections/StepsSection.astro";
+import HandoverSection from "../components/sections/HandoverSection.astro";
+import PartnersSection from "../components/sections/PartnersSection.astro";
+import FaqSection from "../components/sections/FaqSection.astro";
+import DownloadSection from "../components/sections/DownloadSection.astro";
 import { CONTACT, SITE_URL } from "../data/site";
+
+const faqs = [
+  {
+    question: "Comment passer une commande ?",
+    answer:
+      "Télécharge l'application Nafuu, choisis un restaurant et compose ton repas. Les commandes se passent uniquement dans l'application.",
+  },
+  { question: "Où est-ce que Nafuu livre ?", answer: "Nafuu livre à Bunia, dans la province de l'Ituri." },
+  {
+    question: "Comment puis-je payer ?",
+    answer:
+      "Par Mobile Money (M-Pesa, Orange Money, Airtel Money), par carte bancaire dans l'application, ou en espèces à la livraison.",
+  },
+  {
+    question: "Puis-je suivre ma commande ?",
+    answer: "Oui. Tu reçois une notification quand ton livreur est en route, puis tu suis sa position sur la carte.",
+  },
+];
 
 const jsonLd = [
   {
@@ -75,14 +96,19 @@ const jsonLd = [
   description="Nafuu livre vos plats préférés en quelques minutes à Bunia. Commandez chez les meilleurs restaurants et suivez votre livraison en temps réel. Téléchargez l'app."
   path="/"
   jsonLd={jsonLd}
+  bodyClass="bg-paper text-ink"
+  hideScrollTop
 >
   <div class="min-h-screen flex flex-col">
-    <Navbar />
+    <Navbar onBrand />
     <main class="grow">
       <Hero />
-      <CravingsSection />
-      <EasyDelivery />
-      <PartnerSections />
+      <TableSection />
+      <StepsSection />
+      <HandoverSection />
+      <PartnersSection />
+      <FaqSection faqs={faqs} />
+      <DownloadSection />
     </main>
     <Footer />
   </div>

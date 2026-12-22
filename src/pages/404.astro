@@ -1,31 +1,26 @@
 ---
-import { Icon } from "astro-icon/components";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Navbar from "../components/layout/Navbar.astro";
 import Footer from "../components/layout/Footer.astro";
+import Town from "../components/illustrations/Town.astro";
+import CtaLink from "../components/ui/CtaLink.astro";
 import { LINKS } from "../data/site";
 ---
 
-<BaseLayout title="Page introuvable | Nafuu" description="Cette page n'existe pas ou a été déplacée." hideScrollTop noindex>
-  <div class="min-h-screen flex flex-col">
-    <main class="grow bg-slate-50 flex flex-col items-center justify-center p-6 text-center min-h-[80vh]">
-      <a href="/" aria-label="Nafuu, accueil" class="mb-12">
-        <img src="/images/logo_nafuu_black.png" alt="Nafuu Logo" width="813" height="378" class="h-8 w-auto" />
-      </a>
-      <h1 class="text-5xl md:text-7xl font-black text-slate-900 mb-6 tracking-tight">
-        Page <span class="text-orange-600">introuvable</span>
-      </h1>
-      <p class="text-slate-600 text-lg max-w-xl mb-10">
-        Cette page n'existe pas ou a été déplacée. Vous cherchez votre espace restaurant ?
-        Il se trouve désormais sur <a class="text-orange-600 font-bold hover:underline" href={LINKS.restaurantLogin}>app.nafuudelivery.com</a>.
-      </p>
-      <a
-        href="/"
-        class="inline-flex items-center gap-2 px-8 py-4 bg-white border-2 border-slate-200 rounded-md text-slate-900 hover:bg-slate-100 hover:border-slate-300 transition-all active:scale-95 shadow-sm"
-      >
-        <Icon name="fa6-solid:arrow-left" class="text-xs" />
-        Retour à l'accueil
-      </a>
-    </main>
-    <Footer />
-  </div>
+<BaseLayout title="Page introuvable | Nafuu" description="Cette page n'existe pas ou a été déplacée." bodyClass="bg-paper text-ink" hideScrollTop noindex>
+  <Navbar />
+  <main>
+    <section class="relative flex min-h-[max(100svh,44rem)] flex-col overflow-hidden bg-night pt-28 text-paper lg:pt-36">
+      <div class="relative z-10 mx-auto max-w-6xl px-5 text-center sm:px-8">
+        <h1 class="font-display text-[clamp(3.25rem,10vw,9.5rem)] leading-[0.95] font-bold tracking-[-0.03em]">Mauvaise adresse.</h1>
+        <p class="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-night-soft lg:text-xl">
+          Cette page n'existe pas ou a été déplacée. Vous cherchez votre espace partenaire ? Il se trouve désormais sur{" "}
+          <a class="font-semibold text-paper underline decoration-brand decoration-2 underline-offset-4" href={LINKS.restaurantLogin}>app.nafuudelivery.com</a>.
+        </p>
+        <CtaLink href="/" variant="paper" class="mt-7">Retour à l'accueil</CtaLink>
+      </div>
+      <div class="relative mt-auto h-[42svh] min-h-72 lg:h-[46svh]"><Town night riderX={560} class="absolute inset-0 h-full w-full" /></div>
+    </section>
+  </main>
+  <Footer />
 </BaseLayout>
