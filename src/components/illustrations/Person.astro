@@ -1,0 +1,51 @@
+---
+import Bag from "./Bag.astro";
+
+/** Head-and-shoulders character. Origin: centre of the shoulders' base; about 260 tall, body runs 130 below. */
+interface Props {
+  skin?: string;
+  shirt?: string;
+  hair?: "wrap" | "crop" | "puffs" | "braids" | "helmet";
+  accent?: string;
+  beard?: boolean;
+  prop?: "apron" | "headset" | "bag" | "phone";
+}
+const { skin = "#6b3e26", shirt = "#fff3dc", hair = "crop", accent = "#232b63", beard = false, prop } = Astro.props;
+const dark = "#1d1916";
+const dots = [[-20, 66], [4, 58], [26, 70], [-30, 88], [-4, 80], [18, 88]];
+---
+
+<g transform="translate(0 -304)">
+  {hair === "braids" && <path d="M-32 96 C-50 130 -44 170 -50 208 M32 96 C50 130 44 170 50 208" stroke={dark} stroke-width="20" stroke-linecap="round" fill="none" />}
+  {hair === "puffs" && <><circle cx="-36" cy="70" r="24" fill={dark} /><circle cx="36" cy="70" r="24" fill={dark} /></>}
+  {hair === "wrap" && <><circle cx="38" cy="50" r="17" fill={accent} /><circle cx="56" cy="66" r="12" fill={accent} /></>}
+  <rect x="-15" y="140" width="30" height="46" fill={skin} /><path d="M-15 156 C-4 168 8 166 15 156 V172 H-15 Z" fill="#000" opacity="0.18" />
+  <path d="M-88 440 V262 C-88 206 -58 178 0 178 C58 178 88 206 88 262 V440 Z" fill={shirt} />
+  <path d="M-24 178 C-16 200 16 200 24 178 Z" fill={skin} />
+  {prop === "apron" && <path d="M-50 440 V226 H50 V440 Z M-50 228 L-36 184 H-27 L-41 228 Z M50 228 L36 184 H27 L41 228 Z" fill="#e95f1a" />}
+  <ellipse cx="0" cy="116" rx="37" ry="43" fill={skin} />
+  {beard && <path d="M-36 116 C-36 176 36 176 36 116 C28 134 18 126 0 126 C-18 126 -28 134 -36 116 Z" fill={dark} />}
+  {(hair === "crop" || hair === "puffs" || hair === "braids") && <path d="M-39 114 C-47 54 47 54 39 114 C35 92 26 84 0 84 C-26 84 -35 92 -39 114 Z" fill={dark} />}
+  {hair === "wrap" && <><path d="M-44 108 C-56 34 56 34 44 108 C22 84 -22 84 -44 108 Z" fill={accent} />{dots.map(([x, y]) => <circle cx={x} cy={y} r="5" fill="#ffc83d" />)}</>}
+  {hair === "helmet" && <><path d="M-48 124 C-58 34 58 34 48 124 L36 126 C38 94 -38 94 -36 126 Z" fill="#e95f1a" /><path d="M-42 92 C-24 78 24 78 42 92 V102 C24 90 -24 90 -42 102 Z" fill={dark} /><path d="M-38 124 C-36 168 36 168 38 124" stroke={dark} stroke-width="5" fill="none" /></>}
+  <circle cx="-14" cy="116" r="4" fill={dark} /><circle cx="14" cy="116" r="4" fill={dark} />
+  <path d="M-15 134 C-8 147 8 147 15 134 Z" fill="#fff" />
+  {(hair === "wrap" || hair === "braids") && <><circle cx="-38" cy="132" r="6" fill="#ffc83d" /><circle cx="38" cy="132" r="6" fill="#ffc83d" /></>}
+  {
+    prop === "headset" && (
+      <>
+        <path d="M-41 116 C-50 42 50 42 41 116" stroke="#e95f1a" stroke-width="9" fill="none" /><rect x="-50" y="102" width="17" height="32" rx="8" fill="#e95f1a" /><rect x="33" y="102" width="17" height="32" rx="8" fill="#e95f1a" />
+        <path d="M-42 132 C-42 158 -26 160 -14 156" stroke="#e95f1a" stroke-width="5" fill="none" stroke-linecap="round" /><circle cx="-13" cy="156" r="5" fill="#e95f1a" />
+      </>
+    )
+  }
+  {
+    prop === "phone" && (
+      <>
+        <path d="M74 262 L82 330 L44 288" stroke={shirt} stroke-width="34" stroke-linecap="round" stroke-linejoin="round" fill="none" /><path d="M60 304 L36 268" stroke={skin} stroke-width="21" stroke-linecap="round" />
+        <rect x="8" y="214" width="42" height="72" rx="8" fill={dark} transform="rotate(-10 29 250)" /><rect x="13" y="221" width="32" height="56" rx="4" fill="#e95f1a" transform="rotate(-10 29 250)" /><circle cx="42" cy="268" r="10" fill={skin} />
+      </>
+    )
+  }
+  {prop === "bag" && <><g transform="translate(6 366) scale(1.05)"><Bag /></g><path d="M-74 262 L-78 336 L-38 336 M74 262 L82 336 L48 336" stroke={shirt} stroke-width="32" stroke-linecap="round" stroke-linejoin="round" fill="none" /><circle cx="-36" cy="336" r="14" fill={skin} /><circle cx="48" cy="336" r="14" fill={skin} /></>}
+</g>

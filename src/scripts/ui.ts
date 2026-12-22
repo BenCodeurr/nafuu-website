@@ -26,14 +26,3 @@ if (!("IntersectionObserver" in window)) {
   );
   targets.forEach((el) => observer.observe(el));
 }
-
-/** Elements with `data-scroll-state` get data-scrolled="true" once the page is scrolled past 50px. */
-const scrollStateEls = document.querySelectorAll<HTMLElement>("[data-scroll-state]");
-if (scrollStateEls.length) {
-  const update = () => {
-    const scrolled = String(window.scrollY > 50);
-    scrollStateEls.forEach((el) => (el.dataset.scrolled = scrolled));
-  };
-  window.addEventListener("scroll", update, { passive: true });
-  update();
-}

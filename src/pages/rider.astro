@@ -1,57 +1,24 @@
 ---
-import { Image } from "astro:assets";
-import { Icon } from "astro-icon/components";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Navbar from "../components/layout/Navbar.astro";
 import Footer from "../components/layout/Footer.astro";
-import { LINKS } from "../data/site";
-import deliveryRider from "../assets/images/delivery_rider.png";
-import newOrder from "../assets/images/new-order.avif";
-import resto from "../assets/images/resto.avif";
+import Bag from "../components/illustrations/Bag.astro";
+import Plate from "../components/illustrations/Plate.astro";
+import Road from "../components/illustrations/Road.astro";
+import Town from "../components/illustrations/Town.astro";
+import FaqSection from "../components/sections/FaqSection.astro";
+import CtaLink from "../components/ui/CtaLink.astro";
+import { CONTACT, LINKS } from "../data/site";
 
-const benefits = [
-  {
-    icon: "fa6-solid:clock",
-    title: "Liberté totale",
-    desc: "Soyez votre propre patron. Choisissez vos horaires, vos zones de livraison et roulez quand vous le souhaitez. Pas de contrainte de temps.",
-  },
-  {
-    icon: "fa6-solid:money-bill-trend-up",
-    title: "Revenus élevés",
-    desc: "Gagnez des revenus compétitifs basés sur vos efforts. Des bonus de performance et des paiements hebdomadaires garantis.",
-  },
-  {
-    icon: "fa6-solid:heart-pulse",
-    title: "Plus d’opportunités",
-    desc: "Accédez à de nombreuses commandes dans la ville.",
-  },
-];
-
-const requirements = [
-  {
-    icon: "fa6-solid:id-card",
-    title: "Identité",
-    desc: "Une pièce d'identité valide (carte d'électeur, passeport ou permis) est requise. Vous devez avoir au moins 18 ans.",
-    hover: "group-hover:rotate-6",
-  },
-  {
-    icon: "fa6-solid:mobile-screen",
-    title: "Smartphone",
-    desc: "Un téléphone (Android ou iOS) avec une connexion internet active pour recevoir les commandes en temps réel.",
-    hover: "group-hover:-rotate-6",
-  },
-  {
-    icon: "fa6-solid:motorcycle",
-    title: "Transport",
-    desc: "Vous devez posséder une Moto ou un Scooter en bon état de fonctionnement pour assurer des livraisons rapides.",
-    hover: "group-hover:scale-110",
-  },
-];
+const days = ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"];
+const preselected = ["Mar", "Ven", "Sam"];
+const earnings = ["Un gain par course", "Des bonus de distance et de temps", "Mobile Money ou compte bancaire", "Tout l'historique dans l'application"];
 
 const faqs = [
   {
     question: "Quelles sont les conditions pour devenir livreur ?",
     answer:
-      "Pour rejoindre Nafuu, vous devez avoir au moins 18 ans, posséder un smartphone (Android ou iOS) et disposer d'un moyen de transport (vélo, moto ou scooter) en bon état. Une pièce d'identité valide est également requise pour la vérification de votre compte.",
+      "Vous devez avoir au moins 18 ans, posséder un smartphone (Android ou iOS) et disposer d'une moto ou d'un scooter en bon état. Une pièce d'identité valide est également requise pour la vérification de votre compte.",
   },
   {
     question: "Comment et quand suis-je payé ?",
@@ -59,19 +26,18 @@ const faqs = [
       "Vos revenus sont calculés par course et incluent des bonus de distance et de temps. Les paiements sont effectués chaque semaine, directement sur votre compte bancaire ou via Mobile Money (M-Pesa, Orange Money, Airtel Money). Vous avez un accès complet à l'historique de vos gains dans l'application.",
   },
   {
-    question: "Combien de temps prend le processus d'inscription ?",
+    question: "Combien de temps prend l'inscription ?",
     answer:
       "L'inscription initiale ne prend que 5 minutes. Une fois votre dossier complet soumis, notre équipe effectue une vérification sous 48 heures. Dès validation, vous recevrez une invitation pour une courte session d'information en ligne ou en présentiel avant de pouvoir effectuer votre première livraison.",
   },
   {
     question: "Puis-je choisir mes propres horaires ?",
     answer:
-      "Absolument ! C'est l'un des plus grands avantages de Nafuu. Vous êtes totalement libre de choisir quand vous travaillez. Il n'y a pas d'heures minimums obligatoires. Vous vous connectez quand vous voulez, et vous vous déconnectez quand vous avez terminé.",
+      "Oui. Il n'y a pas d'heures minimums obligatoires. Vous vous connectez quand vous voulez, et vous vous déconnectez quand vous avez terminé.",
   },
   {
-    question: "Que se passe-t-il si j'ai un problème pendant une livraison ?",
-    answer:
-      "Notre équipe de support dédiée aux partenaires est disponible 24h/24 et 7j/7 directement via le chat de l'application. Que ce soit pour un problème d'itinéraire, une difficulté au restaurant ou une question avec un client, nous sommes là pour vous aider en temps réel.",
+    question: "Et si j'ai un problème pendant une livraison ?",
+    answer: `Contactez notre équipe depuis le chat de l'application ou sur WhatsApp au ${CONTACT.whatsapp.display}. Nos horaires : ${CONTACT.hours}.`,
   },
 ];
 
@@ -85,325 +51,188 @@ const faqJsonLd = {
   })),
 };
 
-// Phone frames light up orange as the reader scrolls through "Comment ça marche" (see script below).
-const phoneFrame =
-  "w-[220px] mx-auto bg-slate-800 rounded-[3rem] p-3 shadow-2xl border-4 aspect-[9/18.5] relative overflow-hidden transition-all duration-700 border-slate-700 data-[active=true]:border-orange-500";
+const h2 = "font-display text-[clamp(2.75rem,7vw,6.5rem)] leading-[0.98] font-bold tracking-[-0.03em] text-balance";
+const panel = "stack-panel grid overflow-hidden rounded-[2rem] lg:grid-cols-2";
+const copy = "flex flex-col justify-center p-8 sm:p-12 lg:p-16";
+const panelTitle = "font-display text-[clamp(2.75rem,6vw,5.5rem)] leading-[0.98] font-bold tracking-[-0.025em]";
+const body = "mt-5 max-w-sm text-lg leading-relaxed lg:text-xl";
+const scene = "h-full min-h-72 w-full";
 ---
 
 <BaseLayout
-  title="Devenir livreur Nafuu à Bunia | Gagnez de l'argent en livrant"
-  description="Devenez livreur partenaire Nafuu à Bunia : horaires libres, paiements hebdomadaires par Mobile Money et support dédié. Inscription en 5 minutes."
+  title="Devenir livreur Nafuu | Gagnez de l'argent en livrant"
+  description="Devenez livreur partenaire Nafuu : horaires libres et paiements chaque semaine par Mobile Money. Inscription en 5 minutes."
   jsonLd={[faqJsonLd]}
-  bodyClass="bg-white text-slate-900"
+  bodyClass="bg-paper text-ink"
+  hideScrollTop
 >
-  <div class="min-h-screen flex flex-col">
-    <div class="grow bg-white">
-      <!-- Rider navbar -->
-      <nav
-        data-scroll-state
-        class="fixed top-4 left-4 right-4 z-50 flex items-center px-4 sm:px-6 md:px-12 transition-all duration-500 rounded-2xl bg-transparent py-6 md:py-8 data-[scrolled=true]:bg-white/80 data-[scrolled=true]:backdrop-blur-lg data-[scrolled=true]:shadow-lg data-[scrolled=true]:border data-[scrolled=true]:border-slate-200/50 data-[scrolled=true]:py-3"
-        aria-label="Navigation livreurs"
-      >
-        <div class="flex-1 flex justify-start">
-          <a href="/" class="flex items-center group" aria-label="Nafuu, accueil">
-            <img src="/images/logo_nafuu_black.png" alt="Nafuu Logo" width="813" height="378" class="h-6 w-auto group-hover:scale-105 transition-transform" />
-            <span class="text-orange-600 font-medium text-lg ml-3 transition-colors duration-500">Livreurs</span>
-          </a>
+  <Navbar cta={{ href: LINKS.riderSignup, label: "Devenir livreur" }} />
+  <main>
+    <section class="relative flex min-h-[max(100svh,44rem)] flex-col overflow-hidden bg-sky pt-28 lg:pt-32">
+      <div class="relative z-10 mx-auto max-w-7xl px-5 text-center sm:px-8">
+        <h1 class="font-display text-[clamp(3.25rem,9vw,8.5rem)] leading-[0.95] font-bold tracking-[-0.03em]">
+          Votre moto,<br />vos horaires.
+        </h1>
+        <p class="mx-auto mt-6 max-w-lg text-lg leading-snug font-medium text-balance lg:text-xl">
+          Livrez des repas près de chez vous et recevez vos gains chaque semaine.
+        </p>
+        <CtaLink href={LINKS.riderSignup} class="mt-7">Devenir livreur</CtaLink>
+      </div>
+      <div class="relative mt-auto h-[40svh] min-h-64 lg:h-[39svh]">
+        <Road class="absolute inset-0 h-full w-full" />
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-[88rem] px-5 pt-24 sm:px-8 lg:pt-36">
+      <div class="grid gap-8 lg:grid-cols-[1.6fr_1fr] lg:items-end">
+        <h2 class={h2}>La semaine qui vous arrange.</h2>
+        <p class="max-w-md text-lg leading-relaxed text-ink-soft lg:text-xl">
+          Aucune heure minimum. Vous vous connectez quand vous voulez rouler, vous vous déconnectez quand vous avez fini.
+        </p>
+      </div>
+      <!-- A playful planner: tap the days you would ride. Pure CSS, nothing is sent. -->
+      <fieldset class="week mt-12 lg:mt-16">
+        <legend class="sr-only">Essayez : choisissez les jours où vous rouleriez</legend>
+        <div class="grid grid-cols-4 gap-2 sm:grid-cols-7 sm:gap-3 lg:gap-4">
+          {
+            days.map((day) => (
+              <label class="day relative flex aspect-3/4 cursor-pointer flex-col justify-between rounded-2xl bg-sand p-3 font-display text-2xl font-bold transition-colors duration-200 select-none hover:bg-line has-checked:bg-brand has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-night sm:p-4 lg:rounded-3xl lg:p-6 lg:text-4xl">
+                <input type="checkbox" checked={preselected.includes(day)} class="absolute inset-0 cursor-pointer opacity-0" />
+                {day}
+                <svg viewBox="34 -186 62 52" class="helmet w-full" aria-hidden="true" focusable="false">
+                  <path d="M38 -148 C34 -186 86 -190 88 -160 L62 -158 L60 -138 H46 C41 -138 39 -142 38 -148 Z" fill="#fbfaf8" />
+                  <path d="M62 -160 L90 -162 C92 -156 88 -152 82 -152 H62 Z" fill="#1d1916" />
+                </svg>
+              </label>
+            ))
+          }
         </div>
-        <div class="flex-1 flex justify-end">
-          <a href={LINKS.riderSignup} class="px-6 py-3 rounded-md font-bold shadow-lg transition-all active:scale-95 bg-orange-600 text-white hover:bg-orange-700 text-sm">
-            Devenir Livreur
-          </a>
-        </div>
-      </nav>
+        <p class="total mt-6 font-display text-xl font-bold lg:text-3xl" aria-hidden="true">Jours de route cette semaine</p>
+      </fieldset>
+    </section>
 
-      <main>
-        <!-- Hero -->
-        <section class="relative min-h-[90vh] flex items-center pt-32 overflow-hidden" data-reveal-group>
-          <div class="absolute top-0 right-0 w-1/3 h-full bg-orange-50 -z-10 rounded-bl-[200px] hidden lg:block"></div>
-          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-16 items-center">
-            <div data-reveal="up">
-              <h1 class="text-5xl md:text-7xl font-black text-slate-900 leading-[0.95] mb-8">
-                Livrez des repas.<br /> Gagnez de l’argent.
-              </h1>
-              <p class="text-[16px] text-slate-600 mb-10 leading-relaxed max-w-xl">
-                Devenez livreur et gagnez de vrais revenus chaque jour. Inscrivez-vous facilement et commencez à livrer rapidement avec un support dédié.
-              </p>
-              <div class="flex flex-col sm:flex-row gap-4">
-                <a href={LINKS.riderSignup} class="bg-orange-600 text-white px-8 py-4 rounded-md text-sm font-black shadow-xl hover:bg-orange-700 hover:scale-105 transition-all text-center">
-                  Devenir Livreur
-                </a>
-              </div>
-            </div>
-            <div class="relative delay-300" data-reveal="zoom">
-              <div class="relative z-10 rounded-[40px] overflow-hidden shadow-2xl border-[12px] border-white -rotate-3 group hover:rotate-0 transition-transform duration-700">
-                <Image
-                  src={deliveryRider}
-                  alt="Livreur Nafuu en action"
-                  width={1200}
-                  widths={[600, 1200]}
-                  sizes="(min-width: 1024px) 600px, 100vw"
-                  loading="eager"
-                  fetchpriority="high"
-                  class="w-full h-full object-cover aspect-[4/5]"
-                />
-              </div>
-              <div class="absolute -bottom-10 -right-2 sm:-right-10 bg-white p-6 rounded-md shadow-2xl border border-slate-100 z-20 animate-bounce">
-                <div class="flex items-center gap-4">
-                  <div class="w-12 h-12 bg-orange-100 rounded-md flex items-center justify-center text-orange-600">
-                    <Icon name="fa6-solid:hand-holding-dollar" />
-                  </div>
-                  <div>
-                    <p class="text-xs text-slate-500 font-bold uppercase tracking-tighter">Revenus</p>
-                    <p class="text-lg font-black text-slate-900">Paiement Hebdo</p>
-                  </div>
-                </div>
-              </div>
+    <section class="px-3 py-24 sm:px-6 lg:py-36">
+      <h2 class={`mx-auto max-w-5xl px-3 text-center ${h2}`}>Une livraison, du début à la fin.</h2>
+      <ol class="mx-auto mt-14 grid max-w-[88rem] gap-4 lg:mt-20 lg:gap-6">
+        <li class={`${panel} bg-sun`}>
+          <div class={copy}>
+            <h3 class={panelTitle}>Acceptez.</h3>
+            <p class={body}>Dès que vous êtes en ligne, nous vous proposons des commandes. Un simple clic pour accepter.</p>
+          </div>
+          <div class="flex items-end justify-center overflow-hidden px-8" aria-hidden="true">
+            <div class="flex h-80 w-full max-w-[22rem] flex-col justify-end gap-4 rounded-t-[2.75rem] border-10 border-b-0 border-ink bg-white p-5 lg:h-[82%]">
+              <Plate dish="fufu" class="mx-auto min-h-0 w-full max-w-56 shrink" />
+              <p class="text-center font-display text-2xl font-bold">Nouvelle commande</p>
+              <p class="rounded-2xl bg-brand py-4 text-center text-xl font-bold text-white">Accepter</p>
             </div>
           </div>
-        </section>
-
-        <!-- Benefits -->
-        <section class="py-32 bg-slate-50 relative overflow-hidden">
-          <div class="max-w-7xl mx-auto px-6 relative z-10">
-            <div class="text-center mb-20">
-              <h2 class="text-4xl md:text-5xl font-black text-slate-900 mb-6">Pourquoi choisir de rouler avec Nafuu ?</h2>
-              <div class="w-24 h-1.5 bg-orange-600 mx-auto rounded-full"></div>
-            </div>
-
-            <div class="grid md:grid-cols-3 gap-8">
-              {
-                benefits.map((benefit) => (
-                  <div class="group bg-white p-12 rounded-[48px] border border-slate-200 shadow-sm hover:shadow-2xl hover:border-orange-500/30 transition-all duration-500 hover:-translate-y-2 flex flex-col items-center text-center">
-                    <div class="w-20 h-20 bg-slate-900 rounded-3xl flex items-center justify-center text-white text-3xl mb-10 group-hover:bg-orange-600 group-hover:rotate-12 group-hover:scale-110 transition-all duration-500 shadow-xl shadow-slate-900/10 group-hover:shadow-orange-600/20">
-                      <Icon name={benefit.icon} />
-                    </div>
-                    <h3 class="text-2xl font-black text-slate-900 mb-6 uppercase tracking-tight group-hover:text-orange-600 transition-colors">{benefit.title}</h3>
-                    <p class="text-slate-500 leading-relaxed font-medium">{benefit.desc}</p>
-                  </div>
-                ))
-              }
-            </div>
+        </li>
+        <li class={`${panel} bg-clay`}>
+          <div class={copy}>
+            <h3 class={panelTitle}>Récupérez.</h3>
+            <p class={body}>Suivez l'itinéraire vers le restaurant et présentez votre écran pour recevoir la commande.</p>
           </div>
-        </section>
-
-        <!-- How it works -->
-        <section id="how-it-works" class="py-32 bg-slate-900 text-white relative overflow-hidden">
-          <div class="max-w-7xl mx-auto px-6">
-            <div class="mb-20 text-center">
-              <h2 class="text-5xl md:text-6xl font-black mb-6">Comment ça marche</h2>
-              <p class="text-xl text-slate-400 max-w-2xl mx-auto">
-                Une fois que vous avez rejoint Nafuu, voici le processus fluide de chaque livraison.
-              </p>
-            </div>
-
-            <div class="grid lg:grid-cols-3 gap-20 items-start">
-              <!-- Step 1 -->
-              <div class="space-y-10 flex flex-col items-center text-center" data-reveal="up">
-                <div class="relative group">
-                  <div class={phoneFrame} data-step-threshold="15">
-                    <div class="bg-[#f0f0f0] w-full h-full rounded-[2.2rem] overflow-hidden relative">
-                      <div class="absolute inset-0">
-                        <Image src={newOrder} alt="" width={440} class="w-full h-full object-cover" />
-                      </div>
-                      <div class="absolute bottom-6 left-4 right-4 bg-white p-4 rounded-md shadow-lg">
-                        <div class="flex items-center gap-3 mb-3">
-                          <div class="w-8 h-8 bg-orange-100 rounded-md flex items-center justify-center">
-                            <Icon name="fa6-solid:utensils" class="text-orange-600 text-xs" />
-                          </div>
-                          <div class="text-left">
-                            <p class="text-[10px] font-bold text-slate-900">Nouvelle commande</p>
-                            <p class="text-[8px] text-slate-500">Restaurant Nafuu</p>
-                          </div>
-                        </div>
-                        <div class="w-full h-8 bg-teal-500 rounded-md flex items-center justify-center">
-                          <Icon name="fa6-solid:check" class="text-white text-xs" />
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="max-w-xs space-y-4">
-                  <div class="w-12 h-12 rounded-xl bg-orange-600 text-white flex items-center justify-center font-black text-xl mx-auto shadow-lg">1</div>
-                  <h3 class="text-2xl font-black">Acceptez et c'est parti</h3>
-                  <p class="text-slate-400 leading-relaxed">
-                    Dès que vous êtes en ligne, nous vous proposons des commandes. Un simple clic pour accepter et lancer la mission.
-                  </p>
-                </div>
-              </div>
-
-              <!-- Step 2 -->
-              <div class="space-y-10 flex flex-col items-center text-center" data-reveal="up">
-                <div class="relative group">
-                  <div class={phoneFrame} data-step-threshold="50">
-                    <div class="bg-[#f0f0f0] w-full h-full rounded-[2.2rem] overflow-hidden relative">
-                      <div class="absolute inset-0">
-                        <Image src={resto} alt="" width={440} class="w-full h-full object-cover" />
-                      </div>
-                      <div class="absolute bottom-6 left-4 right-4 bg-white p-4 rounded-md shadow-lg">
-                        <p class="text-[10px] font-bold text-slate-900 mb-1 text-left">Point de retrait</p>
-                        <p class="text-[8px] text-slate-500 mb-3 text-left">Récupération en cours...</p>
-                        <div class="w-full h-8 bg-teal-500 rounded-md flex items-center justify-center">
-                          <Icon name="fa6-solid:check" class="text-white text-xs" />
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="max-w-xs space-y-4">
-                  <div class="w-12 h-12 rounded-xl bg-orange-600 text-white flex items-center justify-center font-black text-xl mx-auto shadow-lg">2</div>
-                  <h3 class="text-2xl font-black">Récupérez la commande</h3>
-                  <p class="text-slate-400 leading-relaxed">
-                    Suivez l'itinéraire vers le restaurant. Présentez votre écran au personnel pour recevoir le colis prêt à être livré.
-                  </p>
-                </div>
-              </div>
-
-              <!-- Step 3 -->
-              <div class="space-y-10 flex flex-col items-center text-center" data-reveal="up">
-                <div class="relative group">
-                  <div class={phoneFrame} data-step-threshold="85">
-                    <div class="bg-white w-full h-full rounded-[2.2rem] overflow-hidden relative p-6">
-                      <div class="flex items-center justify-between mb-8">
-                        <Icon name="fa6-solid:bars" class="text-slate-300 text-xs" />
-                        <span class="text-[10px] font-bold text-slate-700">Livraison confirmee</span>
-                        <Icon name="fa6-solid:check" class="text-teal-500 text-xs" />
-                      </div>
-                      <div class="space-y-4">
-                        <div class="w-16 h-16 bg-green-50 rounded-full flex items-center justify-center mx-auto text-green-600 text-2xl">
-                          <Icon name="fa6-solid:face-smile" />
-                        </div>
-                        <p class="text-[10px] font-black text-slate-900 uppercase">Livraison Terminée</p>
-                        <p class="text-[14px] font-bold text-orange-600">Livraison finalisee</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="max-w-xs space-y-4">
-                  <div class="w-12 h-12 rounded-xl bg-orange-600 text-white flex items-center justify-center font-black text-xl mx-auto shadow-lg">3</div>
-                  <h3 class="text-2xl font-black">Livrez et souriez</h3>
-                  <p class="text-slate-400 leading-relaxed">
-                    L'application vous guide vers le client. Validez la livraison et votre gain s'ajoute immédiatement à votre portefeuille.
-                  </p>
-                </div>
-              </div>
-            </div>
+          <svg viewBox="0 0 640 560" preserveAspectRatio="xMidYMax slice" class={scene} aria-hidden="true" focusable="false">
+            {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <path d={`M${i * 80} 0 h80 v64 a40 40 0 0 1 -80 0 Z`} fill={i % 2 ? "#d63a1e" : "#fbfaf8"} />)}
+            <rect x="0" y="430" width="640" height="26" fill="#e0a56a" /><rect x="0" y="456" width="640" height="110" fill="#b0431d" />
+            <g transform="translate(320 432) scale(2.3)"><Bag /></g>
+          </svg>
+        </li>
+        <li class={`${panel} bg-night text-paper`}>
+          <div class={copy}>
+            <h3 class={panelTitle}>Livrez.</h3>
+            <p class={`${body} text-night-soft`}>L'application vous guide vers le client. Validez la livraison et votre gain s'ajoute à votre portefeuille.</p>
           </div>
-        </section>
+          <svg viewBox="0 0 640 560" preserveAspectRatio="xMidYMax slice" class={scene} aria-hidden="true" focusable="false">
+            <circle cx="520" cy="110" r="46" fill="#fbf3d6" />
+            {[[90, 80], [190, 150], [410, 60], [590, 220], [60, 230]].map(([cx, cy]) => <circle cx={cx} cy={cy} r="4" fill="#fbfaf8" />)}
+            <path d="M70 250 L320 96 L570 250 Z" fill="#b0431d" /><rect x="110" y="246" width="420" height="250" fill="#7d77a0" />
+            <rect x="160" y="300" width="110" height="96" fill="#ffc83d" /><path d="M215 300 V396 M160 348 H270" stroke="#4a3f66" stroke-width="8" />
+            <rect x="350" y="292" width="116" height="204" fill="#ffc83d" /><path d="M350 292 L306 316 V516 L350 496 Z" fill="#e95f1a" />
+            <rect x="0" y="494" width="640" height="70" fill="#17303a" /><path d="M350 496 H466 L520 564 H330 Z" fill="#ffc83d" opacity="0.35" />
+            <g transform="translate(424 500) scale(1.05)"><Bag /></g>
+          </svg>
+        </li>
+      </ol>
+    </section>
 
-        <!-- Requirements -->
-        <section class="py-32 bg-slate-50">
-          <div class="max-w-7xl mx-auto px-6">
-            <div class="text-center mb-20">
-              <h2 class="text-4xl md:text-5xl font-black text-slate-900 mb-6">Conditions d'adhésion</h2>
-              <p class="text-slate-600 text-xl max-w-2xl mx-auto">Rejoindre la flotte est simple. Voici ce que nous demandons.</p>
-            </div>
+    <section class="bg-brand text-white">
+      <div class="mx-auto grid max-w-[88rem] gap-12 px-5 py-24 sm:px-8 lg:grid-cols-[1fr_1fr] lg:items-center lg:gap-16 lg:py-32">
+        <h2 class={h2}>Payé chaque semaine.</h2>
+        <ul class="grid gap-3">
+          {earnings.map((item, i) => <li class:list={["rounded-2xl bg-paper px-6 py-5 font-display text-ink text-2xl leading-tight font-bold lg:text-3xl", i % 2 ? "lg:ml-10" : "lg:mr-10"]}>{item}</li>)}
+        </ul>
+      </div>
+    </section>
 
-            <div class="grid md:grid-cols-3 gap-6">
-              {
-                requirements.map((req) => (
-                  <div class="bg-white p-12 rounded-[50px] border border-slate-200 shadow-sm transition-all duration-300 hover:shadow-xl hover:-translate-y-2 group text-center flex flex-col items-center">
-                    <div class={`w-20 h-20 bg-orange-600 rounded-3xl flex items-center justify-center text-white text-3xl mb-10 shadow-lg transition-transform ${req.hover}`}>
-                      <Icon name={req.icon} />
-                    </div>
-                    <h3 class="text-2xl font-black text-slate-900 mb-6 uppercase tracking-tight">{req.title}</h3>
-                    <p class="text-slate-600 leading-relaxed font-medium">{req.desc}</p>
-                  </div>
-                ))
-              }
-            </div>
-          </div>
-        </section>
+    <section class="mx-auto max-w-[88rem] px-5 py-24 sm:px-8 lg:py-36">
+      <h2 class={h2}>Il vous faut</h2>
+      <ul class="mt-12 grid gap-12 md:grid-cols-3 md:gap-8 lg:mt-16">
+        <li>
+          <svg viewBox="0 0 400 280" class="w-full" aria-hidden="true" focusable="false">
+            <rect width="400" height="280" rx="32" fill="#8fc7ee" />
+            <g transform="rotate(-7 200 140)"><rect x="76" y="62" width="248" height="156" rx="16" fill="#fbfaf8" /><path d="M76 78 a16 16 0 0 1 16 -16 H308 a16 16 0 0 1 16 16 V92 H76 Z" fill="#232b63" />
+              <rect x="98" y="110" width="76" height="88" rx="8" fill="#ffc83d" /><circle cx="136" cy="142" r="18" fill="#6b3e26" /><path d="M106 198 C106 170 166 170 166 198 Z" fill="#d63a1e" />
+              <path d="M194 124 H298 M194 150 H274 M194 176 H290" stroke="#ddd6cd" stroke-width="12" stroke-linecap="round" /></g>
+          </svg>
+          <h3 class="mt-6 font-display text-3xl font-bold lg:text-4xl">Une pièce d'identité</h3>
+          <p class="mt-2 max-w-xs text-lg leading-relaxed text-ink-soft">Carte d'électeur, passeport ou permis en cours de validité. Vous avez au moins 18 ans.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 400 280" class="w-full" aria-hidden="true" focusable="false">
+            <rect width="400" height="280" rx="32" fill="#ffb59a" />
+            <g transform="rotate(8 200 140)"><rect x="138" y="26" width="124" height="228" rx="24" fill="#1d1916" /><rect x="148" y="38" width="104" height="204" rx="14" fill="#fbfaf8" />
+              <path d="M148 110 L252 82 M190 38 L214 242 M148 190 L252 168" stroke="#ddd6cd" stroke-width="12" /><path d="M170 208 L206 180 L198 98" stroke="#e95f1a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+              <path d="M198 104 C178 80 178 58 198 56 C218 58 218 80 198 104 Z" fill="#232b63" /><circle cx="198" cy="75" r="7" fill="#fbfaf8" /></g>
+          </svg>
+          <h3 class="mt-6 font-display text-3xl font-bold lg:text-4xl">Un smartphone</h3>
+          <p class="mt-2 max-w-xs text-lg leading-relaxed text-ink-soft">Android ou iOS, avec une connexion internet active pour recevoir les commandes.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 400 280" class="w-full" aria-hidden="true" focusable="false">
+            <rect width="400" height="280" rx="32" fill="#ffc83d" />
+            <path d="M96 176 C84 60 300 36 318 150 L222 158 L214 214 H140 C112 214 98 200 96 176 Z" fill="#e95f1a" />
+            <path d="M126 128 C146 88 194 72 240 80" stroke="#f59a63" stroke-width="16" stroke-linecap="round" fill="none" />
+            <path d="M222 146 L326 134 C338 154 324 178 300 178 H220 Z" fill="#1d1916" /><path d="M240 160 L300 152" stroke="#5c534c" stroke-width="7" stroke-linecap="round" />
+            <path d="M150 214 C166 236 214 236 226 200" stroke="#1d1916" stroke-width="10" stroke-linecap="round" fill="none" />
+          </svg>
+          <h3 class="mt-6 font-display text-3xl font-bold lg:text-4xl">Une moto ou un scooter</h3>
+          <p class="mt-2 max-w-xs text-lg leading-relaxed text-ink-soft">En bon état de fonctionnement, pour livrer rapidement.</p>
+        </li>
+      </ul>
+    </section>
 
-        <!-- FAQ -->
-        <section id="faq-section" class="py-32 bg-white scroll-mt-24">
-          <div class="max-w-4xl mx-auto px-6">
-            <div class="text-center mb-20">
-              <h2 class="text-4xl md:text-5xl font-black text-slate-900 mb-6">Questions fréquentes</h2>
-              <p class="text-slate-600 text-[16px]">Tout ce que vous devez savoir pour démarrer sereinement.</p>
-            </div>
-            <div class="bg-slate-50 rounded-[40px] p-8 md:p-12 shadow-sm border border-slate-100">
-              {
-                faqs.map((faq) => (
-                  <details class="faq group border-b border-slate-200 last:border-0">
-                    <summary class="w-full py-7 flex items-center justify-between gap-4 text-left cursor-pointer list-none outline-none focus-visible:text-orange-600 [&::-webkit-details-marker]:hidden">
-                      <span class="text-xl font-bold transition-all duration-300 text-slate-900 group-hover:text-orange-500 group-open:text-orange-600 group-open:translate-x-1">
-                        {faq.question}
-                      </span>
-                      <span class="shrink-0 w-10 h-10 rounded-md border-2 border-slate-200 flex items-center justify-center transition-all duration-500 text-slate-400 group-hover:border-orange-200 group-hover:text-orange-400 group-open:bg-orange-600 group-open:border-orange-600 group-open:text-white group-open:rotate-180 group-open:shadow-lg">
-                        <Icon name="fa6-solid:chevron-down" class="text-xs" />
-                      </span>
-                    </summary>
-                    <div class="faq-answer">
-                      <p class="text-slate-600 leading-relaxed text-lg pb-8">{faq.answer}</p>
-                    </div>
-                  </details>
-                ))
-              }
-            </div>
-          </div>
-        </section>
+    <FaqSection faqs={faqs} formal />
 
-        <!-- Final CTA -->
-        <section class="py-24 bg-orange-600 relative overflow-hidden">
-          <div class="absolute inset-0 opacity-10">
-            <div class="absolute top-0 left-0 w-96 h-96 border-[40px] border-white rounded-md -translate-x-1/2 -translate-y-1/2"></div>
-            <div class="absolute bottom-0 right-0 w-96 h-96 border-[40px] border-white rounded-md translate-x-1/2 translate-y-1/2"></div>
-          </div>
-          <div class="max-w-5xl mx-auto px-6 text-center relative z-10">
-            <h2 class="text-4xl md:text-6xl font-black text-white mb-10 leading-tight">
-              N'attendez plus, <br /> commencez à gagner dès aujourd'hui
-            </h2>
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-6">
-              <a href={LINKS.riderSignup} class="w-full sm:w-auto bg-white text-orange-600 px-12 py-5 rounded-md text-xl font-black shadow-[0_20px_50px_rgba(0,0,0,0.3)] hover:bg-orange-50 hover:scale-105 active:scale-95 transition-all">
-                Postuler en 5 minutes
-              </a>
-              <a href="#faq-section" class="w-full sm:w-auto bg-orange-700 text-white px-12 py-5 rounded-md text-xl font-black hover:bg-orange-800 transition-all">
-                Consulter la FAQ
-              </a>
-            </div>
-          </div>
-        </section>
-      </main>
-    </div>
-    <Footer />
-  </div>
+    <section class="relative flex min-h-[max(88svh,40rem)] flex-col overflow-hidden bg-night pt-24 text-paper lg:pt-32">
+      <div class="relative z-10 mx-auto max-w-6xl px-5 text-center sm:px-8">
+        <h2 class="font-display text-[clamp(3rem,8vw,7.5rem)] leading-[0.96] font-bold tracking-[-0.03em] text-balance">Prêt à rouler&nbsp;?</h2>
+        <p class="mx-auto mt-6 max-w-md text-lg text-night-soft lg:text-xl">L'inscription prend 5 minutes.</p>
+        <CtaLink href={LINKS.riderSignup} variant="paper" class="mt-7">Devenir livreur</CtaLink>
+      </div>
+      <div class="relative mt-auto h-[42svh] min-h-72 lg:h-[46svh]"><Town night riderX={560} class="absolute inset-0 h-full w-full" /></div>
+    </section>
+  </main>
+  <Footer />
 </BaseLayout>
 
 <style>
-  /* Animate the FAQ answer open/closed where the browser supports it. */
-  .faq::details-content {
-    block-size: 0;
-    overflow: hidden;
+  .week {
+    counter-reset: rides;
+  }
+  .day input:checked {
+    counter-increment: rides;
+  }
+  .total::after {
+    content: "\00a0: " counter(rides);
+  }
+  .helmet {
     opacity: 0;
-    transition: block-size 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.5s, content-visibility 0.5s allow-discrete;
+    transform: translateX(-30%) rotate(-8deg);
+    transition: opacity 0.2s, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
   }
-  .faq[open]::details-content {
-    block-size: auto;
+  .day:has(:checked) .helmet {
     opacity: 1;
-  }
-  @supports (interpolate-size: allow-keywords) {
-    .faq {
-      interpolate-size: allow-keywords;
-    }
+    transform: none;
   }
 </style>
-
-<script>
-  // Highlight each phone frame once the "How it works" section has been scrolled far enough.
-  const section = document.getElementById("how-it-works");
-  const frames = document.querySelectorAll<HTMLElement>("[data-step-threshold]");
-  if (section && frames.length) {
-    const update = () => {
-      const rect = section.getBoundingClientRect();
-      const start = window.innerHeight * 0.8;
-      const end = -rect.height * 0.2;
-      const progress = Math.min(Math.max(((start - rect.top) / (start - end)) * 100, 0), 100);
-      frames.forEach((frame) => {
-        frame.dataset.active = String(progress > Number(frame.dataset.stepThreshold));
-      });
-    };
-    window.addEventListener("scroll", update, { passive: true });
-    update();
-  }
-</script>

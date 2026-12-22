@@ -1,0 +1,95 @@
+---
+import Bag from "./Bag.astro";
+
+/** A cook behind an open counter with drinks, groceries, a grill, and orders bagged and ready.
+    Drawn for the brand-orange ground: no orange or red directly against it. */
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+const planks = Array.from({ length: 20 }, (_, i) => i * 80);
+const mangoes = [[0, 0], [38, 4], [76, -2], [114, 3], [18, -28], [58, -30], [96, -27]];
+const bottles = [
+  [22, "#2f6b34", "#ffc83d"],
+  [57, "#a8431f", "#fbfaf8"],
+  [92, "#2f6b34", "#ffc83d"],
+  [127, "#ffc83d", "#fbfaf8"],
+] as const;
+const wrapDots = [[-20, 66], [4, 58], [26, 70], [-30, 88], [-4, 80], [18, 88]];
+---
+
+<svg viewBox="0 0 1600 412" preserveAspectRatio="xMidYMax slice" class:list={["overflow-visible", className]} aria-hidden="true" focusable="false">
+  <!-- Steam -->
+  <g stroke="#fff3dc" stroke-width="13" stroke-linecap="round" fill="none">
+    <path d="M560 196 C536 170 582 154 558 122" /><path d="M606 190 C582 160 630 142 604 104" />
+    <path d="M1250 176 C1226 148 1274 132 1250 98" /><path d="M1340 170 C1316 142 1364 126 1340 90" /><path d="M1430 176 C1406 148 1454 132 1430 98" />
+  </g>
+
+  <!-- Cook -->
+  <g transform="translate(800 0)">
+    <circle cx="38" cy="50" r="17" fill="#ffc83d" /><circle cx="56" cy="66" r="12" fill="#ffc83d" />
+    <rect x="-15" y="140" width="30" height="46" fill="#573019" />
+    <path d="M-84 304 C-84 214 -58 178 0 178 C58 178 84 214 84 304 Z" fill="#fff3dc" />
+    <path d="M-24 178 C-16 200 16 200 24 178 Z" fill="#6b3e26" />
+    <path d="M-50 304 V226 H50 V304 Z" fill="#232b63" /><path d="M-46 228 L-34 184 M46 228 L34 184" stroke="#232b63" stroke-width="9" />
+    <ellipse cx="0" cy="116" rx="37" ry="43" fill="#6b3e26" />
+    <path d="M-44 108 C-56 34 56 34 44 108 C22 84 -22 84 -44 108 Z" fill="#232b63" />
+    {wrapDots.map(([x, y]) => <circle cx={x} cy={y} r="5" fill="#ffc83d" />)}
+    <circle cx="-14" cy="116" r="4" fill="#1d1916" /><circle cx="14" cy="116" r="4" fill="#1d1916" />
+    <path d="M-15 134 C-8 146 8 146 15 134 Z" fill="#fff" />
+    <circle cx="-38" cy="132" r="6" fill="#ffc83d" /><circle cx="38" cy="132" r="6" fill="#ffc83d" />
+    <!-- Ladle arm -->
+    <path d="M-150 178 L-196 268" stroke="#8c837b" stroke-width="8" stroke-linecap="round" />
+    <path d="M-66 226 L-112 264" stroke="#fff3dc" stroke-width="32" stroke-linecap="round" />
+    <path d="M-112 264 L-152 192" stroke="#6b3e26" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M66 226 L104 272" stroke="#fff3dc" stroke-width="32" stroke-linecap="round" />
+    <path d="M104 276 L62 286" stroke="#6b3e26" stroke-width="20" stroke-linecap="round" />
+  </g>
+
+  <!-- Pot -->
+  <path d="M520 230 H658 V286 C658 298 650 304 638 304 H540 C528 304 520 298 520 286 Z" fill="#8c98a8" />
+  <path d="M520 230 H556 V304 H540 C528 304 520 298 520 286 Z" fill="#a9b4c2" />
+  <ellipse cx="589" cy="230" rx="76" ry="13" fill="#6d7887" /><ellipse cx="589" cy="230" rx="62" ry="8" fill="#4d8a3a" />
+  <path d="M520 254 H502 V270 H520 M658 254 H676 V270 H658" stroke="#6d7887" stroke-width="7" fill="none" />
+
+  <g transform="translate(978 304) scale(1.2)"><Bag /></g>
+  <g transform="translate(1078 304) scale(1.05)"><Bag /></g>
+
+  <!-- Mangoes -->
+  <g transform="translate(268 262)">
+    {mangoes.map(([x, y]) => <g><circle cx={x} cy={y} r="21" fill="#ffc83d" /><path d={`M${x - 7} ${y - 17} h14`} stroke="#2f6b34" stroke-width="6" stroke-linecap="round" /></g>)}
+    <path d="M-34 0 H150 L142 42 H-26 Z" fill="#a8703a" /><path d="M-32 14 H147 M-29 28 H144" stroke="#8a5a34" stroke-width="4" />
+  </g>
+  <!-- Drinks crate -->
+  <g transform="translate(66 304)">
+    {
+      bottles.map(([x, color, cap]) => (
+        <g transform={`translate(${x} 0)`}>
+          <path d="M-13 -10 V-66 C-13 -82 -6 -84 -6 -98 V-108 H6 V-98 C6 -84 13 -82 13 -66 V-10 Z" fill={color} />
+          <rect x="-8" y="-116" width="16" height="10" rx="3" fill={cap} />
+          <path d="M-7 -62 V-46" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.6" />
+        </g>
+      ))
+    }
+    <rect x="0" y="-44" width="148" height="44" rx="6" fill="#232b63" />
+    <rect x="50" y="-32" width="48" height="13" rx="6.5" fill="#151b45" />
+  </g>
+
+  <!-- Grill -->
+  <path d="M1200 244 H1480 L1462 304 H1218 Z" fill="#1d1916" /><path d="M1222 262 H1458 L1452 282 H1228 Z" fill="#d63a1e" />
+  <path d="M1184 242 H1496" stroke="#5c534c" stroke-width="12" stroke-linecap="round" />
+  {
+    [1212, 1302, 1392].map((x) => (
+      <g transform={`translate(${x} 214) rotate(-12)`}>
+        <path d="M-10 12 H92" stroke="#8a5a34" stroke-width="6" stroke-linecap="round" />
+        <rect x="0" y="-2" width="24" height="28" rx="7" fill="#a8501f" /><rect x="27" y="-2" width="14" height="28" rx="6" fill="#4d8a3a" />
+        <rect x="44" y="-2" width="24" height="28" rx="7" fill="#a8501f" /><circle cx="79" cy="12" r="10" fill="#ffc83d" />
+      </g>
+    ))
+  }
+
+  <!-- Counter -->
+  <rect x="0" y="318" width="1600" height="150" fill="#b0431d" />
+  {planks.map((x) => <path d={`M${x} 318 V468`} stroke="#96361a" stroke-width="4" />)}
+  <rect x="0" y="300" width="1600" height="24" fill="#e0a56a" /><rect x="0" y="318" width="1600" height="8" fill="#c98a5b" />
+</svg>

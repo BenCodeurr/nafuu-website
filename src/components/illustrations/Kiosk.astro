@@ -1,0 +1,53 @@
+---
+import Person from "./Person.astro";
+
+/** A help stand by the road: one agent under a parasol. Phones crop to the stand, about x = 590..1010. */
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+
+// Parasol: six panels fanning out from the top, each closed by a scallop.
+const HALF = 250;
+const DROP = 92;
+const PANEL = (HALF * 2) / 6;
+const panels = Array.from({ length: 6 }, (_, i) => {
+  const from = -HALF + i * PANEL;
+  const to = from + PANEL;
+  return `M0 0 C${from * 0.46} 0 ${from * 0.92} ${DROP * 0.24} ${from} ${DROP} a${PANEL / 2} 22 0 0 0 ${PANEL} 0 C${to * 0.92} ${DROP * 0.24} ${to * 0.46} 0 0 0 Z`;
+});
+const trees = [
+  { x: 150, y: 352, s: 1.15 },
+  { x: 330, y: 334, s: 0.8 },
+  { x: 1300, y: 330, s: 0.85 },
+  { x: 1490, y: 350, s: 1.2 },
+];
+---
+
+<svg viewBox="0 0 1600 430" preserveAspectRatio="xMidYMax slice" class:list={["overflow-visible", className]} aria-hidden="true" focusable="false">
+  <path d="M0 256 C240 160 460 220 700 256 S1180 150 1600 246 V430 H0 Z" fill="#a3bf52" />
+  <path d="M0 340 C300 282 620 336 860 328 S1300 282 1600 326 V430 H0 Z" fill="#6d9a3c" />
+  {
+    trees.map((tree) => (
+      <g transform={`translate(${tree.x} ${tree.y}) scale(${tree.s})`}>
+        <path d="M-7 0 L-4 -80 H5 L8 0 Z" fill="#6b3e26" />
+        <path fill="#2f6b34" d="M-62 -92 C-80 -132 -38 -160 -18 -148 C-8 -180 44 -176 48 -142 C84 -138 82 -84 48 -80 C24 -62 -40 -62 -62 -92 Z" />
+        <path fill="#4d8a3a" d="M-18 -148 C-8 -180 44 -176 48 -142 C28 -128 0 -126 -18 -148 Z" />
+      </g>
+    ))
+  }
+
+  <g transform="translate(800 78) scale(0.82)">
+    <path d="M0 96 V350" stroke="#fff3dc" stroke-width="11" />
+    <g transform="translate(-90 392) scale(0.86)"><Person hair="braids" shirt="#ffc83d" prop="headset" /></g>
+    <g transform="translate(0 74)">
+      {panels.map((d, i) => <path d={d} fill={i % 2 ? "#fbfaf8" : "#e95f1a"} />)}
+      <circle cy="-4" r="9" fill="#1d1916" />
+    </g>
+    <g transform="translate(100 346) scale(1.1)">
+      <path d="M-42 0 L-31 -40 H31 L42 0 Z" fill="#d63a1e" /><circle cy="-19" r="14" fill="#fbfaf8" /><circle cy="-19" r="5" fill="#d63a1e" />
+      <path d="M-49 -39 C-49 -70 49 -70 49 -39 H26 C26 -51 -26 -51 -26 -39 Z" fill="#232b63" />
+    </g>
+    <rect x="-228" y="354" width="456" height="104" fill="#b0431d" /><rect x="-244" y="342" width="488" height="20" rx="4" fill="#dba66b" />
+  </g>
+</svg>

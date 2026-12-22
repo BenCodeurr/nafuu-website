@@ -1,0 +1,224 @@
+---
+import Rider from "./Rider.astro";
+
+/**
+ * An imagined highland town (not a real place), drawn once and lit by day or by night.
+ */
+interface Props {
+  night?: boolean;
+  /** Where the rider ends up, in the 1600-wide scene. */
+  riderX?: number;
+  /** Skip the arrival and scroll motion (for scenes further down a page). */
+  still?: boolean;
+  class?: string;
+}
+const { night = false, still = night, riderX = 700, class: className } = Astro.props;
+
+const shops = [
+  { x: 120, w: 250, wall: "wall-c" },
+  { x: 508, w: 270, wall: "wall-a" },
+  { x: 822, w: 276, wall: "wall-b" },
+];
+const trees = [
+  { x: 60, y: 420, s: 1.1 },
+  { x: 440, y: 418, s: 0.95 },
+  { x: 1165, y: 418, s: 1.15 },
+  { x: 1545, y: 422, s: 1.2 },
+];
+const bananas = [
+  { x: 800, y: 428, s: 0.9 },
+  { x: 1240, y: 432, s: 1.05 },
+  { x: 402, y: 432, s: 0.8 },
+];
+const stars = [[90, 60], [230, 130], [380, 40], [520, 110], [640, 30], [760, 90], [1190, 60], [1310, 130], [1430, 40], [1530, 110], [870, 150], [1090, 20]];
+const ridges = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9];
+const stripes = [0, 1, 2, 3, 4, 5, 6, 7];
+---
+
+<svg
+  viewBox="0 0 1600 560"
+  preserveAspectRatio="xMidYMax slice"
+  aria-hidden="true"
+  focusable="false"
+  class:list={["town", night && "night", still && "still", className]}
+>
+  {night && stars.map(([cx, cy]) => <circle cx={cx} cy={cy} r="3" fill="#fbfaf8" />)}
+  <circle cx="1125" cy="196" r={night ? 62 : 98} class="sun" />
+
+  <path class="hill-far" d="M0 270 C180 150 360 170 560 250 S900 340 1100 230 S1440 140 1600 240 V560 H0 Z" />
+  <path class="hill-near" d="M0 330 C250 230 460 300 700 334 S1240 250 1600 330 V560 H0 Z" />
+  <path class="ground" d="M0 396 C400 380 1200 380 1600 396 V560 H0 Z" />
+
+  {
+    trees.map((tree) => (
+      <g transform={`translate(${tree.x} ${tree.y}) scale(${tree.s})`}>
+        <path d="M-7 0 L-4 -80 H5 L8 0 Z" class="trunk" />
+        <path class="leaf" d="M-62 -92 C-80 -132 -38 -160 -18 -148 C-8 -180 44 -176 48 -142 C84 -138 82 -84 48 -80 C24 -62 -40 -62 -62 -92 Z" />
+        <path class="leaf-lit" d="M-18 -148 C-8 -180 44 -176 48 -142 C28 -128 0 -126 -18 -148 Z" />
+      </g>
+    ))
+  }
+
+  <!-- Shops -->
+  {
+    shops.map((shop) => (
+      <g transform={`translate(${shop.x} 0)`}>
+        <rect x="0" y="262" width={shop.w} height="172" class={shop.wall} />
+        <rect x="0" y="404" width={shop.w} height="30" class="plinth" />
+        {/* Corrugated tin roof */}
+        <path d={`M-18 266 L20 210 H${shop.w - 20} L${shop.w + 18} 266 Z`} class="tin" />
+        {ridges.map((t) => <path d={`M${20 + t * (shop.w - 40)} 212 L${-18 + t * (shop.w + 36)} 264`} class="ridge" />)}
+        <path d={`M-18 262 H${shop.w + 18} V270 H-18 Z`} class="eave" />
+        {/* Counter window with awning */}
+        <rect x="26" y="306" width={shop.w - 124} height="74" class="window" />
+        <path d={`M26 356 H${shop.w - 98} V380 H26 Z`} class="counter" />
+        {stripes.map((i) => {
+          const step = (shop.w - 104) / 8;
+          return <path d={`M${16 + i * step} 292 h${step} v26 a${step / 2} ${step / 2} 0 0 1 -${step} 0 Z`} class={i % 2 ? "awning-b" : "awning-a"} />;
+        })}
+        <rect x={shop.w - 78} y="308" width="52" height="126" class="door" />
+        <circle cx={shop.w - 36} cy="374" r="4" class="tin" />
+      </g>
+    ))
+  }
+
+  <!-- House -->
+  <g transform="translate(1290 0)">
+    <path d="M-20 292 L96 214 L212 292 Z" class="roof" />
+    <rect x="0" y="290" width="192" height="144" class="wall-a" />
+    <rect x="0" y="404" width="192" height="30" class="plinth" />
+    <rect x="24" y="322" width="56" height="50" class="window" />
+    <path d="M52 322 V372 M24 347 H80" class="mullion" />
+    <rect x="112" y="322" width="54" height="112" class="door" />
+  </g>
+
+  {
+    bananas.map((plant) => (
+      <g transform={`translate(${plant.x} ${plant.y}) scale(${plant.s})`}>
+        <path d="M-7 0 L-3 -62 H5 L8 0 Z" class="leaf-lit" />
+        <path class="leaf" d="M0 -60 C-22 -112 -66 -104 -74 -58 C-48 -84 -22 -78 0 -60 Z" />
+        <path class="leaf-lit" d="M0 -60 C22 -116 68 -106 76 -58 C50 -84 24 -80 0 -60 Z" />
+        <path class="leaf-lit" d="M0 -60 C-40 -92 -62 -136 -34 -156 C-28 -118 -8 -96 0 -60 Z" />
+        <path class="leaf" d="M0 -60 C0 -112 14 -154 44 -154 C44 -118 18 -98 0 -60 Z" />
+      </g>
+    ))
+  }
+
+  <!-- Laterite road -->
+  <path class="road" d="M0 446 C500 434 1100 434 1600 446 V548 C1100 536 500 536 0 548 Z" />
+  <path class="track" d="M0 480 C500 468 1100 468 1600 480 M0 522 C500 510 1100 510 1600 522" />
+
+  <g transform={`translate(${riderX} 474)`}>
+    <g class="ride-on"><g class="ride-in"><Rider headlight={night} /></g></g>
+  </g>
+</svg>
+
+<style>
+  .town {
+    --sun: #ffc83d;
+    --hill-far: #cc4a10;
+    --hill-near: #a5b545;
+    --ground: #6d9a3c;
+    --road: #b0431d;
+    --track: #96361a;
+    --leaf: #2f6b34;
+    --leaf-lit: #4d8a3a;
+    --trunk: #6b3e26;
+    --wall-a: #fff3dc;
+    --wall-b: #8fc7ee;
+    --wall-c: #ffd3c2;
+    --plinth: #c98a5b;
+    --tin: #dfe3e6;
+    --ridge: #b9c1c8;
+    --roof: #b0431d;
+    --window: #3b2a22;
+    --counter: #c98a5b;
+    --door: #232b63;
+    --awning-a: #fbfaf8;
+    --awning-b: #d63a1e;
+    display: block;
+    overflow: visible;
+  }
+  .night {
+    --sun: #fbf3d6;
+    --hill-far: #2c3673;
+    --hill-near: #1d3a4c;
+    --ground: #17303a;
+    --road: #4a2a35;
+    --track: #3c212c;
+    --leaf: #11252c;
+    --leaf-lit: #1b3f43;
+    --trunk: #1a1c33;
+    --wall-a: #7d77a0;
+    --wall-b: #4a62a3;
+    --wall-c: #8a6590;
+    --plinth: #4a3f66;
+    --tin: #9aa1c4;
+    --ridge: #757da8;
+    --roof: #5a3350;
+    --window: #ffc83d;
+    --counter: #a0632c;
+    --door: #1a1f49;
+    --awning-a: #c9c5dc;
+    --awning-b: #a53a3a;
+  }
+  .sun { fill: var(--sun); }
+  .hill-far { fill: var(--hill-far); }
+  .hill-near { fill: var(--hill-near); }
+  .ground { fill: var(--ground); }
+  .road { fill: var(--road); }
+  .track { fill: none; stroke: var(--track); stroke-width: 5; stroke-dasharray: 90 34 40 60; stroke-linecap: round; }
+  .leaf { fill: var(--leaf); }
+  .leaf-lit { fill: var(--leaf-lit); }
+  .trunk { fill: var(--trunk); }
+  .wall-a { fill: var(--wall-a); }
+  .wall-b { fill: var(--wall-b); }
+  .wall-c { fill: var(--wall-c); }
+  .plinth { fill: var(--plinth); }
+  .tin { fill: var(--tin); }
+  .roof { fill: var(--roof); }
+  .ridge { fill: none; stroke: var(--ridge); stroke-width: 3; }
+  .eave { fill: var(--ridge); }
+  .window { fill: var(--window); }
+  .mullion { fill: none; stroke: var(--plinth); stroke-width: 4; }
+  .counter { fill: var(--counter); }
+  .door { fill: var(--door); }
+  .awning-a { fill: var(--awning-a); }
+  .awning-b { fill: var(--awning-b); }
+
+  /* The rider arrives once on load, then drives on as the page scrolls (where supported). */
+  .town :global(.wheel) {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .town:not(.still) .ride-in {
+      animation: ride-in 2.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .town:not(.still) :global(.wheel) {
+      animation: wheel 2.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    @supports (animation-timeline: scroll()) {
+      .town:not(.still) .ride-on {
+        animation: ride-on linear both;
+      }
+    }
+    /* Kept in its own block: the CSS minifier otherwise folds the timeline into the
+       `animation` shorthand, which browsers reject. */
+    @supports (animation-range: 0 1px) {
+      .town:not(.still) .ride-on {
+        animation-timeline: scroll(root);
+        animation-range: 0 90vh;
+      }
+    }
+  }
+  @keyframes ride-in {
+    from { transform: translateX(-900px); }
+  }
+  @keyframes ride-on {
+    to { transform: translateX(1000px); }
+  }
+  @keyframes wheel {
+    from { transform: rotate(-1600deg); }
+  }
+</style>

@@ -1,0 +1,29 @@
+---
+import { Icon } from "astro-icon/components";
+
+interface Props {
+  href: string;
+  variant?: "ink" | "paper";
+  /** Sharp corners and slimmer, without the arrow. */
+  square?: boolean;
+  class?: string;
+}
+const { href, variant = "ink", square = false, class: className } = Astro.props;
+const colors =
+  variant === "ink"
+    ? "bg-ink text-paper hover:bg-black focus-visible:outline-ink"
+    : "bg-paper text-ink hover:bg-white focus-visible:outline-paper";
+---
+
+<a
+  href={href}
+  class:list={[
+    "group inline-flex items-center justify-center gap-3 text-lg font-semibold transition-colors focus-visible:outline-3 focus-visible:outline-offset-4",
+    square ? "px-9 py-4" : "rounded-2xl px-8 py-5",
+    colors,
+    className,
+  ]}
+>
+  <slot />
+  {!square && <Icon name="fa6-solid:arrow-right" class="text-base transition-transform group-hover:translate-x-1" />}
+</a>

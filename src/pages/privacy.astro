@@ -10,26 +10,23 @@ const currentDate = new Date().toLocaleDateString("fr-FR", {
 ---
 
 <LegalLayout
+  heading="Politique de confidentialité"
+  tone="sky"
   title="Politique de confidentialité | Nafuu"
   description="Comment Nafuu collecte, utilise et protège vos données personnelles : informations de compte, géolocalisation pour la livraison, commandes et vos droits."
 >
-  <h1 class="text-5xl sm:text-6xl md:text-8xl font-black hyphens-auto text-slate-900 mb-12 leading-[0.9] tracking-tighter">
-    Politique de <br />
-    <span class="text-orange-600">confidentialité</span>
-  </h1>
 
-  <div class="space-y-12 text-slate-700 leading-relaxed text-lg">
-    <p class="text-xl text-slate-900">
+    <p class="lead">
       Ici nous prenons la protection de vos données personnelles
       très au sérieux. Cette politique détaille comment nous collectons,
       utilisons et protégeons vos informations.
     </p>
 
     <section>
-      <h2 class="text-2xl font-black text-slate-900 mb-4 uppercase tracking-tight">
+      <h2>
         1. Données collectées
       </h2>
-      <ul class="list-disc pl-6 space-y-2">
+      <ul>
         <li>Informations de compte (nom, email, numéro de téléphone).</li>
         <li>Données de géolocalisation pour assurer la livraison.</li>
         <li>Historique de vos commandes et préférences alimentaires.</li>
@@ -41,11 +38,11 @@ const currentDate = new Date().toLocaleDateString("fr-FR", {
     </section>
 
     <section>
-      <h2 class="text-2xl font-black text-slate-900 mb-4 uppercase tracking-tight">
+      <h2>
         2. Utilisation des données
       </h2>
       <p>Vos données sont principalement utilisées pour :</p>
-      <ul class="list-disc pl-6 space-y-2 mt-4">
+      <ul>
         <li>Traiter et livrer vos commandes.</li>
         <li>
           Vous envoyer des notifications sur le statut de votre livraison.
@@ -59,7 +56,7 @@ const currentDate = new Date().toLocaleDateString("fr-FR", {
     </section>
 
     <section>
-      <h2 class="text-2xl font-black text-slate-900 mb-4 uppercase tracking-tight">
+      <h2>
         3. Partage des informations
       </h2>
       <p>
@@ -71,7 +68,7 @@ const currentDate = new Date().toLocaleDateString("fr-FR", {
     </section>
 
     <section>
-      <h2 class="text-2xl font-black text-slate-900 mb-4 uppercase tracking-tight">
+      <h2>
         4. Vos droits
       </h2>
       <p>
@@ -83,8 +80,5 @@ const currentDate = new Date().toLocaleDateString("fr-FR", {
       </p>
     </section>
 
-    <section class="pt-10 border-t border-slate-100 italic text-slate-500 text-sm">
-      Dernière mise à jour : {currentDate}
-    </section>
-  </div>
+    <p class="updated">Dernière mise à jour : {currentDate}</p>
 </LegalLayout>

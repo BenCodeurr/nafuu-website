@@ -1,83 +1,287 @@
 ---
 import BrandIcon from "../ui/BrandIcon.astro";
-import { SOCIAL, STORES } from "../../data/site";
+import Rider from "../illustrations/Rider.astro";
+import { LINKS, SOCIAL, STORES } from "../../data/site";
 
 const currentYear = new Date().getFullYear();
-const socialClass =
-  "w-10 h-10 bg-slate-800 rounded-md flex items-center justify-center hover:bg-orange-600 hover:text-white transition-all duration-300 shadow-lg hover:-translate-y-1";
-const linkClass = "hover:text-orange-500 transition-colors";
+const columns = [
+  {
+    title: "Nafuu",
+    links: [
+      { href: "/about", label: "À propos" },
+      { href: "/careers", label: "Carrières" },
+      { href: "/talk-to-us", label: "Contact" },
+    ],
+  },
+  {
+    title: "Application",
+    links: [
+      { href: STORES.appStore, label: "App Store" },
+      { href: STORES.googlePlay, label: "Google Play" },
+    ],
+  },
+  {
+    title: "Partenaires",
+    // The longest labels: on phones this group takes the full width.
+    class: "col-span-2 md:col-span-1",
+    links: [
+      { href: "/restaurant", label: "Inscrire un commerce" },
+      { href: "/rider", label: "Devenir livreur" },
+      { href: "/entreprises", label: "Entreprises", note: "bientôt" },
+      { href: LINKS.restaurantLogin, label: "Espace Partenaire" },
+    ],
+  },
+];
+const social = [
+  { href: SOCIAL.facebook, icon: "facebook", label: "Facebook" },
+  { href: SOCIAL.tiktok, icon: "tiktok", label: "TikTok" },
+  { href: SOCIAL.linkedin, icon: "linkedin", label: "LinkedIn" },
+] as const;
+const words = ["Nafuu", "Delivery"];
+const focus = "focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-night";
+const underline = "underline-offset-[0.2em] decoration-brand decoration-[0.09em] hover:underline";
 ---
 
-<footer class="bg-slate-900 text-slate-300 py-16">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="grid md:grid-cols-4 gap-12 mb-12">
-      <div class="col-span-1 md:col-span-1">
-        <div class="flex items-center mb-6">
-          <img src="/images/logo_nafuu_black.png" alt="Nafuu Logo" width="813" height="378" loading="lazy" class="h-10 w-auto brightness-0 invert" />
-        </div>
-        <p class="text-sm leading-relaxed opacity-70 mb-6">
-          Révolutionner la livraison de repas en connectant les saveurs locales au confort de votre foyer.
-        </p>
-        <div class="flex space-x-4">
-          <a href={SOCIAL.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" class={socialClass}>
-            <BrandIcon name="facebook" />
-          </a>
-          <a href={SOCIAL.tiktok} target="_blank" rel="noopener noreferrer" aria-label="TikTok" class={socialClass}>
-            <BrandIcon name="tiktok" />
-          </a>
-          <a href={SOCIAL.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class={socialClass}>
-            <BrandIcon name="linkedin" />
-          </a>
-        </div>
-      </div>
-
-      <div>
-        <h2 class="text-white font-bold mb-6">Liens Rapides</h2>
-        <ul class="space-y-4 text-sm">
-          <li><a href="/" class={linkClass}>Accueil</a></li>
-          <li><a href="/about" class={linkClass}>À propos de nous</a></li>
-          <li><a href="/careers" class={linkClass}>Carrières</a></li>
-          <li><a href="/talk-to-us" class={linkClass}>Contactez-nous</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <h2 class="text-white font-bold mb-6">Partenariats</h2>
-        <ul class="space-y-4 text-sm">
-          <li><a href="/rider" class={linkClass}>Devenir Livreur</a></li>
-          <li><a href="/restaurant" class={linkClass}>Inscrire un commerce</a></li>
-          <li><a href="/entreprises" class={linkClass}>Solutions Entreprises</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <h2 class="text-white font-bold mb-6">Télécharger l'App</h2>
-        <div class="space-y-4">
-          <a href={STORES.appStore} target="_blank" rel="noopener noreferrer" class="group flex bg-slate-800 p-3 rounded-md hover:bg-slate-700 transition-all items-center border border-transparent hover:border-slate-600">
-            <BrandIcon name="apple" class="w-6 h-6 mr-3 text-white group-hover:scale-110 transition-transform fill-white" />
-            <div>
-              <p class="text-[10px] uppercase opacity-60 text-white">Téléchargez sur</p>
-              <p class="text-sm font-bold text-white">App Store</p>
+<!--
+  The light panel lifts like a curtain off a scene that stays pinned to the bottom of the window.
+  Meanwhile the rider crosses with the scroll and each letter springs up as he passes.
+  Without JS, or with reduced motion, the finished scene is shown.
+-->
+<footer class="relative overflow-clip bg-brand" data-footer>
+  <div class="relative z-10 rounded-b-[2rem] bg-paper text-ink lg:rounded-b-[3rem]">
+    <div class="mx-auto max-w-[90rem] px-3 pt-16 pb-8 sm:px-6 lg:pt-24 lg:pb-10">
+      <nav class="grid grid-cols-2 gap-x-6 gap-y-12 px-3 md:grid-cols-[1fr_1fr_auto] lg:px-6" aria-label="Pied de page">
+        {
+          columns.map((column) => (
+            <div class={column.class}>
+              <h2 class="text-base text-ink-soft lg:text-lg">{column.title}</h2>
+              <ul class="mt-3 space-y-1.5 font-display text-[clamp(1.5rem,2.9vw,2.6rem)] leading-tight font-bold tracking-[-0.025em] lg:mt-4">
+                {column.links.map((item) => (
+                  <li>
+                    <a href={item.href} class={`inline-block rounded-lg py-0.5 ${underline} ${focus}`}>
+                      {item.label}
+                    </a>
+                    {item.note && <span class="ml-1.5 text-[0.55em] font-medium tracking-normal text-ink-soft">{item.note}</span>}
+                  </li>
+                ))}
+              </ul>
             </div>
-          </a>
-          <a href={STORES.googlePlay} target="_blank" rel="noopener noreferrer" class="group flex bg-slate-800 p-3 rounded-md hover:bg-slate-700 transition-all items-center border border-transparent hover:border-slate-600">
-            <BrandIcon name="google-play" class="w-6 h-6 mr-3 text-white group-hover:scale-110 transition-transform fill-white" />
-            <div>
-              <p class="text-[10px] uppercase opacity-60 text-white">Téléchargez sur</p>
-              <p class="text-sm font-bold text-white">Google Play</p>
-            </div>
-          </a>
-        </div>
-      </div>
-    </div>
+          ))
+        }
+      </nav>
 
-    <div class="pt-12 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center text-xs opacity-50">
-      <p>© {currentYear} nafuu. Tous droits réservés.</p>
-      <div class="flex flex-wrap justify-center gap-x-6 gap-y-2 mt-4 md:mt-0">
-        <a href="/terms" class="hover:underline transition-colors hover:text-white">Conditions d'utilisation</a>
-        <a href="/privacy" class="hover:underline transition-colors hover:text-white">Politique de confidentialité</a>
-        <a href="/delete-account" class="hover:underline transition-colors hover:text-white">Supprimer mon compte</a>
+      <div class="mt-14 flex flex-col gap-5 px-3 text-[15px] text-ink-soft lg:mt-20 lg:flex-row lg:items-center lg:px-6">
+        <div class="flex gap-2 lg:order-last lg:ml-4">
+          {
+            social.map((item) => (
+              <a
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={item.label}
+                class={`flex h-12 w-12 items-center justify-center rounded-2xl bg-sand text-ink transition-colors duration-200 hover:bg-sun ${focus}`}
+              >
+                <BrandIcon name={item.icon} />
+              </a>
+            ))
+          }
+        </div>
+        <div class="flex flex-wrap gap-x-6 gap-y-3 lg:ml-auto">
+          <a href="/terms" class={`rounded-sm hover:text-ink ${underline} ${focus}`}>Conditions d'utilisation</a>
+          <a href="/privacy" class={`rounded-sm hover:text-ink ${underline} ${focus}`}>Politique de confidentialité</a>
+          <a href="/delete-account" class={`rounded-sm hover:text-ink ${underline} ${focus}`}>Supprimer mon compte</a>
+        </div>
+        <p class="lg:order-first">© {currentYear} Nafuu. Tous droits réservés.</p>
       </div>
     </div>
   </div>
+
+  <div class="scene" data-scene>
+    <p class="sr-only">Nafuu Delivery</p>
+    <div class="sun"></div>
+    <svg class="land" viewBox="0 0 1600 700" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path d="M0 400 C220 250 420 280 640 370 S1040 420 1220 310 S1480 270 1600 340 V700 H0 Z" fill="#cc4a10" />
+      <path d="M0 470 C280 380 520 420 800 460 S1320 390 1600 450 V700 H0 Z" fill="#a5b545" />
+      <path d="M0 512 C400 496 1200 496 1600 512 V700 H0 Z" fill="#6d9a3c" />
+      <path d="M0 566 C500 554 1100 554 1600 566 V700 H0 Z" fill="#b0431d" />
+      <path d="M0 610 C500 598 1100 598 1600 610 M0 672 C500 660 1100 660 1600 672" fill="none" stroke="#96361a" stroke-width="5" stroke-linecap="round" stroke-dasharray="90 34 40 60" />
+    </svg>
+    <div class="word" aria-hidden="true">
+      {words.map((word) => <span class="line">{[...word].map((letter) => <span class="letter" data-letter>{letter}</span>)}</span>)}
+    </div>
+    <svg class="rider" viewBox="-66 -190 236 230" aria-hidden="true" focusable="false" data-rider><Rider /></svg>
+  </div>
 </footer>
+
+<style>
+  .scene {
+    --rider: 34vw;
+    position: sticky;
+    bottom: 0;
+    height: min(128vw, 88svh);
+    overflow: hidden;
+    background: var(--color-brand);
+  }
+  .sun {
+    position: absolute;
+    top: 14%;
+    right: 12%;
+    width: 27vw;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--color-sun);
+  }
+  .land {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .word {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 22%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: var(--font-display);
+    font-weight: 800;
+    color: var(--color-paper);
+    white-space: nowrap;
+    user-select: none;
+  }
+  .line {
+    display: flex;
+    font-size: 24vw;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+  }
+  .line:first-child {
+    font-size: 35vw;
+    line-height: 0.82;
+  }
+  /* Letters grow out of the ground, so they scale from the baseline. */
+  .letter {
+    display: block;
+    transform-origin: 50% 80%;
+    transition: transform 620ms cubic-bezier(0.3, 1.7, 0.5, 1);
+  }
+  .letter:global(.is-down) {
+    transform: scaleY(0);
+    transition: transform 220ms ease-in;
+  }
+  .rider {
+    position: absolute;
+    bottom: 3%;
+    left: 0;
+    width: var(--rider);
+    overflow: visible;
+    transform: translateX(calc(97vw - var(--rider)));
+    will-change: transform;
+  }
+  .rider :global(.wheel) {
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: rotate(var(--roll, 0deg));
+  }
+
+  @media (min-width: 48rem) {
+    .scene {
+      --rider: 13vw;
+      height: min(42vw, 92svh);
+    }
+    .sun {
+      top: 12%;
+      right: 15%;
+      width: 14vw;
+    }
+    .word {
+      flex-direction: row;
+      justify-content: center;
+      align-items: baseline;
+      gap: 2.2vw;
+      bottom: 20%;
+    }
+    .line,
+    .line:first-child {
+      font-size: 15.1vw;
+      line-height: 1;
+    }
+  }
+</style>
+
+<script>
+  const footer = document.querySelector<HTMLElement>("[data-footer]");
+  const scene = footer?.querySelector<HTMLElement>("[data-scene]");
+  const rider = footer?.querySelector<SVGElement>("[data-rider]");
+
+  if (footer && scene && rider && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const letters = [...footer.querySelectorAll<HTMLElement>("[data-letter]")];
+    let sceneWidth = 0;
+    let riderWidth = 0;
+    /** Horizontal centre of each letter; scaleY leaves these untouched. */
+    let centres: number[] = [];
+    let current = 0;
+    let frame = 0;
+    let last = 0;
+
+    const measure = () => {
+      sceneWidth = scene.clientWidth;
+      riderWidth = rider.getBoundingClientRect().width;
+      centres = letters.map((letter) => {
+        const box = letter.getBoundingClientRect();
+        return box.left + box.width / 2;
+      });
+    };
+
+    /** 0 while only the road shows, 1 once the footer's bottom edge is reached. */
+    const target = () => {
+      const revealed = 1 - (footer.getBoundingClientRect().bottom - innerHeight) / scene.offsetHeight;
+      return Math.min(1, Math.max(0, (revealed - 0.25) / 0.74));
+    };
+
+    const draw = () => {
+      const start = -riderWidth * 1.1;
+      const x = start + (sceneWidth * 0.97 - riderWidth - start) * current;
+      rider.style.transform = `translateX(${x}px)`;
+      rider.style.setProperty("--roll", `${(x / (riderWidth * 0.136)) * 57.3}deg`);
+      const front = x + riderWidth;
+      letters.forEach((letter, i) => letter.classList.toggle("is-down", current < 0.98 && centres[i] > front));
+    };
+
+    /* Ease towards the scroll position, so a mouse wheel's jumps read as one ride. */
+    const tick = (now: number) => {
+      const goal = target();
+      current += (goal - current) * (1 - Math.exp(-Math.min(Math.max(now - last, 0), 100) / 130));
+      last = now;
+      if (Math.abs(goal - current) < 0.001) current = goal;
+      draw();
+      frame = current === goal ? 0 : requestAnimationFrame(tick);
+    };
+    const wake = () => {
+      if (frame) return;
+      last = performance.now();
+      frame = requestAnimationFrame(tick);
+    };
+
+    measure();
+    draw();
+    wake();
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        addEventListener("scroll", wake, { passive: true });
+      } else {
+        removeEventListener("scroll", wake);
+      }
+      wake();
+    }).observe(footer);
+    new ResizeObserver(() => {
+      measure();
+      wake();
+    }).observe(scene);
+    document.fonts?.ready.then(() => {
+      measure();
+      wake();
+    });
+  }
+</script>

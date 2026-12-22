@@ -1,6 +1,5 @@
 // @ts-check
 import { defineConfig } from "astro/config";
-import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
 import icon from "astro-icon";
 import tailwindcss from "@tailwindcss/vite";
@@ -15,7 +14,6 @@ export default defineConfig({
     plugins: [tailwindcss()],
   },
   integrations: [
-    react(),
     sitemap(),
     // Only the Font Awesome icons used on the site are bundled; each is inlined as SVG.
     icon({
@@ -43,7 +41,6 @@ export default defineConfig({
           "heart-pulse",
           "id-card",
           "laptop-code",
-          "location-dot",
           "mobile-screen",
           "money-bill-trend-up",
           "motorcycle",

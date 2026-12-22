@@ -1,0 +1,140 @@
+<!doctype html>
+<!--
+  Source of public/images/og-image.jpg, the picture shown when a Nafuu link is shared.
+  An invented city, not a real place. To export again after an edit, from the project root:
+
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --allow-file-access-from-files \
+    --window-size=1200,630 --force-device-scale-factor=2 --virtual-time-budget=3000 \
+    --screenshot=/tmp/og.png "file://$PWD/brand/og-image.html"
+  node -e "require('sharp')('/tmp/og.png').resize(1200,630).jpeg({quality:88,mozjpeg:true,chromaSubsampling:'4:4:4'}).toFile('public/images/og-image.jpg')"
+
+  Then bump ?v= in src/layouts/BaseLayout.astro.
+-->
+<html lang="fr">
+  <meta charset="utf-8" />
+  <style>
+    body { margin: 0; overflow: hidden; }
+    svg { display: block; }
+  </style>
+  <svg id="scene" width="1200" height="630" viewBox="0 0 1200 630"></svg>
+  <script>
+    const ink = "#1d1916", cream = "#fff3dc", white = "#fffdf8", brand = "#e95f1a", soft = "#f4823f", sun = "#ffc83d",
+      clay = "#ffb59a", sky = "#8fc7ee", red = "#d63a1e", night = "#232b63", lilac = "#c9b8f0";
+    const poly = (points, fill) => `<polygon points="${points}" fill="${fill}"/>`;
+    const rect = (x, y, w, h, fill, r = 0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}"/>`;
+    const circles = (list, fill, grow = 0) => list.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r + grow}" fill="${fill}"/>`).join("");
+    const range = (n) => [...Array(n).keys()];
+
+    const cloud = (list) => circles(list, "#fff9ed", 20) + circles(list, "#fff");
+    const clouds =
+      cloud([[-10, 40, 90], [80, 20, 70], [130, 78, 58], [60, 120, 62], [-10, 150, 60]]) +
+      cloud([[930, -24, 56], [1010, -6, 62], [1090, 2, 56], [1170, -20, 70]]) +
+      `<path d="M1010 352 c14 -4 22 -22 42 -20 c8 -30 48 -34 60 -10 c24 -10 40 6 44 20 c16 -4 28 2 34 10 Z" fill="#fff"/>`;
+
+    // Hills, lake, far shore and ground.
+    const land = `
+      <path d="M200 440 C300 372 420 350 540 392 S760 366 900 396 S1100 340 1200 372 V480 H200 Z" fill="#cfdc8a"/>
+      <path d="M200 442 C340 404 460 420 600 424 S960 392 1200 418 V480 H200 Z" fill="#a5b545"/>
+      <rect y="438" width="1200" height="60" fill="${sky}"/>
+      <path d="M940 456 h70 M1090 450 h64 M1020 470 h44" stroke="#c4e2f7" stroke-width="4" stroke-linecap="round"/>
+      <path d="M0 486 C300 474 900 474 1200 484 V630 H0 Z" fill="#2f6b34"/>
+      <path d="M0 594 C240 584 520 590 760 630 H0 Z" fill="#265a2c"/>`;
+
+    // Left: a block of flats seen from its corner. y(t, side) keeps every floor in perspective.
+    const flats = (() => {
+      const xl = 62, xr = 250, top = [286, 304], bottom = [606, 584], floors = 8;
+      const at = (t) => [top[0] + (bottom[0] - top[0]) * t, top[1] + (bottom[1] - top[1]) * t];
+      const band = (t1, t2, x1, x2, fill) => {
+        const mix = (t, x) => { const [a, b] = at(t); return a + (b - a) * ((x - xl) / (xr - xl)); };
+        return poly(`${x1},${mix(t1, x1)} ${x2},${mix(t1, x2)} ${x2},${mix(t2, x2)} ${x1},${mix(t2, x1)}`, fill);
+      };
+      const f0 = 0.07, step = (0.93 - f0) / floors;
+      let s = poly("62,286 0,300 0,592 62,606", ink);
+      s += range(floors).map((i) => {
+        const t = f0 + i * step, a = 286 + 320 * t, h = 320 * step;
+        return poly(`0,${a + 10} 62,${a + 2} 62,${a + h * 0.5} 0,${a + h * 0.5 + 6}`, brand);
+      }).join("");
+      s += band(0, 1, xl, xr, sun) + band(0, 0.045, xl, xr, ink);
+      s += range(floors).map((i) => {
+        const t = f0 + i * step;
+        const curtains = [[84, clay], [150, cream], [206, sky], [118, cream]][(i * 3) % 4];
+        return (
+          band(t, t + step * 0.62, xl + 12, xr - 12, ink) +
+          band(t, t + step * 0.62, curtains[0], curtains[0] + 20, curtains[1]) +
+          band(t + step * 0.36, t + step * 0.72, xl + 12, 152, white) +
+          band(t + step * 0.36, t + step * 0.72, 160, xr - 12, soft)
+        );
+      }).join("");
+      s += band(0.94, 1, xl, xr, "#c98a5b");
+      // Water tanks and aerial on the roof.
+      s += poly("112,262 112,291 196,299 196,266", clay) + poly("112,262 92,268 92,289 112,291", ink);
+      s += `<path d="M212 300 V244 M202 254 H222 M205 264 H219" stroke="${ink}" stroke-width="3" stroke-linecap="round"/>`;
+      return s;
+    })();
+
+    // Middle: the food hall, one sweeping roof on white props over a row of stalls.
+    const hall = (() => {
+      const roof = "M268 494 C330 424 420 440 500 414 C590 384 690 356 776 408 L768 440 C690 402 600 424 506 450 C420 472 350 458 292 512 Z";
+      const stalls = [[300, brand], [394, sun], [488, red], [582, "#4d8a3a"], [676, night]];
+      return (
+        `<path d="M292 512 C350 458 420 472 506 450 C600 424 690 402 768 440 V569 H292 Z" fill="${ink}"/>` +
+        range(9).map((i) => { const x = 348 + i * 50; return `<path d="M${x} 508 L${x + 12} ${i < 2 ? 456 : 436}" stroke="${white}" stroke-width="7"/>`; }).join("") +
+        `<path d="M268 494 C330 424 420 440 500 414 C590 384 690 356 776 408 L768 440 C690 402 600 424 506 450 C420 472 350 458 292 512 Z" fill="${brand}"/>` +
+        `<path d="M268 494 C330 424 420 440 500 414 C590 384 690 356 776 408" fill="none" stroke="${white}" stroke-width="8" stroke-linecap="round"/>` +
+        stalls.map(([x, c]) =>
+          rect(x, 516, 84, 54, "#3b2a22") + rect(x, 546, 84, 24, "#c98a5b") +
+          circles([[x + 18, 545, 7], [x + 31, 543, 8], [x + 45, 545, 7]], sun) + circles([[x + 62, 544, 8], [x + 74, 546, 6]], red) + rect(x, 548, 84, 22, "#c98a5b") +
+          range(6).map((i) => `<path d="M${x - 3 + i * 15} 506 h15 v18 a7.5 7.5 0 0 1 -15 0 Z" fill="${i % 2 ? white : c}"/>`).join("")
+        ).join("") +
+        rect(284, 568, 492, 12, clay)
+      );
+    })();
+
+    // Right: a rounded tower with a phone mast.
+    const tower = (() => {
+      let s = `<path d="M862 336 V262" stroke="${ink}" stroke-width="3"/><path d="M850 340 L862 268 L874 340 M853 322 H871 M856 304 H868" fill="none" stroke="${red}" stroke-width="4"/>`;
+      s += `<path d="M880 336 C920 340 936 366 936 392 V570 L904 592 H860 V336 Z" fill="${night}"/>`;
+      s += `<path d="M796 592 V390 C796 356 822 336 850 336 H880 C900 346 906 368 906 392 V592 Z" fill="#5fa6dd"/>`;
+      s += range(7).map((i) => { const y = 384 + i * 25; return rect(812, y, 78, 13, i % 3 === 1 ? cream : night, 3) + `<path d="M914 ${y + 2} L928 ${y} V${y + 11} L914 ${y + 14} Z" fill="${i % 2 ? sun : "#46509a"}"/>`; }).join("");
+      s += rect(790, 556, 122, 9, sun) + rect(808, 565, 86, 27, night) + rect(838, 568, 26, 24, clay);
+      return s;
+    })();
+
+    const tree = (x, y, s, fill, lit) => {
+      const crown = [[-44, -62, 24], [-30, -88, 26], [0, -100, 28], [30, -88, 26], [46, -62, 24], [24, -46, 24], [-22, -46, 24], [0, -66, 34]];
+      return `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="16" cy="1" rx="62" ry="5" fill="#1f4c25"/><path d="M-5 0 L-3 -50 H4 L6 0 Z" fill="#6b3e26"/>${circles(crown, fill)}${circles([[-22, -88, 16], [2, -100, 19], [-4, -82, 16]], lit)}</g>`;
+    };
+    const trees = tree(282, 606, 0.95, "#4d8a3a", "#6fae4c") + tree(486, 610, 0.8, "#6d9a3c", "#8db94f") + tree(552, 612, 0.98, "#4d8a3a", "#6fae4c") + tree(764, 608, 0.88, "#6d9a3c", "#8db94f");
+
+    // Laterite road climbing to the right.
+    const road =
+      poly("742,630 1200,462 1200,630", "#265a2c") + poly("776,630 1200,474 1200,604 1130,630", "#b0431d") +
+      `<path d="M776 630 L1200 474 M1130 630 L1200 604" stroke="${cream}" stroke-width="6"/>` +
+      `<path d="M960 630 L1200 542" stroke="${sun}" stroke-width="5" stroke-dasharray="34 22"/>`;
+
+    // Same rider as src/components/illustrations/Rider.astro.
+    const wheel = (x) => `<g transform="translate(${x} 0)"><circle r="32" fill="${ink}"/><circle r="22" fill="#d8d2cb"/>${[0, 45, 90, 135].map((a) => `<line x1="-22" x2="22" stroke="${ink}" stroke-width="2" transform="rotate(${a})"/>`).join("")}<circle r="7" fill="${ink}"/></g>`;
+    const rider = `<g transform="translate(1040 535) rotate(-20.2) scale(0.74)">
+      <ellipse cx="66" cy="34" rx="112" ry="6" fill="${ink}" opacity=".25"/>${wheel(0)}${wheel(132)}
+      <path d="M0 0 L44 -14 L70 -14 M0 0 L22 -46" stroke="#5c534c" stroke-width="7" stroke-linecap="round" fill="none"/>
+      <path d="M74 -2 H-22" stroke="#a9a29b" stroke-width="9" stroke-linecap="round"/><rect x="38" y="-40" width="42" height="38" rx="8" fill="#5c534c"/>
+      <path d="M42 -28 H76 M42 -18 H76" stroke="#8c837b" stroke-width="3"/>
+      <path d="M132 0 L106 -66 L94 -88" stroke="#5c534c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <path d="M98 -18 A38 38 0 0 1 164 -20 M-36 -14 A38 38 0 0 1 20 -34" stroke="#c22f1a" stroke-width="8" stroke-linecap="round" fill="none"/>
+      <path d="M50 -44 C52 -72 96 -78 108 -56 L98 -38 H52 Z" fill="#c22f1a"/><path d="M-34 -60 H56 C60 -52 56 -44 48 -44 H-22 C-30 -44 -34 -52 -34 -60 Z" fill="${ink}"/>
+      <circle cx="115" cy="-62" r="10" fill="${sun}"/><rect x="-62" y="-138" width="76" height="78" rx="8" fill="${brand}"/>
+      <path d="M-62 -130 a8 8 0 0 1 8 -8 H6 a8 8 0 0 1 8 8 V-118 H-62 Z" fill="${soft}"/><path d="M-62 -98 H14 V-86 H-62 Z" fill="#fbfaf8"/>
+      <path d="M36 -64 L78 -48 L68 -10" stroke="${night}" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <path d="M62 -4 H84" stroke="#fbfaf8" stroke-width="12" stroke-linecap="round"/><path d="M36 -68 L50 -116" stroke="${sun}" stroke-width="34" stroke-linecap="round"/>
+      <path d="M56 -112 L74 -88" stroke="#eeb021" stroke-width="16" stroke-linecap="round"/><path d="M72 -90 L95 -88" stroke="#6b3e26" stroke-width="11" stroke-linecap="round"/>
+      <rect x="52" y="-140" width="14" height="16" fill="#6b3e26"/><circle cx="62" cy="-154" r="19" fill="#6b3e26"/>
+      <path d="M38 -148 C34 -186 86 -190 88 -160 L62 -158 L60 -138 H46 C41 -138 39 -142 38 -148 Z" fill="${brand}"/><path d="M62 -160 L90 -162 C92 -156 88 -152 82 -152 H62 Z" fill="${ink}"/></g>`;
+
+    // Official black tile logo.
+    const logo = `<image href="originals/Fichier%2014.png" x="543" y="26" width="114" height="112.5"/>`;
+    // "On livre le bonheur" in Poppins Bold, saved as outlines so the export needs no font file.
+    const words = `<path transform="translate(238.1 230)" fill="${ink}" d="M30.7 0.5Q23 0.5 16.6 -3Q10.1 -6.6 6.4 -13.1Q2.6 -19.5 2.6 -27.5Q2.6 -35.6 6.4 -42Q10.1 -48.4 16.6 -51.9Q23 -55.5 30.7 -55.5Q38.5 -55.5 44.9 -51.9Q51.3 -48.4 55 -42Q58.7 -35.6 58.7 -27.5Q58.7 -19.5 55 -13.1Q51.2 -6.6 44.9 -3Q38.5 0.5 30.7 0.5ZM30.7 -11.6Q37.3 -11.6 41.2 -16Q45.2 -20.4 45.2 -27.5Q45.2 -34.8 41.2 -39.1Q37.3 -43.4 30.7 -43.4Q24.1 -43.4 20.2 -39.2Q16.2 -34.9 16.2 -27.5Q16.2 -20.3 20.2 -16Q24.1 -11.6 30.7 -11.6ZM91.1 -44Q98.7 -44 103.3 -39Q107.8 -34.1 107.8 -25.4L107.8 0L94.6 0L94.6 -23.6Q94.6 -28 92.3 -30.4Q90 -32.8 86.2 -32.8Q82.4 -32.8 80.1 -30.4Q77.9 -28 77.9 -23.6L77.9 0L64.5 0L64.5 -43.5L77.9 -43.5L77.9 -37.8Q79.9 -40.6 83.3 -42.3Q86.8 -44 91.1 -44ZM143.8 -57.7L143.8 0L130.5 0L130.5 -57.7ZM158.6 -48Q155.1 -48 152.8 -50.1Q150.6 -52.2 150.6 -55.2Q150.6 -58.3 152.8 -60.4Q155.1 -62.5 158.6 -62.5Q162 -62.5 164.2 -60.4Q166.4 -58.3 166.4 -55.2Q166.4 -52.2 164.2 -50.1Q162 -48 158.6 -48ZM165.2 -43.5L165.2 0L151.9 0L151.9 -43.5ZM192.9 -12.5L202.3 -43.5L216.5 -43.5L201 0L184.6 0L169.1 -43.5L183.4 -43.5ZM233.8 -36.3Q236.2 -39.9 239.7 -41.9Q243.2 -44 247.5 -44L247.5 -29.9L243.8 -29.9Q238.8 -29.9 236.3 -27.7Q233.8 -25.6 233.8 -20.2L233.8 0L220.5 0L220.5 -43.5L233.8 -43.5L233.8 -36.3ZM293.3 -22.5Q293.3 -20.6 293.1 -18.6L262.9 -18.6Q263.2 -14.5 265.5 -12.4Q267.8 -10.2 271.2 -10.2Q276.2 -10.2 278.1 -14.4L292.3 -14.4Q291.2 -10.1 288.4 -6.7Q285.5 -3.3 281.2 -1.3Q276.9 0.6 271.6 0.6Q265.2 0.6 260.2 -2.1Q255.2 -4.8 252.4 -9.9Q249.6 -15 249.6 -21.8Q249.6 -28.5 252.4 -33.6Q255.2 -38.7 260.2 -41.4Q265.2 -44.1 271.6 -44.1Q277.9 -44.1 282.9 -41.5Q287.8 -38.8 290.5 -33.9Q293.3 -29 293.3 -22.5ZM279.7 -26Q279.7 -29.4 277.3 -31.4Q275 -33.5 271.5 -33.5Q268.1 -33.5 265.8 -31.5Q263.5 -29.6 263 -26ZM327 -57.7L327 0L313.7 0L313.7 -57.7ZM376.1 -22.5Q376.1 -20.6 375.9 -18.6L345.7 -18.6Q346 -14.5 348.3 -12.4Q350.6 -10.2 354 -10.2Q358.9 -10.2 360.9 -14.4L375.1 -14.4Q374 -10.1 371.2 -6.7Q368.3 -3.3 364 -1.3Q359.7 0.6 354.4 0.6Q348 0.6 343 -2.1Q338 -4.8 335.2 -9.9Q332.4 -15 332.4 -21.8Q332.4 -28.5 335.2 -33.6Q338 -38.7 343 -41.4Q347.9 -44.1 354.4 -44.1Q360.7 -44.1 365.7 -41.5Q370.6 -38.8 373.3 -33.9Q376.1 -29 376.1 -22.5ZM362.5 -26Q362.5 -29.4 360.1 -31.4Q357.8 -33.5 354.3 -33.5Q350.9 -33.5 348.6 -31.5Q346.3 -29.6 345.8 -26ZM409.8 -37.4Q411.7 -40.4 415.2 -42.3Q418.7 -44.1 423.2 -44.1Q428.6 -44.1 433 -41.4Q437.3 -38.7 439.9 -33.6Q442.4 -28.5 442.4 -21.8Q442.4 -15.1 439.9 -10Q437.3 -4.9 433 -2.1Q428.6 0.6 423.2 0.6Q418.6 0.6 415.2 -1.2Q411.8 -3 409.8 -6.1L409.8 0L396.5 0L396.5 -57.7L409.8 -57.7L409.8 -37.4ZM428.8 -21.8Q428.8 -26.8 426.1 -29.7Q423.3 -32.5 419.2 -32.5Q415.3 -32.5 412.5 -29.6Q409.7 -26.8 409.7 -21.8Q409.7 -16.8 412.5 -13.9Q415.3 -11 419.2 -11Q423.2 -11 426 -13.9Q428.8 -16.8 428.8 -21.8ZM467.6 0.6Q461.2 0.6 456.1 -2.1Q451 -4.8 448.1 -9.9Q445.2 -15 445.2 -21.8Q445.2 -28.5 448.1 -33.6Q451.1 -38.7 456.2 -41.4Q461.4 -44.1 467.8 -44.1Q474.2 -44.1 479.3 -41.4Q484.5 -38.7 487.4 -33.6Q490.4 -28.5 490.4 -21.8Q490.4 -15.1 487.4 -9.9Q484.4 -4.8 479.2 -2.1Q474 0.6 467.6 0.6ZM467.6 -10.9Q471.5 -10.9 474.1 -13.7Q476.8 -16.5 476.8 -21.8Q476.8 -27 474.2 -29.8Q471.6 -32.6 467.8 -32.6Q463.9 -32.6 461.3 -29.8Q458.7 -27.1 458.7 -21.8Q458.7 -16.5 461.3 -13.7Q463.8 -10.9 467.6 -10.9ZM522.4 -44Q530.1 -44 534.6 -39Q539.2 -34.1 539.2 -25.4L539.2 0L525.9 0L525.9 -23.6Q525.9 -28 523.7 -30.4Q521.4 -32.8 517.6 -32.8Q513.8 -32.8 511.5 -30.4Q509.2 -28 509.2 -23.6L509.2 0L495.9 0L495.9 -43.5L509.2 -43.5L509.2 -37.8Q511.3 -40.6 514.7 -42.3Q518.1 -44 522.4 -44ZM573.6 -44Q581.1 -44 585.6 -39Q590.2 -34.1 590.2 -25.4L590.2 0L576.9 0L576.9 -23.6Q576.9 -28 574.7 -30.4Q572.4 -32.8 568.6 -32.8Q564.7 -32.8 562.5 -30.4Q560.2 -28 560.2 -23.6L560.2 0L546.9 0L546.9 -57.7L560.2 -57.7L560.2 -37.7Q562.2 -40.6 565.8 -42.3Q569.3 -44 573.6 -44ZM638.9 -22.5Q638.9 -20.6 638.6 -18.6L608.5 -18.6Q608.8 -14.5 611.1 -12.4Q613.4 -10.2 616.7 -10.2Q621.7 -10.2 623.7 -14.4L637.9 -14.4Q636.8 -10.1 633.9 -6.7Q631.1 -3.3 626.8 -1.3Q622.5 0.6 617.2 0.6Q610.8 0.6 605.8 -2.1Q600.8 -4.8 598 -9.9Q595.2 -15 595.2 -21.8Q595.2 -28.5 598 -33.6Q600.7 -38.7 605.7 -41.4Q610.7 -44.1 617.2 -44.1Q623.5 -44.1 628.4 -41.5Q633.3 -38.8 636.1 -33.9Q638.9 -29 638.9 -22.5ZM625.2 -26Q625.2 -29.4 622.9 -31.4Q620.6 -33.5 617 -33.5Q613.7 -33.5 611.4 -31.5Q609.1 -29.6 608.5 -26ZM687.3 -43.5L687.3 0L673.9 0L673.9 -5.9Q671.9 -3 668.4 -1.3Q665 0.5 660.8 0.5Q655.8 0.5 651.9 -1.8Q648.1 -4 646 -8.2Q643.9 -12.4 643.9 -18.1L643.9 -43.5L657.2 -43.5L657.2 -19.9Q657.2 -15.5 659.4 -13.1Q661.7 -10.7 665.5 -10.7Q669.4 -10.7 671.7 -13.1Q673.9 -15.5 673.9 -19.9L673.9 -43.5ZM708.6 -36.3Q711 -39.9 714.5 -41.9Q718 -44 722.3 -44L722.3 -29.9L718.6 -29.9Q713.6 -29.9 711.1 -27.7Q708.6 -25.6 708.6 -20.2L708.6 0L695.3 0L695.3 -43.5L708.6 -43.5L708.6 -36.3Z"/>`;
+
+    document.getElementById("scene").innerHTML = rect(0, 0, 1200, 630, cream) + clouds + land + hall + tower + flats + road + trees + rider + logo + words;
+  </script>
+</html>

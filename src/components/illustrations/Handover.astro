@@ -1,0 +1,81 @@
+---
+import Person from "./Person.astro";
+
+/**
+ * A rider bringing an order: the office at midday on the left, home in the evening on the right.
+ * Narrow screens crop to the middle 900 units, so the three main characters stay inside x = 250..1150.
+ */
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+const binders = [["#d63a1e", 62], ["#fbfaf8", 54], ["#232b63", 62], ["#ffc83d", 50]] as const;
+const clothDots = Array.from({ length: 26 }, (_, i) => [806 + (i % 13) * 50 + (i > 12 ? 25 : 0), i > 12 ? 642 : 592]);
+---
+
+<svg viewBox="0 0 1400 683" preserveAspectRatio="xMidYMid slice" class={className} aria-hidden="true" focusable="false">
+  <defs>
+    <clipPath id="office-window"><rect x="56" y="56" width="250" height="178" /></clipPath>
+    <clipPath id="home-window"><rect x="1094" y="56" width="250" height="178" /></clipPath>
+  </defs>
+
+  <!-- Office, midday -->
+  <rect width="700" height="683" fill="#c9b8f0" />
+  <g clip-path="url(#office-window)">
+    <rect x="56" y="56" width="250" height="178" fill="#8fc7ee" />
+    <circle cx="246" cy="104" r="26" fill="#ffc83d" />
+    <path d="M56 186 C110 130 170 150 210 176 S280 160 306 150 V234 H56 Z" fill="#a5b545" />
+    <path d="M56 212 C140 194 220 200 306 208 V234 H56 Z" fill="#6d9a3c" />
+  </g>
+  <path d="M56 56 H306 V234 H56 Z M181 56 V234" fill="none" stroke="#fbfaf8" stroke-width="12" />
+  <path d="M40 240 H322" stroke="#fbfaf8" stroke-width="16" stroke-linecap="round" />
+  <circle cx="548" cy="118" r="42" fill="#fbfaf8" /><circle cx="548" cy="118" r="42" fill="none" stroke="#232b63" stroke-width="9" />
+  <path d="M548 118 V92 M548 118 L562 100" stroke="#1d1916" stroke-width="6" stroke-linecap="round" />
+  <g transform="translate(486 270)">
+    {binders.map(([color, height], i) => <rect x={i * 24} y={-height} width="20" height={height} rx="3" fill={color} />)}
+    <path d="M-12 5 H124" stroke="#8a5a34" stroke-width="12" stroke-linecap="round" />
+  </g>
+
+  <!-- Home, evening -->
+  <rect x="700" width="700" height="683" fill="#ffb59a" />
+  <g transform="translate(18 0)">
+  <g clip-path="url(#home-window)">
+    <rect x="1094" y="56" width="250" height="178" fill="#232b63" />
+    <circle cx="1154" cy="106" r="22" fill="#fbf3d6" />
+    <circle cx="1206" cy="90" r="3" fill="#fbfaf8" /><circle cx="1256" cy="118" r="3" fill="#fbfaf8" /><circle cx="1304" cy="84" r="3" fill="#fbfaf8" />
+    <path d="M1094 178 C1150 140 1210 170 1250 176 S1320 150 1344 158 V234 H1094 Z" fill="#2c3673" />
+  </g>
+  <path d="M1094 56 H1344 V234 H1094 Z M1219 56 V234" fill="none" stroke="#fff3dc" stroke-width="12" />
+  <path d="M1078 240 H1360" stroke="#fff3dc" stroke-width="16" stroke-linecap="round" />
+  </g>
+  <!-- Pendant lamp -->
+  <path d="M858 0 V92" stroke="#1d1916" stroke-width="5" />
+  <circle cx="858" cy="142" r="17" fill="#ffc83d" /><path d="M806 142 C808 74 908 74 910 142 Z" fill="#d63a1e" />
+
+  <!-- Customers -->
+  <g transform="translate(150 506) scale(1.06)"><Person hair="crop" beard shirt="#8fc7ee" skin="#7a4a2e" /></g>
+  <g transform="translate(396 500) scale(1.3)"><Person hair="braids" shirt="#fff3dc" /></g>
+  <g transform="translate(1004 500) scale(1.3)"><Person hair="wrap" shirt="#fbfaf8" accent="#d63a1e" skin="#5a331f" /></g>
+  <g transform="translate(1254 514) scale(0.96)"><Person hair="puffs" shirt="#4d8a3a" skin="#7a4a2e" /></g>
+
+  <!-- Desk -->
+  <rect x="0" y="540" width="640" height="143" fill="#a8703a" /><rect x="0" y="526" width="640" height="24" fill="#dba66b" />
+  <path d="M34 594 H270 V683 M34 594 V683 M150 630 h-22" fill="none" stroke="#8a5a34" stroke-width="6" stroke-linecap="round" />
+  <path d="M312 526 L302 424 a10 10 0 0 1 10 -11 H480 a10 10 0 0 1 10 11 L480 526 Z" fill="#5c534c" /><circle cx="396" cy="470" r="11" fill="#c9c0b7" />
+  <rect x="284" y="520" width="224" height="11" rx="5.5" fill="#8c837b" />
+  <path d="M234 478 h16 a12 12 0 0 1 0 28 h-16" fill="none" stroke="#fbfaf8" stroke-width="8" /><path d="M190 466 H238 V514 a12 12 0 0 1 -12 12 H202 a12 12 0 0 1 -12 -12 Z" fill="#fbfaf8" />
+  <path d="M36 526 V512 H132 V526 Z" fill="#fbfaf8" /><path d="M44 512 V500 H124 V512 Z" fill="#ffc83d" />
+
+  <!-- Table with a wax-print cloth -->
+  <rect x="760" y="526" width="640" height="157" fill="#232b63" />
+  {clothDots.map(([x, y]) => <><circle cx={x} cy={y} r="14" fill="#e95f1a" /><circle cx={x} cy={y} r="6" fill="#ffc83d" /></>)}
+  <rect x="760" y="526" width="640" height="20" fill="#39437f" />
+  <path d="M982 432 C968 414 996 402 982 382 M1026 432 C1012 414 1040 402 1026 382" fill="none" stroke="#fff3dc" stroke-width="9" stroke-linecap="round" />
+  <path d="M934 470 C950 436 1058 436 1074 470 Z" fill="#fff3dc" /><circle cx="976" cy="458" r="9" fill="#a8431f" /><circle cx="1008" cy="452" r="9" fill="#a8431f" /><circle cx="1036" cy="460" r="9" fill="#4d8a3a" />
+  <path d="M922 468 H1086 C1084 508 1054 526 1030 526 H978 C954 526 924 508 922 468 Z" fill="#d63a1e" /><path d="M922 468 H1086 L1084 482 H924 Z" fill="#fbfaf8" />
+  <path d="M1104 462 H1148 L1142 526 H1110 Z" fill="#fbfaf8" /><path d="M1106 480 H1146 L1142 526 H1110 Z" fill="#f4823f" />
+  <path d="M1196 508 H1304 C1300 520 1286 526 1274 526 H1226 C1214 526 1200 520 1196 508 Z" fill="#fbfaf8" /><path d="M1214 508 C1222 484 1278 484 1286 508 Z" fill="#ffc83d" />
+
+  <!-- Rider -->
+  <g transform="translate(700 486) scale(1.5)"><Person hair="helmet" shirt="#ffc83d" prop="bag" /></g>
+</svg>

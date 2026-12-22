@@ -1,0 +1,19 @@
+---
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+
+/** App screenshot in a phone whose lower edge runs off the panel it sits in. */
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  /** Add a blank status bar when the screenshot was cropped below it. */
+  statusBar?: boolean;
+  class?: string;
+}
+const { src, alt, statusBar = false, class: className } = Astro.props;
+---
+
+<div class:list={["w-full max-w-[22rem] overflow-hidden rounded-t-[2.75rem] border-10 border-b-0 border-ink bg-white", className]}>
+  {statusBar && <div class="flex h-12 items-center justify-center"><span class="h-5 w-24 rounded-full bg-ink" /></div>}
+  <Image src={src} alt={alt} width={700} widths={[400, 700]} sizes="332px" class="block w-full" />
+</div>

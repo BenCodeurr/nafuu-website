@@ -1,8 +1,29 @@
 @import "tailwindcss";
 
-/* Inter, self-hosted (variable font via @fontsource-variable/inter). */
+/* DM Sans, self-hosted: the closest match to the lettering of the Nafuu logo. */
 @theme {
-  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans Variable", "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  /* Headings use the same family; kept as its own token so it can change independently. */
+  --font-display: var(--font-sans);
+
+  /* Brand palette. `brand` is the orange of the logo files. Text on it is white, so keep it large
+     or bold (contrast 3.4:1). For orange text on a white ground use `brand-deep`. */
+  --color-brand: #e95f1a;
+  --color-brand-soft: #f4763a;
+  --color-brand-deep: #b8430c;
+  --color-ink: #1d1916;
+  --color-ink-soft: #5c534c;
+  --color-paper: #fbfaf8;
+  --color-sand: #f0ece6;
+  --color-line: #ddd6cd;
+  /* Illustration and colour-block palette. */
+  --color-sun: #ffc83d;
+  --color-clay: #ffb59a;
+  --color-sky: #8fc7ee;
+  --color-leaf: #bdd66e;
+  --color-lilac: #c9b8f0;
+  --color-night: #232b63;
+  --color-night-soft: #c6caec;
 }
 
 html {
@@ -11,6 +32,7 @@ html {
 
 body {
   font-family: var(--font-sans);
+  font-optical-sizing: auto;
 }
 
 /* In the components layer so Tailwind utilities (e.g. `hidden`, `delay-300`) still win. */
@@ -23,21 +45,19 @@ body {
     vertical-align: -0.125em;
   }
 
-  .gradient-primary {
-    background: linear-gradient(135deg, #ff6b00 0%, #ff8f00 100%);
-  }
-
-  .text-glow {
-    text-shadow: 0 0 20px rgba(255, 107, 0, 0.3);
-  }
-
-  .scrollbar-hide {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-
-  .scrollbar-hide::-webkit-scrollbar {
-    display: none;
+  /* Big colour panels that pile up like cards while scrolling on desktop. */
+  @media (min-width: 64rem) and (min-height: 42rem) {
+    .stack-panel {
+      position: sticky;
+      top: 6.5rem;
+      height: min(38rem, calc(100svh - 8.5rem));
+    }
+    .stack-panel:nth-child(2) {
+      top: 7.5rem;
+    }
+    .stack-panel:nth-child(3) {
+      top: 8.5rem;
+    }
   }
 
   /* Scroll-reveal: elements start hidden and get .is-visible from src/scripts/ui.ts.

@@ -3,10 +3,31 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Navbar from "../components/layout/Navbar.astro";
 import Footer from "../components/layout/Footer.astro";
 import Hero from "../components/sections/Hero.astro";
-import CravingsSection from "../components/sections/CravingsSection.astro";
-import EasyDelivery from "../components/sections/EasyDelivery.astro";
-import PartnerSections from "../components/sections/PartnerSections.astro";
+import TableSection from "../components/sections/TableSection.astro";
+import StepsSection from "../components/sections/StepsSection.astro";
+import HandoverSection from "../components/sections/HandoverSection.astro";
+import PartnersSection from "../components/sections/PartnersSection.astro";
+import FaqSection from "../components/sections/FaqSection.astro";
+import DownloadSection from "../components/sections/DownloadSection.astro";
 import { CONTACT, SITE_URL } from "../data/site";
+
+const faqs = [
+  {
+    question: "Comment passer une commande ?",
+    answer:
+      "Télécharge l'application Nafuu, choisis un restaurant et compose ton repas. Les commandes se passent uniquement dans l'application.",
+  },
+  { question: "Où est-ce que Nafuu livre ?", answer: "Choisis ton adresse de livraison dans l'application : elle t'affiche les restaurants disponibles." },
+  {
+    question: "Comment puis-je payer ?",
+    answer:
+      "Par Mobile Money (M-Pesa, Orange Money, Airtel Money), par carte bancaire dans l'application, ou en espèces à la livraison.",
+  },
+  {
+    question: "Puis-je suivre ma commande ?",
+    answer: "Oui. Tu reçois une notification quand ton livreur est en route, puis tu suis sa position sur la carte.",
+  },
+];
 
 const jsonLd = [
   {
@@ -16,14 +37,13 @@ const jsonLd = [
     url: SITE_URL,
     logo: `${SITE_URL}/images/logo-orange-bg.png`,
     description:
-      "Application de livraison de repas à Bunia, RDC. Nafuu connecte les consommateurs aux meilleurs restaurants locaux.",
+      "Application de livraison de repas en RDC. Nafuu connecte les consommateurs aux meilleurs restaurants locaux.",
     foundingDate: "2025",
     founders: [{ "@type": "Person", name: "Ben Mukanirwa" }],
     parentOrganization: { "@type": "Organization", name: "GSWORLD", url: "https://gsworld.cd" },
     areaServed: {
-      "@type": "City",
-      name: "Bunia",
-      containedInPlace: { "@type": "Country", name: "République Démocratique du Congo" },
+      "@type": "Country",
+      name: "République Démocratique du Congo",
     },
     sameAs: [
       "https://www.facebook.com/nafuudelivery",
@@ -39,7 +59,7 @@ const jsonLd = [
     applicationCategory: "FoodDelivery",
     offers: { "@type": "Offer", price: "0", priceCurrency: "CDF" },
     description:
-      "Commandez vos repas préférés à Bunia et faites-vous livrer en quelques minutes avec l'application Nafuu.",
+      "Commandez vos repas préférés et faites-vous livrer en quelques minutes avec l'application Nafuu.",
     installUrl: [
       "https://apps.apple.com/app/nafuu-livraison-des-repas/id6781988366",
       "https://play.google.com/store/apps/details?id=com.nafuu.nafuu",
@@ -54,11 +74,8 @@ const jsonLd = [
     telephone: `+${CONTACT.whatsapp.phone}`,
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Bunia",
-      addressRegion: "Ituri",
       addressCountry: "CD",
     },
-    geo: { "@type": "GeoCoordinates", latitude: 1.5583, longitude: 30.2497 },
     openingHoursSpecification: {
       "@type": "OpeningHoursSpecification",
       dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
@@ -71,18 +88,23 @@ const jsonLd = [
 ---
 
 <BaseLayout
-  title="Nafuu | Vos plats préférés livrés chez vous"
-  description="Nafuu livre vos plats préférés en quelques minutes à Bunia. Commandez chez les meilleurs restaurants et suivez votre livraison en temps réel. Téléchargez l'app."
+  title="Livraison de repas et de boissons près de chez toi | Nafuu"
+  description="Commande tes plats locaux, du poulet braisé, de la pizza et des boissons dans les restaurants et magasins près de chez toi. Livraison rapide avec Nafuu."
   path="/"
   jsonLd={jsonLd}
+  bodyClass="bg-paper text-ink"
+  hideScrollTop
 >
   <div class="min-h-screen flex flex-col">
     <Navbar />
     <main class="grow">
       <Hero />
-      <CravingsSection />
-      <EasyDelivery />
-      <PartnerSections />
+      <TableSection />
+      <StepsSection />
+      <HandoverSection />
+      <PartnersSection />
+      <FaqSection faqs={faqs} />
+      <DownloadSection />
     </main>
     <Footer />
   </div>
