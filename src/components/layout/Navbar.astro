@@ -11,7 +11,7 @@ const { isDark = false } = Astro.props;
 
 const partnerLinks = [
   { href: "/rider", icon: "fa6-solid:motorcycle", title: "Livreurs", subtitle: "Gagnez en roulant" },
-  { href: "/restaurant", icon: "fa6-solid:store", title: "Restaurants", subtitle: "Inscrivez votre restaurant" },
+  { href: "/restaurant", icon: "fa6-solid:store", title: "Restaurants & boutiques", subtitle: "Inscrivez votre commerce" },
   { href: "/entreprises", icon: "fa6-solid:briefcase", title: "Nafuu Entreprises", subtitle: "Solutions repas B2B" },
 ];
 
@@ -89,12 +89,12 @@ const ctaColor = isDark
         />
       </a>
 
-      <!-- Espace Restaurant (desktop, right of logo) -->
+      <!-- Espace Partenaire (desktop, right of logo) -->
       <a
         href={LINKS.restaurantLogin}
         class={`hidden md:block px-6 py-2.5 rounded-md font-bold transition-all text-sm active:scale-95 border-2 hover:bg-white hover:text-orange-600 ${ctaColor} group-data-[scrolled=true]/nav:text-white group-data-[scrolled=true]/nav:bg-orange-600 group-data-[scrolled=true]/nav:border-orange-600 group-data-[scrolled=true]/nav:hover:bg-orange-700`}
       >
-        Espace Restaurant
+        Espace Partenaire
       </a>
 
       <!-- Mobile menu toggle -->
@@ -163,7 +163,7 @@ const ctaColor = isDark
           class="w-full py-3 px-6 bg-orange-600 hover:bg-orange-700 text-white font-bold rounded-xl transition-all active:scale-95 flex items-center justify-center gap-2"
         >
           <Icon name="fa6-solid:utensils" />
-          Espace Restaurant
+          Espace Partenaire
         </a>
       </div>
     </div>
