@@ -1,0 +1,86 @@
+---
+import { Icon } from "astro-icon/components";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Navbar from "../../components/layout/Navbar.astro";
+import Footer from "../../components/layout/Footer.astro";
+import Person from "../../components/illustrations/Person.astro";
+import { jobPath, jobs } from "../../data/jobs";
+
+const link = "rounded-sm font-semibold text-ink underline decoration-brand decoration-2 underline-offset-4 focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-ink";
+---
+
+<BaseLayout
+  title="Emplois chez Nafuu | Les postes ouverts"
+  description="Travailler chez Nafuu, l'application de livraison de repas : découvrez les postes ouverts et postulez par email."
+  image="/images/og-emplois.jpg?v=1"
+  imageAlt="Votre place est ici. L'équipe Nafuu, avec une silhouette en pointillés à la place de la personne qui manque."
+  bodyClass="bg-paper text-ink"
+  hideScrollTop
+>
+  <Navbar />
+  <main>
+    <!-- Shorter than the other heroes, so the first job shows without scrolling. -->
+    <section class="relative flex min-h-[max(64svh,29rem)] flex-col overflow-hidden bg-night pt-28 text-paper lg:min-h-[max(82svh,42rem)] lg:pt-32">
+      <div class="relative z-10 mx-auto max-w-7xl px-5 text-center sm:px-8">
+        <h1 class="font-display text-[clamp(3.5rem,9.5vw,9rem)] leading-[0.95] font-bold tracking-[-0.03em] text-balance">Votre place est ici.</h1>
+      </div>
+      <!-- The team, with one person still missing. Phones crop to the gap and its neighbours. -->
+      <div class="relative mt-auto h-[34svh] min-h-60 lg:h-[max(42svh,24vw)]">
+        <svg viewBox="0 0 1600 430" preserveAspectRatio="xMidYMax slice" class="absolute inset-0 h-full w-full overflow-visible" aria-hidden="true" focusable="false">
+          <path d="M0 220 C240 110 460 180 700 220 S1180 120 1600 210 V430 H0 Z" fill="#2f3a7a" /><path d="M0 320 C300 250 620 320 860 310 S1300 250 1600 310 V430 H0 Z" fill="#3d4992" />
+          <g transform="translate(120 400) scale(1.05)"><Person hair="crop" shirt="#bdd66e" skin="#5a331f" /></g>
+          <g transform="translate(350 396) scale(1.12)"><Person hair="wrap" shirt="#fff3dc" accent="#d63a1e" prop="apron" /></g>
+          <g transform="translate(588 392) scale(1.18)"><Person hair="helmet" shirt="#ffc83d" prop="bag" /></g>
+          <g transform="translate(1012 392) scale(1.18)"><Person hair="puffs" shirt="#ffb59a" prop="phone" /></g>
+          <g transform="translate(1250 396) scale(1.12)"><Person hair="crop" beard shirt="#8fc7ee" skin="#7a4a2e" /></g>
+          <g transform="translate(1480 400) scale(1.05)"><Person hair="braids" shirt="#c9b8f0" /></g>
+          <g transform="translate(800 392) scale(1.18) translate(0 -304)" fill="none" stroke="#ffc83d" stroke-width="7" stroke-linecap="round" stroke-dasharray="17 15">
+            <ellipse cx="0" cy="112" rx="41" ry="47" /><path d="M-88 440 V262 C-88 206 -58 178 0 178 C58 178 88 206 88 262 V440" />
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- The card overlaps the hero, like on the contact page. -->
+    <section class="relative z-10 mx-auto -mt-8 max-w-[90rem] px-3 pb-20 sm:px-6 lg:-mt-10 lg:pb-32" aria-labelledby="postes">
+      <h2 id="postes" class="sr-only">Postes ouverts</h2>
+      <div class="overflow-hidden rounded-[2rem] border-3 border-ink bg-white">
+        <ul class="divide-y-3 divide-ink">
+          {
+            jobs.map((job) => (
+              <li data-deadline={job.deadline}>
+                <a href={jobPath(job)} class="group grid gap-6 px-6 py-7 transition-colors hover:bg-sun focus-visible:bg-sun focus-visible:outline-none sm:px-10 lg:grid-cols-[1fr_auto] lg:items-center lg:px-14 lg:py-12">
+                  <span>
+                    <span class="block font-display text-[clamp(2rem,4.4vw,4rem)] leading-none font-bold tracking-[-0.03em] text-balance">{job.title}</span>
+                    <span class="mt-4 block text-lg leading-snug lg:text-xl">{job.contract} à {job.locationShort}, travail {job.workplace.toLowerCase()}.</span>
+                    <span class="mt-1 block text-lg leading-snug text-balance text-ink-soft group-hover:text-ink lg:text-xl">Candidatures jusqu’au {job.deadlineLabel}.</span>
+                  </span>
+                  <span class="inline-flex items-center justify-center gap-3 rounded-2xl bg-ink px-8 py-5 text-lg font-semibold text-paper">
+                    Voir le poste
+                    <Icon name="fa6-solid:arrow-right" class="text-base transition-transform group-hover:translate-x-1" />
+                  </span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="px-6 py-10 font-display text-2xl leading-tight font-bold sm:px-10 lg:px-14 lg:py-14 lg:text-4xl" data-empty hidden={jobs.length > 0}>
+          Aucun poste ouvert en ce moment.
+        </p>
+      </div>
+      <p class="mt-8 max-w-2xl px-3 text-lg leading-relaxed text-ink-soft lg:px-14">
+        Pour livrer avec Nafuu, voyez <a href="/rider" class={link}>la page livreurs</a>. Pour inscrire un commerce, <a href="/restaurant" class={link}>la page partenaires</a>.
+      </p>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<script>
+  // The site is static: a job leaves the list by itself once its deadline has passed.
+  const rows = [...document.querySelectorAll<HTMLElement>("[data-deadline]")];
+  const open = rows.filter((row) => !(Date.now() > new Date(row.dataset.deadline ?? "").getTime()));
+  rows.forEach((row) => (row.hidden = !open.includes(row)));
+  const empty = document.querySelector<HTMLElement>("[data-empty]");
+  if (empty) empty.hidden = open.length > 0;
+</script>
