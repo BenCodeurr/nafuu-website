@@ -15,7 +15,20 @@
     { "source": "/admin/:path*", "destination": "https://admin.nafuudelivery.com/admin/:path*", "statusCode": 301 },
     { "source": "/oauth/authorize", "destination": "https://admin.nafuudelivery.com/oauth/authorize", "statusCode": 301 }
   ],
+  "rewrites": [
+    { "source": "/r/:id", "destination": "https://app.nafuudelivery.com/api/share?type=r&id=:id" },
+    { "source": "/m/:id", "destination": "https://app.nafuudelivery.com/api/share?type=m&id=:id" }
+  ],
   "headers": [
+    {
+      "source": "/.well-known/apple-app-site-association",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json"
+        }
+      ]
+    },
     {
       "source": "/sw.js",
       "headers": [

@@ -1,0 +1,19 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "Q688FQLVP7.com.nafuu.nafuu"
+        ],
+        "components": [
+          {
+            "/": "/r/*"
+          },
+          {
+            "/": "/m/*"
+          }
+        ]
+      }
+    ]
+  }
+}

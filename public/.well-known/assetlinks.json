@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.nafuu.nafuu",
+      "sha256_cert_fingerprints": [
+        "BD:90:BB:DF:FD:05:ED:F5:CA:2D:5E:D8:9A:64:9A:F0:C8:F7:20:19:4A:5F:B5:63:7E:93:4C:B0:58:5A:17:27"
+      ]
+    }
+  }
+]
