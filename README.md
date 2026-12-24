@@ -57,6 +57,8 @@ Vous pouvez tout redessiner. Ces pages (ou leur équivalent) doivent rester, ave
 | `/privacy` | Politique de confidentialité |
 | `/delete-account` | Demande de suppression de compte. **L’App Store et Google Play pointent vers cette adresse exacte. Ne la changez pas.** |
 | `/404` | Page introuvable |
+| `/r/<id>`, `/m/<id>` | Liens partagés depuis l’app (restaurant, plat). La page vient de `app.nafuudelivery.com` : ce site ne fait que transmettre l’adresse, dans `vercel.json` |
+| `/.well-known/apple-app-site-association`, `/.well-known/assetlinks.json` | Permettent à iOS et Android d’ouvrir ces liens dans l’app. **Ne pas supprimer ni rediriger.** |
 
 Les liens (stores, réseaux, WhatsApp, tableaux de bord) sont dans [`src/data/site.ts`](src/data/site.ts). Changez une URL là, pas dans chaque page.
 
